@@ -1,0 +1,13 @@
+SYN 8000 2 {'syn2pre_hard_live': (0.463, 5.89, 0.95), 'syn2pre_hard_indep': (0.368, 4.61, 0.95), 'syn2pre_graded_live': (0.344, 8.5, 1.0)} 779s
+SYN 2000 4 {'syn2pre_hard_live': (0.198, 6.33, 0.34), 'syn2pre_hard_indep': (0.197, 6.24, 0.34), 'syn2pre_graded_live': (0.144, 15.05, 1.0)} 788s
+SYN 2000 3 {'syn2pre_hard_live': (0.278, 7.51, 0.59), 'syn2pre_hard_indep': (0.276, 7.19, 0.59), 'syn2pre_graded_live': (0.152, 14.63, 1.0)} 251s
+SYN 8000 3 {'syn2pre_hard_live': (0.453, 6.19, 0.82), 'syn2pre_hard_indep': (0.426, 5.5, 0.82), 'syn2pre_graded_live': (0.278, 11.38, 1.0)} 1963s
+SYN 2000 2 {'syn2pre_hard_live': (0.339, 8.75, 0.9), 'syn2pre_hard_indep': (0.303, 7.42, 0.9), 'syn2pre_graded_live': (0.194, 12.45, 1.0)} 171s
+SYN 8000 4 {'syn2pre_hard_live': (0.383, 5.91, 0.62), 'syn2pre_hard_indep': (0.38, 5.64, 0.62), 'syn2pre_graded_live': (0.225, 13.05, 1.0)} 3196s
+BASE 128000 {'kneser_ney': (0.644, 1.78), 'lstm': (0.641, 1.75), 'transformer': (0.614, 1.83)} 2681s
+BASE 391186 {'kneser_ney': (0.697, 1.52), 'lstm': (0.698, 1.46), 'transformer': (0.615, 1.79)} 3101s
+BASE 32000 {'kneser_ney': (0.588, 2.21), 'lstm': (0.565, 2.31), 'transformer': (0.534, 2.62)} 2398s
+BASE 8000 {'kneser_ney': (0.512, 2.76), 'lstm': (0.457, 3.01), 'transformer': (0.345, 3.54)} 2241s
+BASE 2000 {'kneser_ney': (0.367, 3.47), 'lstm': (0.31, 4.69), 'transformer': (0.222, 4.11)} 2100s
+SYN 32000 3 {'syn2pre_hard_live': (0.539, 4.47, 0.92), 'syn2pre_hard_indep': (0.513, 3.5, 0.92), 'syn2pre_graded_live': (0.404, 7.99, 1.0)} 9782s
+SYN 32000 4 {'syn2pre_hard_live': (0.513, 4.75, 0.82), 'syn2pre_hard_indep': (0.505, 4.33, 0.82), 'syn2pre_graded_live': (0.375, 9.45, 1.0)} 13598s

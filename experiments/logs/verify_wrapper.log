@@ -1,0 +1,8 @@
+('symbolic_hard_live', {'positions': 144, 'max_abs_diff': 0.0})
+('symbolic_hard_indep', {'positions': 144, 'max_abs_diff': 0.0})
+('symbolic_graded_live', {'positions': 144, 'max_abs_diff': 0.0})
+('symbolic_graded_indep', {'positions': 144, 'max_abs_diff': 0.0})
+('real_graded_live', {'positions': 96, 'max_abs_diff': 0.0})
+('real_graded_indep', {'positions': 96, 'max_abs_diff': 0.0})
+('windows_vs_sequence_live', {'positions': 96, 'max_abs_diff': 0.0})
+('windows_vs_sequence_indep', {'positions': 96, 'max_abs_diff': 0.0})

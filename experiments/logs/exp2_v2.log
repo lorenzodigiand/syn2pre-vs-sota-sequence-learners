@@ -1,0 +1,45 @@
+LZ 2000 0 631s {'syn2pre_abs': (0.01944, 1.92), 'syn2pre_delta': (0.00632, 1.68), 'nvar': (7e-05, 5.4), 'esn': (0.0, 8.16)}
+LZ 4000 1 1271s {'syn2pre_abs': (0.01394, 1.74), 'syn2pre_delta': (0.00466, 1.64), 'nvar': (8e-05, 5.31), 'esn': (0.0, 8.88)}
+LZ 4000 2 1279s {'syn2pre_abs': (0.01343, 2.57), 'syn2pre_delta': (0.00496, 2.3), 'nvar': (8e-05, 5.75), 'esn': (0.0, 8.82)}
+LZ 4000 0 1304s {'syn2pre_abs': (0.01748, 2.17), 'syn2pre_delta': (0.0055, 1.98), 'nvar': (7e-05, 5.37), 'esn': (0.0, 8.75)}
+LZ 2000 1 695s {'syn2pre_abs': (0.02379, 2.07), 'syn2pre_delta': (0.00768, 1.56), 'nvar': (8e-05, 5.2), 'esn': (1e-05, 8.11)}
+LZ 1000 0 331s {'syn2pre_abs': (0.02269, 1.78), 'syn2pre_delta': (0.0076, 1.63), 'nvar': (7e-05, 5.1), 'esn': (1e-05, 8.54)}
+LZ 1000 2 332s {'syn2pre_abs': (0.05318, 1.39), 'syn2pre_delta': (0.0157, 0.96), 'nvar': (9e-05, 5.52), 'esn': (3e-05, 6.59)}
+LZ 1000 1 371s {'syn2pre_abs': (0.04038, 1.1), 'syn2pre_delta': (0.01191, 1.24), 'nvar': (9e-05, 5.91), 'esn': (2e-05, 6.95)}
+LZ 500 0 242s {'syn2pre_abs': (0.03321, 1.41), 'syn2pre_delta': (0.01047, 1.72), 'nvar': (7e-05, 4.23), 'esn': (3e-05, 5.97)}
+LZ 2000 2 639s {'syn2pre_abs': (0.02581, 1.98), 'syn2pre_delta': (0.00808, 1.7), 'nvar': (8e-05, 5.56), 'esn': (1e-05, 8.41)}
+LZ 500 1 258s {'syn2pre_abs': (0.06078, 0.9), 'syn2pre_delta': (0.0177, 1.08), 'nvar': (9e-05, 5.62), 'esn': (0.00011, 3.45)}
+LZ 500 2 247s {'syn2pre_abs': (0.05494, 0.74), 'syn2pre_delta': (0.01609, 0.75), 'nvar': (9e-05, 5.28), 'esn': (6e-05, 5.8)}
+MG 4000 0.0 0 {'syn2pre_delta_indep': 0.0149, 'syn2pre_delta_live': 0.0789}
+LZ 250 0 202s {'syn2pre_abs': (0.1399, 0.91), 'syn2pre_delta': (0.04482, 1.27), 'nvar': (0.00014, 5.11), 'esn': (0.003, 2.69)}
+LZ 250 1 179s {'syn2pre_abs': (0.09066, 0.89), 'syn2pre_delta': (0.0274, 0.85), 'nvar': (0.00048, 4.87), 'esn': (0.01295, 1.43)}
+LZ 250 2 192s {'syn2pre_abs': (0.05977, 0.78), 'syn2pre_delta': (0.01703, 0.74), 'nvar': (9e-05, 5.68), 'esn': (0.00038, 3.49)}
+MG 4000 0.0 2 {'syn2pre_delta_indep': 0.0223, 'syn2pre_delta_live': 0.0715}
+MG 4000 0.0 1 {'syn2pre_delta_indep': 0.016, 'syn2pre_delta_live': 0.3842}
+MG 4000 0.05 0 {'syn2pre_delta_indep': 0.0694, 'syn2pre_delta_live': 0.1854}
+MG 4000 0.05 1 {'syn2pre_delta_indep': 0.0745, 'syn2pre_delta_live': 0.1774}
+MG 2000 0.0 1 {'syn2pre_delta_indep': 0.0248, 'syn2pre_delta_live': 0.0866}
+MG 2000 0.0 0 {'syn2pre_delta_indep': 0.0288, 'syn2pre_delta_live': 0.3659}
+MG 2000 0.0 2 {'syn2pre_delta_indep': 0.0282, 'syn2pre_delta_live': 0.5244}
+MG 4000 0.05 2 {'syn2pre_delta_indep': 0.075, 'syn2pre_delta_live': 0.206}
+MG 2000 0.05 0 {'syn2pre_delta_indep': 0.0789, 'syn2pre_delta_live': 0.2638}
+MG 2000 0.05 1 {'syn2pre_delta_indep': 0.0778, 'syn2pre_delta_live': 0.1491}
+MG 2000 0.05 2 {'syn2pre_delta_indep': 0.0791, 'syn2pre_delta_live': 0.1929}
+MG 1000 0.0 0 {'syn2pre_delta_indep': 0.0517, 'syn2pre_delta_live': 0.2162}
+MG 1000 0.0 2 {'syn2pre_delta_indep': 0.0436, 'syn2pre_delta_live': 0.3584}
+MG 1000 0.0 1 {'syn2pre_delta_indep': 0.0374, 'syn2pre_delta_live': 0.494}
+MG 500 0.0 0 {'syn2pre_delta_indep': 0.07, 'syn2pre_delta_live': 0.2833}
+MG 1000 0.05 0 {'syn2pre_delta_indep': 0.0907, 'syn2pre_delta_live': 0.4315}
+MG 1000 0.05 1 {'syn2pre_delta_indep': 0.0943, 'syn2pre_delta_live': 0.3414}
+MG 1000 0.05 2 {'syn2pre_delta_indep': 0.0895, 'syn2pre_delta_live': 0.3448}
+MG 500 0.0 1 {'syn2pre_delta_indep': 0.0332, 'syn2pre_delta_live': 0.2869}
+MG 500 0.0 2 {'syn2pre_delta_indep': 0.0773, 'syn2pre_delta_live': 0.2287}
+MG 500 0.05 0 {'syn2pre_delta_indep': 0.1013, 'syn2pre_delta_live': 0.2544}
+MG 250 0.0 0 {'syn2pre_delta_indep': 0.0911, 'syn2pre_delta_live': 0.4602}
+MG 500 0.05 1 {'syn2pre_delta_indep': 0.0958, 'syn2pre_delta_live': 0.1881}
+MG 500 0.05 2 {'syn2pre_delta_indep': 0.1128, 'syn2pre_delta_live': 0.2502}
+MG 250 0.0 1 {'syn2pre_delta_indep': 0.1364, 'syn2pre_delta_live': 0.2829}
+MG 250 0.0 2 {'syn2pre_delta_indep': 0.1039, 'syn2pre_delta_live': 0.274}
+MG 250 0.05 1 {'syn2pre_delta_indep': 0.1648, 'syn2pre_delta_live': 0.2571}
+MG 250 0.05 0 {'syn2pre_delta_indep': 0.1147, 'syn2pre_delta_live': 0.3355}
+MG 250 0.05 2 {'syn2pre_delta_indep': 0.1254, 'syn2pre_delta_live': 0.2635}

@@ -1,0 +1,1 @@
+{"job": ["transformer", "parity", 0, 300], "runs": 2, "bit_identical": true, "note": "8 configurations, one thread, torch.use_deterministic_algorithms(True), no wall-clock budget"}

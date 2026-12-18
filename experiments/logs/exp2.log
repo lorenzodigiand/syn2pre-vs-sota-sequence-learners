@@ -1,0 +1,45 @@
+LZ 2000 0 1569s {'syn2pre_indep': (0.0194, 1.7), 'syn2pre_live': (0.4439, -1), 'nvar': (0.0001, 0.67), 'esn': (0.0, 8.57), 'gaussian_process': (0.0, 6.51), 'lstm': (0.0005, 4.24), 'persistence': (0.1133, 0.0)}
+LZ 2000 1 324s {'syn2pre_indep': (0.0238, 1.75), 'syn2pre_live': (0.3353, -1), 'nvar': (0.0001, 5.2), 'esn': (0.0, 8.11), 'gaussian_process': (0.0, 6.22), 'lstm': (0.0008, 3.45), 'persistence': (0.116, 0.0)}
+LZ 4000 0 1899s {'syn2pre_indep': (0.0175, 1.94), 'syn2pre_live': (0.344, -1), 'nvar': (0.0001, 0.19), 'esn': (0.0, 8.66), 'gaussian_process': (0.0, 6.87), 'lstm': (0.0045, 1.45), 'persistence': (0.1133, 0.0)}
+LZ 4000 2 1915s {'syn2pre_indep': (0.0134, 2.18), 'syn2pre_live': (0.259, -1), 'nvar': (0.0001, 0.17), 'esn': (0.0, 8.3), 'gaussian_process': (0.0, 6.12), 'lstm': (0.0041, 1.24), 'persistence': (0.1179, 0.0)}
+LZ 4000 1 1916s {'syn2pre_indep': (0.0139, 1.63), 'syn2pre_live': (0.3795, -1), 'nvar': (0.0001, 0.16), 'esn': (0.0, 8.44), 'gaussian_process': (0.0, 6.47), 'lstm': (0.003, 1.73), 'persistence': (0.116, 0.0)}
+LZ 1000 0 169s {'syn2pre_indep': (0.0227, 1.7), 'syn2pre_live': (0.3952, -1), 'nvar': (0.0001, 3.08), 'esn': (0.0, 8.16), 'gaussian_process': (0.0, 6.41), 'lstm': (0.0007, 3.82), 'persistence': (0.1133, 0.0)}
+LZ 1000 2 158s {'syn2pre_indep': (0.0532, 1.18), 'syn2pre_live': (0.5594, -1), 'nvar': (0.0001, 5.52), 'esn': (0.0, 6.59), 'gaussian_process': (0.0, 5.8), 'lstm': (0.0021, 3.32), 'persistence': (0.1179, 0.0)}
+LZ 1000 1 213s {'syn2pre_indep': (0.0404, 0.87), 'syn2pre_live': (0.4796, -1), 'nvar': (0.0001, 5.91), 'esn': (0.0, 6.95), 'gaussian_process': (0.0, 5.97), 'lstm': (0.0017, 3.09), 'persistence': (0.116, 0.0)}
+LZ 500 1 154s {'syn2pre_indep': (0.0608, 0.9), 'syn2pre_live': (0.4363, -1), 'nvar': (0.0001, 5.62), 'esn': (0.0001, 4.57), 'gaussian_process': (0.0, 6.07), 'lstm': (0.0035, 2.76), 'persistence': (0.116, 0.0)}
+LZ 500 0 181s {'syn2pre_indep': (0.0332, 1.67), 'syn2pre_live': (0.4877, -1), 'nvar': (0.0001, 3.91), 'esn': (0.0, 5.97), 'gaussian_process': (0.0, 6.25), 'lstm': (0.0013, 2.89), 'persistence': (0.1133, 0.0)}
+LZ 500 2 125s {'syn2pre_indep': (0.0549, 0.74), 'syn2pre_live': (0.4423, -1), 'nvar': (0.0001, 5.28), 'esn': (0.0001, 5.8), 'gaussian_process': (0.0, 5.49), 'lstm': (0.0031, 1.98), 'persistence': (0.1179, 0.0)}
+LZ 2000 2 386s {'syn2pre_indep': (0.0258, 1.65), 'syn2pre_live': (0.3721, -1), 'nvar': (0.0001, 0.46), 'esn': (0.0, 7.83), 'gaussian_process': (0.0, 6.12), 'lstm': (0.0007, 3.77), 'persistence': (0.1179, 0.0)}
+LZ 250 0 64s {'syn2pre_indep': (0.1399, 1.11), 'syn2pre_live': (0.4259, -1), 'nvar': (0.0002, 0.98), 'esn': (0.003, 2.1), 'gaussian_process': (0.0003, 4.62), 'lstm': (0.0299, 0.82), 'persistence': (0.1133, 0.0)}
+LZ 250 1 70s {'syn2pre_indep': (0.0907, 0.89), 'syn2pre_live': (0.3138, -1), 'nvar': (0.0005, 0.87), 'esn': (0.013, 1.43), 'gaussian_process': (0.0003, 5.0), 'lstm': (0.0288, 1.33), 'persistence': (0.116, 0.0)}
+LZ 250 2 78s {'syn2pre_indep': (0.0598, 0.63), 'syn2pre_live': (0.4059, -1), 'nvar': (0.0001, 5.26), 'esn': (0.0004, 3.49), 'gaussian_process': (0.0, 5.8), 'lstm': (0.0043, 1.44), 'persistence': (0.1179, 0.0)}
+MG 4000 0.05 0 1085s {'syn2pre_indep': 0.0625, 'syn2pre_live': 0.2121, 'persistence': 0.8183, 'nvar_poly': 0.0656, 'gaussian_process': 0.0533, 'esn': 0.0227, 'lstm': 0.0604}
+MG 4000 0.0 2 1145s {'syn2pre_indep': 0.0256, 'syn2pre_live': 0.0799, 'persistence': 0.8249, 'nvar_poly': 0.023, 'gaussian_process': 0.0022, 'esn': 0.0002, 'lstm': 0.0094}
+MG 4000 0.0 0 1216s {'syn2pre_indep': 0.0155, 'syn2pre_live': 0.2947, 'persistence': 0.8175, 'nvar_poly': 0.0223, 'gaussian_process': 0.0015, 'esn': 0.0001, 'lstm': 0.0098}
+MG 4000 0.0 1 1217s {'syn2pre_indep': 0.0168, 'syn2pre_live': 0.3614, 'persistence': 0.822, 'nvar_poly': 0.0221, 'gaussian_process': 0.0022, 'esn': 0.0002, 'lstm': 0.0111}
+MG 2000 0.0 0 437s {'syn2pre_indep': 0.0314, 'syn2pre_live': 0.2148, 'persistence': 0.8175, 'nvar_poly': 0.0234, 'gaussian_process': 0.0032, 'esn': 0.0002, 'lstm': 0.0129}
+MG 2000 0.0 1 469s {'syn2pre_indep': 0.0259, 'syn2pre_live': 0.1122, 'persistence': 0.822, 'nvar_poly': 0.0218, 'gaussian_process': 0.0025, 'esn': 0.0002, 'lstm': 0.0114}
+MG 2000 0.05 0 327s {'syn2pre_indep': 0.0721, 'syn2pre_live': 0.2038, 'persistence': 0.8183, 'nvar_poly': 0.0668, 'gaussian_process': 0.0647, 'esn': 0.028, 'lstm': 0.0621}
+MG 2000 0.0 2 395s {'syn2pre_indep': 0.0294, 'syn2pre_live': 0.5358, 'persistence': 0.8249, 'nvar_poly': 0.023, 'gaussian_process': 0.0027, 'esn': 0.0002, 'lstm': 0.0115}
+MG 2000 0.05 1 398s {'syn2pre_indep': 0.0732, 'syn2pre_live': 0.1487, 'persistence': 0.8207, 'nvar_poly': 0.0685, 'gaussian_process': 0.0639, 'esn': 0.0262, 'lstm': 0.0634}
+MG 4000 0.05 1 1296s {'syn2pre_indep': 0.0709, 'syn2pre_live': 0.1466, 'persistence': 0.8207, 'nvar_poly': 0.0678, 'gaussian_process': 0.0578, 'esn': 0.0223, 'lstm': 0.0619}
+MG 2000 0.05 2 402s {'syn2pre_indep': 0.0727, 'syn2pre_live': 0.2227, 'persistence': 0.8239, 'nvar_poly': 0.067, 'gaussian_process': 0.0629, 'esn': 0.0323, 'lstm': 0.063}
+MG 4000 0.05 2 1350s {'syn2pre_indep': 0.0706, 'syn2pre_live': 0.2123, 'persistence': 0.8239, 'nvar_poly': 0.0659, 'gaussian_process': 0.0574, 'esn': 0.0254, 'lstm': 0.0597}
+MG 1000 0.0 2 151s {'syn2pre_indep': 0.0438, 'syn2pre_live': 0.3788, 'persistence': 0.8249, 'nvar_poly': 0.0246, 'gaussian_process': 0.0047, 'esn': 0.0005, 'lstm': 0.0165}
+MG 1000 0.0 0 182s {'syn2pre_indep': 0.0492, 'syn2pre_live': 0.2689, 'persistence': 0.8175, 'nvar_poly': 0.0264, 'gaussian_process': 0.0096, 'esn': 0.0042, 'lstm': 0.0159}
+MG 1000 0.0 1 181s {'syn2pre_indep': 0.0387, 'syn2pre_live': 0.6318, 'persistence': 0.822, 'nvar_poly': 0.0223, 'gaussian_process': 0.005, 'esn': 0.0017, 'lstm': 0.014}
+MG 1000 0.05 0 104s {'syn2pre_indep': 0.0803, 'syn2pre_live': 0.4637, 'persistence': 0.8183, 'nvar_poly': 0.0691, 'gaussian_process': 0.0666, 'esn': 0.0358, 'lstm': 0.0629}
+MG 1000 0.05 1 106s {'syn2pre_indep': 0.0857, 'syn2pre_live': 0.3526, 'persistence': 0.8207, 'nvar_poly': 0.0721, 'gaussian_process': 0.0669, 'esn': 0.0304, 'lstm': 0.069}
+MG 500 0.0 0 91s {'syn2pre_indep': 0.0666, 'syn2pre_live': 0.3286, 'persistence': 0.8175, 'nvar_poly': 0.0257, 'gaussian_process': 0.0123, 'esn': 0.0061, 'lstm': 0.0234}
+MG 500 0.0 1 65s {'syn2pre_indep': 0.0351, 'syn2pre_live': 0.1951, 'persistence': 0.822, 'nvar_poly': 0.0222, 'gaussian_process': 0.0073, 'esn': 0.0107, 'lstm': 0.0193}
+MG 1000 0.05 2 105s {'syn2pre_indep': 0.082, 'syn2pre_live': 0.1845, 'persistence': 0.8239, 'nvar_poly': 0.0695, 'gaussian_process': 0.0659, 'esn': 0.0367, 'lstm': 0.0638}
+MG 500 0.0 2 52s {'syn2pre_indep': 0.0772, 'syn2pre_live': 0.2698, 'persistence': 0.8249, 'nvar_poly': 0.0274, 'gaussian_process': 0.0088, 'esn': 0.0046, 'lstm': 0.0258}
+MG 500 0.05 1 49s {'syn2pre_indep': 0.0829, 'syn2pre_live': 0.2114, 'persistence': 0.8207, 'nvar_poly': 0.0752, 'gaussian_process': 0.0692, 'esn': 0.0658, 'lstm': 0.0699}
+MG 500 0.05 2 51s {'syn2pre_indep': 0.1042, 'syn2pre_live': 0.2815, 'persistence': 0.8239, 'nvar_poly': 0.073, 'gaussian_process': 0.0699, 'esn': 0.0418, 'lstm': 0.0703}
+MG 500 0.05 0 67s {'syn2pre_indep': 0.0951, 'syn2pre_live': 0.3489, 'persistence': 0.8183, 'nvar_poly': 0.0729, 'gaussian_process': 0.068, 'esn': 0.044, 'lstm': 0.0677}
+MG 250 0.0 1 30s {'syn2pre_indep': 0.1573, 'syn2pre_live': 0.3034, 'persistence': 0.822, 'nvar_poly': 0.0291, 'gaussian_process': 0.0283, 'esn': 0.0348, 'lstm': 0.0358}
+MG 250 0.0 0 40s {'syn2pre_indep': 0.0998, 'syn2pre_live': 0.5989, 'persistence': 0.8175, 'nvar_poly': 0.0319, 'gaussian_process': 0.0328, 'esn': 0.0295, 'lstm': 0.0276}
+MG 250 0.05 0 34s {'syn2pre_indep': 0.1194, 'syn2pre_live': 0.4701, 'persistence': 0.8183, 'nvar_poly': 0.0796, 'gaussian_process': 0.0725, 'esn': 0.0682, 'lstm': 0.0771}
+MG 250 0.0 2 43s {'syn2pre_indep': 0.0974, 'syn2pre_live': 0.3284, 'persistence': 0.8249, 'nvar_poly': 0.0262, 'gaussian_process': 0.0231, 'esn': 0.0161, 'lstm': 0.0302}
+MG 250 0.05 1 26s {'syn2pre_indep': 0.1725, 'syn2pre_live': 0.2767, 'persistence': 0.8207, 'nvar_poly': 0.084, 'gaussian_process': 0.072, 'esn': 0.1303, 'lstm': 0.0802}
+MG 250 0.05 2 44s {'syn2pre_indep': 0.1146, 'syn2pre_live': 0.3533, 'persistence': 0.8239, 'nvar_poly': 0.0766, 'gaussian_process': 0.0711, 'esn': 0.0536, 'lstm': 0.0776}

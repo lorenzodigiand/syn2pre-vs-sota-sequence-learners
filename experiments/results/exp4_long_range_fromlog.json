@@ -1,0 +1,898 @@
+[
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "transformer",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "lstm",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "lstm",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.023
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "lstm",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.01
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "transformer",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "transformer",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "syn2pre_hard_4",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 50,
+  "model": "syn2pre_hard_8",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "lstm",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.337
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "lstm",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.563
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "lstm",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.503
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "transformer",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "transformer",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "transformer",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "syn2pre_hard_8",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "syn2pre_hard_4",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "syn2pre_hard_24",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "lstm",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.817
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "lstm",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.8
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "lstm",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.793
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 20,
+  "model": "syn2pre_graded_24",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "transformer",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "transformer",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "transformer",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "syn2pre_hard_9",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "syn2pre_hard_4",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 0.013
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "syn2pre_hard_8",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "lstm",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 5,
+  "model": "syn2pre_graded_9",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "lstm",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "lstm",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "transformer",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "transformer",
+  "seed": 1,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "syn2pre_hard_8",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "syn2pre_hard_4",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "syn2pre_graded_4",
+  "seed": 0,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "lstm",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.667
+   }
+  }
+ },
+ {
+  "task": "recall",
+  "param": 0,
+  "model": "transformer",
+  "seed": 2,
+  "results": {
+   "seen_combos": {
+    "episode_acc": 1.0
+   },
+   "unseen_combos": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "lstm",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.833
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "lstm",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 1.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "transformer",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "transformer",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_25",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_25",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_25",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_16",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.75
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_16",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.75
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_16",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.75
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_8",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_8",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_8",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_4",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.167
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_4",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.167
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "transformer",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_4",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.167
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_2",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.083
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_2",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.083
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_hard_2",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.083
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_8",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_8",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_8",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 0.333
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_25",
+  "seed": 0,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_25",
+  "seed": 1,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ },
+ {
+  "task": "counting",
+  "param": 12,
+  "model": "syn2pre_graded_25",
+  "seed": 2,
+  "results": {
+   "in_dist": {
+    "episode_acc": 1.0
+   },
+   "extrapolation": {
+    "episode_acc": 0.0
+   }
+  }
+ }
+]
