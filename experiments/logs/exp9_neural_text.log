@@ -1,0 +1,6 @@
+lstm_391186 {'acc': 0.692, 'nll': 1.013, 'bpc': 1.461, 'coverage': 1.0, 'train_s': 327.691, 'steps': 2300, 'val_loss': 1.049, 'params': 1077809, 'threads': 8, 'stopped': 'early stopping'} 330s
+transformer_391186 {'acc': 0.701, 'nll': 1.006, 'bpc': 1.451, 'coverage': 1.0, 'train_s': 2411.019, 'steps': 7000, 'val_loss': 1.035, 'params': 822321, 'threads': 8, 'stopped': 'early stopping'} 2411s
+transformer_128000 {'acc': 0.643, 'nll': 1.244, 'bpc': 1.795, 'coverage': 1.0, 'train_s': 882.795, 'steps': 3100, 'val_loss': 1.209, 'params': 822321, 'threads': 8, 'stopped': 'early stopping'} 883s
+transformer_32000 {'acc': 0.534, 'nll': 1.815, 'bpc': 2.618, 'coverage': 1.0, 'train_s': 478.793, 'steps': 1700, 'val_loss': 1.615, 'params': 822321, 'threads': 8, 'stopped': 'early stopping'} 479s
+transformer_8000 {'acc': 0.345, 'nll': 2.453, 'bpc': 3.539, 'coverage': 1.0, 'train_s': 367.141, 'steps': 1300, 'val_loss': 2.442, 'params': 822321, 'threads': 8, 'stopped': 'early stopping'} 367s
+transformer_2000 {'acc': 0.222, 'nll': 2.85, 'bpc': 4.112, 'coverage': 1.0, 'train_s': 310.905, 'steps': 1100, 'val_loss': 2.827, 'params': 822321, 'threads': 8, 'stopped': 'early stopping'} 311s

@@ -1,0 +1,11 @@
+<section id="fixb2" class="page" data-transition="fade">
+<p class="eyebrow">Experiment 10 · fixing B2</p>
+<h2>Mix B2 into the vote instead of letting it replace it</h2>
+<div class="cards" style="flex:1">
+<div class="card" style="--i:0;padding:44px;gap:18px"><p class="tag">Parity</p><p class="num">+15 to +26</p><h3>points over the original B2</h3><p>at 100–1000 tokens: back to the B2-off level</p></div>
+<div class="card" style="--i:1;padding:44px;gap:18px"><p class="tag">Noisy signal</p><p class="num">−10 to −22 %</p><h3>error against B2 off</h3><p>Mackey–Glass with 5 % noise, at every size: B2 now smooths the noise</p></div>
+<div class="card" style="--i:2;padding:44px;gap:18px"><p class="tag">Recall</p><p class="num">β ≤ 0.5</p><h3>keeps unseen combinations at 100 %</h3><p>from 0.75 up it drops to 0 %; validation cannot see this, so cap β by design</p></div>
+</div>
+<p class="take">One line of code: <b>a = (1 − β) · B1 vote + β · B2</b>, with β chosen on validation; β = 1 is the original, β = 0 is B2 off.</p>
+<aside>Since B2 was the main thing holding Syn²Pre back, I tested the fix that the analysis suggests. Instead of letting B2 replace the attention vote, I mix the two, with a weight beta chosen on validation. On parity, where the original B2 cost up to 27 points, the damage disappears: the mixed version is 15 to 26 points better than the original and back at the level of B2 off. On noisy data it actually helps: with five per cent noise on Mackey–Glass the error is 10 to 22 per cent lower than with B2 off. One warning: on delayed recall, weights up to one half keep the generalisation to unseen combinations, but larger weights destroy it, and the validation set cannot see this because it only contains seen combinations. So the weight should be capped by design. It does not change the ranking: on chaotic series the echo state network and the Gaussian process remain far ahead.</aside>
+</section>

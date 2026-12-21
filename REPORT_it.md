@@ -8,7 +8,7 @@ Syn²Pre (Core 3 LF3) è una macchina di apprendimento sperimentale. Invece di u
 
 La confrontiamo poi con modelli di sequenze dello stato dell’arte e classici (n-grammi Kneser–Ney, LSTM, Transformer, echo state network, reservoir computing di nuova generazione e processi gaussiani) su quattro famiglie di sequenze e quattro compiti di completamento. La studiamo con e senza il suo meccanismo di attenzione (attenzione morbida, esatta, top-1 o nessuna, ciascuna con l’attenzione temporale B2 accesa o spenta) e misuriamo accuratezza, latenza, memoria e fattibilità su un portatile con sola CPU. Ogni modello riceve la stessa calibrazione ottimizzata sulla validazione, e le differenze sono verificate con intervalli di confidenza bootstrap a blocchi appaiati.
 
-È l’attenzione che apprende: senza di essa Syn²Pre riproduce solo le frequenze dei simboli. L’attenzione morbida è il suo modo migliore finché i dati sono scarsi, mentre l’attenzione temporale B2 per lo più vi si sostituisce e abbassa l’accuratezza. Su una regola deterministica a stati finiti con pochi dati, Syn²Pre con attenzione morbida è il metodo più accurato (76 % contro 50–57 % dopo 100 token di una ricorrenza di parità sparsa), un vantaggio che resiste all’ottimizzazione degli iperparametri delle baseline neurali. Con B2 spento generalizza anche il richiamo ritardato a combinazioni di simboli mai viste a ogni intervallo, ribaltando una conclusione precedente che valeva solo con B2 acceso. Sulle serie caotiche a valori reali è 10–1000× meno accurata del reservoir computing e dei processi gaussiani, e sul testo inglese resta 2–6 punti sotto Kneser–Ney a ogni dimensione. Contare oltre le lunghezze di addestramento resta fuori portata.
+È l’attenzione che apprende: senza di essa Syn²Pre riproduce solo le frequenze dei simboli. L’attenzione morbida è il suo modo migliore finché i dati sono scarsi, mentre l’attenzione temporale B2 per lo più vi si sostituisce e abbassa l’accuratezza; mescolare B2 con B1 invece di lasciarla sostituire B1 elimina quel danno. Su una regola deterministica a stati finiti con pochi dati, Syn²Pre con attenzione morbida è il metodo più accurato (76 % contro 50–57 % dopo 100 token di una ricorrenza di parità sparsa), un vantaggio che resiste all’ottimizzazione degli iperparametri delle baseline neurali. Con B2 spento generalizza anche il richiamo ritardato a combinazioni di simboli mai viste a ogni intervallo, ribaltando una conclusione precedente che valeva solo con B2 acceso. Sulle serie caotiche a valori reali è 10–1000× meno accurata del reservoir computing e dei processi gaussiani, e sul testo inglese resta 2–6 punti sotto Kneser–Ney a ogni dimensione. Contare oltre le lunghezze di addestramento resta fuori portata.
 
 Quanto all’efficienza, gran parte del costo dell’implementazione di riferimento si rivela dovuta all’implementazione. Una reimplementazione che dà le stesse risposte (identiche bit per bit o entro 10⁻¹³) è 3–80× più veloce e addestra Syn²Pre sull’intero corpus di 391k caratteri in 2,1 ore su un solo core del portatile, contro circa 40 ore stimate. Senza la plasticità dei contrasti, che non ha effetto, l’addestramento esatto richiede meno di un secondo. La sua latenza è allora paragonabile a quella di un LSTM, e le bastano 15 MB di memoria contro i 290–590 MB dei modelli neurali.
 
@@ -16,7 +16,7 @@ Quanto all’efficienza, gran parte del costo dell’implementazione di riferime
 
 **La macchina.** Syn²Pre memorizza ogni osservazione distinta che vede (un “testimone”) con un conteggio. Risponde a una query, cioè a un’osservazione con parti mancanti, con una media dei testimoni memorizzati pesata da una softmax: un’attenzione sulla propria memoria. Una seconda tabella (B2) conta le transizioni tra testimoni consecutivi, un’attenzione temporale che dà a una sequenza live un passo di contesto in più. In termini standard è una **memoria a nucleo basata su conteggi, online e a passata singola, su finestre di ordine fisso**.
 
-**Lo studio.** L’abbiamo confrontata con n-grammi Kneser–Ney, LSTM, Transformer, echo state network, NVAR e processi gaussiani su otto esperimenti. Abbiamo ripetuto ogni esperimento in otto varianti di attenzione e misurato latenza, memoria e fattibilità sul portatile assegnato: 8 core, 16 GB, nessuna GPU.
+**Lo studio.** L’abbiamo confrontata con n-grammi Kneser–Ney, LSTM, Transformer, echo state network, NVAR e processi gaussiani su dieci esperimenti. Abbiamo ripetuto ogni esperimento in otto varianti di attenzione e misurato latenza, memoria e fattibilità sul portatile assegnato: 8 core, 16 GB, nessuna GPU.
 - Tutti i modelli hanno visto gli stessi dati, sono stati ottimizzati sugli stessi insiemi di validazione e hanno avuto le probabilità calibrate nello stesso modo.
 - Le differenze sono verificate con intervalli di confidenza al 95 %; i numeri sono controllati automaticamente contro i file dei risultati.
 - Syn²Pre è stato pilotato esattamente come lo pilota la sua console (verificato: differenza nulla su 960 previsioni). Il motore ottimizzato dà le stesse risposte dell’originale in ogni condizione.
@@ -26,18 +26,19 @@ Quanto all’efficienza, gran parte del costo dell’implementazione di riferime
 | 1, 8 | regola deterministica a stati finiti (parità sparsa), 100–300 token | **76 % / 91 %** di accuratezza | Transformer ottimizzato 50 % / 71 %; Kneser–Ney 53 % / 82 % | **punto di forza netto**, robusto all’ottimizzazione |
 | 1, 8 | automa a stati finiti rumoroso, 100–1000 token | 67–71 % | LSTM ottimizzato, circa 1 punto meglio da 300 token | alla pari |
 | 2 | serie caotiche a valori reali (Mackey–Glass, Lorenz) | errore a un passo su Lorenz 0,005; previsione valida ≈ 2 tempi di Lyapunov | echo state network: 1,7·10⁻⁶; 8,8 tempi di Lyapunov | **debolezza** (10–1000× peggio) |
-| 3 | inglese a livello di carattere | 67,1 % di accuratezza, 1,9 bit/carattere sull’intero corpus di 391k | Kneser–Ney / LSTM 70 %, 1,5 bit/carattere | 2,6 punti sotto |
+| 3 | inglese a livello di carattere | 67,1 % di accuratezza, 1,9 bit/carattere sull’intero corpus di 391k | Transformer, Kneser–Ney, LSTM: 70 %, 1,5 bit/carattere | 2,6–3,0 punti sotto |
 | 4 | memoria a lungo raggio | richiamo ritardato: 100 % sulle combinazioni escluse con attenzione morbida e B2 spento (0 % con B2 acceso); conteggio: 0 % oltre le lunghezze di addestramento | Transformer 100 % sul richiamo; LSTM 83 % sulle stringhe più lunghe | **richiamo: generalizza; conteggio: fallisce** |
 | A | attenzione accesa/spenta (tutti gli esperimenti) | senza attenzione: solo frequenze dei simboli; attenzione morbida migliore con pochi dati; B2 acceso si sostituisce all’attenzione B1 | — | è la softmax sulla memoria che apprende |
 | 5 | ablazione dei contrasti appresi ψ | nessun effetto misurabile | — | ψ si può togliere |
 | 6 | riempire un buco in qualunque punto di una finestra | 82–86 %, senza riaddestramento | modelli mascherati / KN + regola di Bayes: 85–88 % | comodità, non un vantaggio |
 | E | efficienza sulla CPU del portatile | stesse risposte 3–80× più veloce; intero corpus in 2,1 h; 0,03–0,8 ms per previsione; 15 MB | Kneser–Ney 0,09 ms, LSTM 0,4 ms / 290 MB, Transformer 3,9 ms / 590 MB | **fattibile e leggera** |
+| F | correggere B2: mescolarlo con B1 invece di sostituire B1 (Esp. 10) | parità: da 15 a 26 punti sopra il B2 originale, di nuovo al livello di B2 spento; Mackey–Glass rumoroso: errore dal 10 al 22 % più basso che con B2 spento | — | **B2 si corregge con una riga** |
 
 **Quando usare Syn²Pre.** Piccoli insiemi di dati simbolici, in particolare regole deterministiche e non lisce come la parità, dove poche centinaia di osservazioni vanno usate subito e ogni risposta deve essere tracciabile. Va usata con attenzione morbida e B2 spento. Non richiede ciclo di addestramento né ottimizzazione, gira comodamente sulla CPU di un portatile, e una sola relazione appresa risponde a domande in qualunque direzione.
 
 **Quando non usarla.**
 - Segnali continui: reservoir computing e processi gaussiani sono più accurati di ordini di grandezza, e B2 peggiora le previsioni.
-- Dati grandi e ad alta entropia come il testo: n-grammi e LSTM restano più accurati, anche ora che Syn²Pre si può addestrare su questi dati.
+- Dati grandi e ad alta entropia come il testo: n-grammi, LSTM e Transformer restano più accurati, anche ora che Syn²Pre si può addestrare su questi dati.
 - Qualunque dipendenza più lunga della finestra, o la generalizzazione a lunghezze mai viste.
 - Applicazioni che richiedono probabilità calibrate così come escono: le uscite grezze vanno smussate esternamente.
 
@@ -57,7 +58,8 @@ Abbiamo quindi scelto quattro problemi che vanno dalla combinazione più favorev
 - una prova della sua capacità di **completamento bidirezionale**, cioè di riempire un token mancante in qualunque punto di una finestra (Esperimento 6);
 - **tempi puliti** dell’implementazione di riferimento (Esperimento 7);
 - un controllo di robustezza contro **baseline neurali ottimizzate e deterministiche** (Esperimento 8);
-- la ripetizione di ogni esperimento **con e senza attenzione** (Parte 4);
+- le baseline neurali sul testo riaddestrate **senza limite di tempo** (Esperimento 9);
+- la ripetizione di ogni esperimento **con e senza attenzione** (Parte 4), e una **correzione di B2** messa alla prova (Esperimento 10, §4.6);
 - uno **studio di efficienza** sulla CPU del portatile, con un motore ottimizzato che dà le stesse risposte (Parte 5).
 
 | # | tipo di sequenza | problema | ci si aspetta che Syn²Pre… |
@@ -443,7 +445,7 @@ Tutti i modelli a N ≤ 32k sono calibrati con la stessa interpolazione con l’
     - Il peso di interpolazione scelto è grande (λ = 0,2–0,5, contro 10⁻⁴–0,5 delle baseline): Syn²Pre ha bisogno di uno smussamento forte.
 - **Copertura e ordine.** Gli ordini più alti sono più specifici ma rispondono a meno query in modalità rigida (l’ordine 4 a 2k risponde solo al 34 %). La macchina non ha un meccanismo di back-off come quello di Kneser–Ney per combinare gli ordini.
 - **La scalabilità era il vero limite dell’implementazione di riferimento.** Addestrare Syn²Pre su 32k caratteri richiedeva 1,3 h (ordine 3), tutto in Python/NumPy con costo O(N²), contro pochi secondi di Kneser–Ney su 391k caratteri e 26 minuti dell’LSTM. Il motore ottimizzato (Parte 5) rimuove questo limite e la Parte 4 confronta Syn²Pre anche a 128k e 391k (§4.3).
-- **Nota sul Transformer.** Si ferma a 1,79 bpc sui dati completi per il budget di tempo CPU (25 min): a questa scala è sotto-addestrato rispetto all’LSTM.
+- **Nota sul Transformer.** Si ferma a 1,79 bpc sui dati completi per il budget di tempo CPU (25 min): a questa scala è sotto-addestrato rispetto all’LSTM. L’Esperimento 9 (§3.10) lo riaddestra senza limite: 70,1 % e 1,45 bpc sull’intero corpus, il migliore di tutti i modelli.
 
 <div class="verdict">
 
@@ -621,6 +623,26 @@ Tutti i modelli ricevono la stessa calibrazione λ.
 
 </div>
 
+## 3.10 Esperimento 9 — baseline neurali sul testo senza limite di tempo
+
+**Perché.** Nell’Esperimento 3 i modelli neurali sono stati addestrati con un budget di 25 minuti di tempo reale su una CPU condivisa. Ogni esecuzione del Transformer, e l’LSTM sull’intero corpus, si sono fermate su quel budget, quindi i loro risultati sul testo potevano essere limiti inferiori (§6.3).
+
+**Protocollo.** Quelle sei esecuzioni sono ripetute con gli stessi modelli, dati, ritagli e iperparametri, ma con 8 thread di PyTorch (uno per core fisico, l’impostazione più veloce su questo portatile, §5.3) e senza limite di tempo: al più 30 000 passi, con l’arresto anticipato sulla loss di validazione a decidere quando fermarsi (`experiments/exp9_neural_text.py`). Ogni esecuzione è terminata per arresto anticipato. L’accuratezza è sulle stesse 1 992 posizioni di test dell’Esperimento 3, e i bit per carattere non sono calibrati, come per le baseline dell’Esperimento 3.
+
+| modello | N | acc. (Esp. 3) | bpc (Esp. 3) | passi (Esp. 3) | acc. (senza limite) | bpc (senza limite) | passi (senza limite) | fermato da |
+|---|---|---|---|---|---|---|---|---|
+| LSTM | 391186 | 0,698 | 1,46 | 2300 | 0,692 | 1,46 | 2300 | arresto anticipato |
+| Transformer | 391186 | 0,615 | 1,79 | 1000 | 0,701 | 1,45 | 7000 | arresto anticipato |
+| Transformer | 128000 | 0,614 | 1,83 | 1100 | 0,643 | 1,80 | 3100 | arresto anticipato |
+| Transformer | 32000 | 0,534 | 2,62 | 1100 | 0,534 | 2,62 | 1700 | arresto anticipato |
+| Transformer | 8000 | 0,345 | 3,54 | 1100 | 0,345 | 3,54 | 1300 | arresto anticipato |
+| Transformer | 2000 | 0,222 | 4,11 | 1100 | 0,222 | 4,11 | 1100 | arresto anticipato |
+
+- **Solo le due esecuzioni più grandi del Transformer erano state interrotte.** Con abbastanza passi il Transformer arriva al 70,1 % e a 1,45 bit/carattere sull’intero corpus, contro il 61,5 % e 1,79 dopo 1 000 passi, ed è di poco davanti a Kneser–Ney (69,7 %, 1,52) e all’LSTM (69,8 %, 1,46). A 128k sale dal 61,4 % al 64,3 %.
+- **Le altre esecuzioni erano già arrivate a convergenza.** Da 2k a 32k caratteri il miglior checkpoint del Transformer arrivava prima del vecchio limite, quindi i risultati sono identici. L’LSTM sull’intero corpus si ferma agli stessi 2 300 passi; la sua accuratezza differisce di 0,6 punti perché l’addestramento su più thread non è riproducibile bit per bit.
+- **Cosa cambia per Syn²Pre.** Sull’intero corpus la sua variante migliore (67,1 %, §4.3) è 3,0 punti sotto il modello migliore invece di 2,6, e a 128k è circa 2 punti sotto tutte e tre le baseline. I risultati con pochi dati, dove Syn²Pre vince, non sono mai dipesi dal limite di tempo.
+- **Costo.** Il Transformer sull’intero corpus ha richiesto circa 40 minuti (7 000 passi) con 8 thread, mentre giravano altri job.
+
 # Parte 4 — Syn²Pre con e senza attenzione
 
 Ogni esperimento della Parte 3 è stato rieseguito nelle otto varianti del §1.7: attenzione morbida, esatta, top-1 o nessuna, ciascuna con l’attenzione temporale B2 accesa o spenta. Il motore verificato come equivalente del §5.1 ha reso possibile questo lavoro. Ogni variante sceglie il proprio ordine di finestra sull’insieme di validazione, e dati, suddivisioni, semi e posizioni valutate sono quelli della Parte 3, così che le previsioni salvate delle baseline siano confrontate posizione per posizione. Dove le due esecuzioni si sovrappongono, la nuova riproduce esattamente i numeri della Parte 3 (ad esempio sulla parità a N = 100: 0,764 per l’attenzione morbida con B2 spento, 0,690 per l’attenzione esatta con B2 acceso).
@@ -685,7 +707,7 @@ Ogni variante di Syn²Pre usa l’ordine di finestra (2, 3 o 4; 3 o 4 a 391k) sc
 
 - **Syn²Pre ora arriva all’intero corpus.** Con il motore ottimizzato, l’addestramento su tutti i 391k caratteri ha richiesto 2,1 ore su un solo core con l’ordine 3 (24 643 testimoni) e 3,3 ore con l’ordine 4 (49 395 testimoni), e su 128k caratteri 45 minuti (ordine 3) o 65 minuti (ordine 4), tutto misurato mentre altri job condividevano la CPU. Per l’implementazione di riferimento si stimano circa 40 ore per l’intero corpus (§3.8).
 - **Il modo di attenzione migliore cambia con la quantità di dati.** Fino a 128k caratteri l’attenzione morbida con B2 spento e quella esatta con B2 acceso restano entro 0,3 punti l’una dall’altra a ogni dimensione (la top-1 è altrettanto vicina a 32k). A 391k entrambe scelgono l’ordine di finestra 4, e l’attenzione esatta con B2 acceso è avanti di 1,9 punti (0,671 contro 0,652; IC appaiato al 95 % [0,8, 3,1] punti). Con così tanti dati quasi ogni contesto ha corrispondenze esatte (copertura 0,98), quindi la tabella esatta è affidabile, e B2 aggiunge un ulteriore passo di contesto esatto. La finestra conta più del modo di attenzione: con l’ordine 3 il divario era di 5 punti (0,655 contro 0,604), e l’ordine 4 fa guadagnare all’attenzione morbida 4,8 punti.
-- **Rispetto alle baseline.** A 391k la migliore variante di Syn²Pre è 2,6 punti sotto Kneser–Ney (0,697) e 2,7 sotto l’LSTM (0,698), e 5,6 punti sopra il Transformer limitato dal budget (0,615); a 128k è 2 punti sotto Kneser–Ney e l’LSTM e 1 punto sopra il Transformer. Le sue probabilità restano il lato debole: 1,93 bit/carattere nel caso migliore, contro 1,46–1,79.
+- **Rispetto alle baseline.** A 391k la migliore variante di Syn²Pre è 2,6 punti sotto Kneser–Ney (0,697) e 2,7 sotto l’LSTM (0,698), e 3,0 sotto il Transformer addestrato fino a convergenza (0,701, Esperimento 9; 0,615 con il limite di tempo dell’Esperimento 3). A 128k è circa 2 punti sotto tutti e tre (Transformer 0,643 nell’Esperimento 9). Le sue probabilità restano il lato debole: 1,93 bit/carattere nel caso migliore, contro 1,45–1,52.
 - **Senza attenzione** Syn²Pre restituisce le frequenze dei caratteri (0,151); B2 da solo, una catena di Markov sulle finestre memorizzate, arriva a 0,581 a 391k.
 
 ## 4.4 Memoria a lungo raggio
@@ -710,9 +732,30 @@ Qui l’ablazione cambia una conclusione della Parte 3. Lì l’esperimento a lu
 
 L’attenzione morbida è di nuovo la migliore modalità di Syn²Pre, e il suo vantaggio è massimo quando le corrispondenze esatte sono rare. Con la finestra completa di 8 token a N = 300 l’attenzione morbida arriva a 0,776 contro 0,658 della corrispondenza esatta, che risponde solo al 68 % delle query. Nessuna modalità raggiunge i modelli mascherati dedicati (§3.7).
 
+## 4.6 Correggere B2: mescolare invece di sostituire (Esperimento 10)
+
+L’ablazione mostra perché B2 peggiora le cose: quando è acceso, il codice *sostituisce* l’attenzione B1 con la previsione di B2 (`if dst.sum(): a = dst`, §1.4). L’Esperimento 10 prova la correzione proposta nel §6.4: mescolare le due, a = (1 − β) · a_B1 + β · a_B2. β = 1 è la modalità live di riferimento e β = 0 è B2 spento. β ∈ {0, 0,1, 0,25, 0,5, 0,75, 0,9, 1} è scelto sulla validazione insieme all’ordine della finestra, con i dati, le suddivisioni e i semi della Parte 4. La modifica è una riga nel motore ottimizzato (`experiments/exp10_b2mix.py`); se non impostata, il motore riproduce il riferimento, e β = 1 e β = 0 riproducono le previsioni live e con B2 spento entro 10⁻¹⁵.
+
+| compito | B2 spento | B2 sostituisce (riferimento) | B2 mescolato |
+|---|---|---|---|
+| parità, attenzione morbida, N = 100 | 0,764 | 0,556 | 0,764 |
+| parità, attenzione morbida, N = 1000 | 0,938 | 0,774 | 0,920 |
+| automa rumoroso, attenzione morbida, N = 1000 | 0,706 | 0,688 | 0,713 |
+| automa rumoroso, esatta, N = 100 | 0,661 | 0,673 | 0,681 |
+| Mackey–Glass, rumore 5 %, N = 4000 (NRMSE) | 0,0679 | 0,1876 | 0,0533 |
+| Lorenz-63, N = 4000 (NRMSE) | 0,0148 | 0,3950 | 0,0148 |
+
+Le accuratezze sono medie di 3 semi, gli NRMSE medie geometriche; tutte le dimensioni e gli intervalli di confidenza appaiati sono nell’Appendice D.
+
+- **Mescolare elimina il danno.** Sulla parità la versione mescolata è da 15 a 26 punti sopra il riferimento a N = 100–1000 (gli IC appaiati al 95 % escludono lo 0), e sulle serie caotiche l’errore a un passo torna da 2,6–27 volte peggiore al livello di B2 spento o sotto.
+- **Aiuta dove i dati sono rumorosi.** Sull’automa rumoroso guadagna fino a 2,1 punti rispetto a B2 spento (attenzione esatta, N = 100; significativo fino a N = 3000). Su Mackey–Glass con il 5 % di rumore il suo errore è dal 10 al 22 % più basso che con B2 spento a ogni dimensione: fare la media tra il successore di B2 e il voto corrente smussa il rumore.
+- **Non aiuta su una regola deterministica o su un flusso pulito.** Sulla parità e su Lorenz-63 la validazione sceglie β vicino a 0 (sempre 0 su Lorenz-63), e i risultati mescolati coincidono con B2 spento. Sulla parità a N = 1000 la validazione ha scelto β = 0,9 su due semi, e il risultato è 1,7 punti sotto B2 spento.
+- **Il richiamo richiede un limite, non un’ottimizzazione.** Con l’attenzione morbida, β ≤ 0,5 mantiene il 100 % sulle combinazioni mai viste a T = 5 e 20, e β ≥ 0,75 lo fa scendere allo 0 %. Gli episodi di validazione contengono solo combinazioni viste, su cui ogni β ottiene il 100 %, quindi la validazione non può trovare questo limite: la generalizzazione va protetta per costruzione, tenendo β ≤ 0,5.
+- **La classifica non cambia.** B2 mescolato resta molto dietro la echo state network e il processo gaussiano sulle serie caotiche. La correzione rende B2 da dannoso a neutro o un po’ utile; non trasforma Syn²Pre in un buon previsore.
+
 <div class="verdict">
 
-**Verdetto sull’attenzione.** La softmax di Syn²Pre sulle finestre memorizzate è il meccanismo che apprende. Nella forma morbida è anche il modo migliore di usarla finché i dati sono scarsi o moderati: è la migliore o entro mezzo punto dalla migliore su ogni compito fino a 128k caratteri di testo, nettamente davanti all’attenzione esatta e alla top-1 sui dati piccoli, ed è l’unica variante che generalizza nel richiamo ritardato. L’attenzione temporale B2 per lo più le va contro: quando è accesa prevale sull’attenzione B1 e abbassa l’accuratezza, tranne in due casi in cui fornisce un passo mancante di contesto esatto: una finestra troppo corta di un passo, e il testo abbondante, dove l’attenzione esatta con B2 diventa il modo migliore.
+**Verdetto sull’attenzione.** La softmax di Syn²Pre sulle finestre memorizzate è il meccanismo che apprende. Nella forma morbida è anche il modo migliore di usarla finché i dati sono scarsi o moderati: è la migliore o entro mezzo punto dalla migliore su ogni compito fino a 128k caratteri di testo, nettamente davanti all’attenzione esatta e alla top-1 sui dati piccoli, ed è l’unica variante che generalizza nel richiamo ritardato. L’attenzione temporale B2 per lo più le va contro: quando è accesa prevale sull’attenzione B1 e abbassa l’accuratezza, tranne in due casi in cui fornisce un passo mancante di contesto esatto: una finestra troppo corta di un passo, e il testo abbondante, dove l’attenzione esatta con B2 diventa il modo migliore. Mescolare B2 con B1 invece di sostituirla (§4.6) elimina questo danno e rende B2 un po’ utile sui dati rumorosi.
 
 </div>
 
@@ -802,7 +845,7 @@ La figura del §5.3 mette insieme accuratezza e latenza.
 | probabilità calibrate | scarse se grezze; **buone dopo un parametro di smussamento** sui dati a stati finiti; sotto Kneser–Ney sul testo | Kneser–Ney, LSTM |
 | dinamiche reali lisce | debole: errore 10–1000× più alto, 65–500× anche con target Δ | ESN, GP |
 | previsione a più passi | circa 2 tempi di Lyapunov | ESN 8,8 |
-| modo di attenzione | attenzione morbida migliore con pochi dati; B2 acceso vi si sostituisce | — |
+| modo di attenzione | attenzione morbida migliore con pochi dati; B2 acceso vi si sostituisce, a meno che non venga mescolato con B1 (§4.6) | — |
 | dati grandi (> 10⁴ finestre) | riferimento: impraticabile (≈ 40 h per 391k caratteri); motore ottimizzato: 2,1 h; senza ψ (esatta): secondi | Kneser–Ney (1 s), LSTM (≈ 4 min con 8 thread) |
 | latenza e memoria sulla CPU di un portatile | 0,03–0,8 ms per previsione, 15 MB a 32k caratteri | Kneser–Ney 0,09 ms / 8 MB; LSTM 0,4 ms / 290 MB; Transformer 3,9 ms / 590 MB |
 | dipendenze più lunghe della finestra | **impossibile** | Transformer, LSTM |
@@ -828,7 +871,7 @@ I metodi concorrenti hanno tutti qualcosa che a Syn²Pre manca:
 
 ## 6.3 Minacce alla validità
 
-- **Calcolo.** Tutti i modelli sono stati addestrati su CPU, e i modelli neurali sono piccoli (≤ 1,1M parametri). Il Transformer sui dati completi dell’Esperimento 3 è chiaramente sottoaddestrato, quindi i numeri neurali dell’Esperimento 3 sono limiti inferiori. Ciò non tocca le conclusioni qualitative, che dipendono dai regimi con pochi dati e dai fallimenti strutturali.
+- **Calcolo.** Tutti i modelli sono stati addestrati su CPU, e i modelli neurali sono piccoli (≤ 1,1M parametri). Nell’Esperimento 3 il Transformer a 128k e 391k caratteri si è fermato su un limite di 25 minuti; l’Esperimento 9 riaddestra fino a convergenza ogni esecuzione limitata (§3.10), quindi il confronto sul testo non sottostima più i modelli neurali. Reti più grandi, che un portatile non può addestrare in tempi ragionevoli, farebbero probabilmente ancora meglio sull’intero corpus; ciò non tocca le conclusioni con pochi dati.
 - **Variabilità tra esecuzioni dei modelli neurali.** Negli Esperimenti 1–4 e 6 i modelli neurali sono stati addestrati su più thread con un budget di tempo, il che non è riproducibile bit per bit: ripetere l’Esperimento 1 ha cambiato l’accuratezza del Transformer sulla parità a N = 10 000 da 0,895 a 0,856. L’Esperimento 8 elimina il problema per i confronti con pochi dati su cui poggia l’affermazione positiva principale: addestra in modo deterministico, e due esecuzioni sono risultate identiche bit per bit. Le conclusioni degli altri esperimenti dipendono da differenze grandi o strutturali che questa variabilità non può spiegare.
 - **Famiglia di calibrazione.** Tutti i modelli ricevono la stessa interpolazione a un parametro. Una calibrazione più ricca (per esempio un back-off alla Kneser–Ney per Syn²Pre) potrebbe aiutarla ancora, ma non valuterebbe più la macchina così come è distribuita.
 - **Semi.** L’Esperimento 3 usa un’unica suddivisione del corpus; i suoi intervalli riflettono solo il campionamento sulle posizioni di test.
@@ -842,16 +885,16 @@ I metodi concorrenti hanno tutti qualcosa che a Syn²Pre manca:
 ## 6.4 Possibili miglioramenti suggeriti dagli esperimenti
 
 1. **Back-off e smussamento dentro la macchina.** Un solo peso di interpolazione globale rende già competitive le probabilità di Syn²Pre sui dati a stati finiti. Un back-off alla Kneser–Ney tra ordini di finestra affronterebbe anche la copertura sul testo.
-2. **Mescolare invece di sostituire nella diade.** Usare B2 solo quando l’attualità precedente è esatta (dati simbolici), o mescolarne la previsione con l’attenzione B1 invece di sostituirla. La Parte 4 mostra cosa c’è in gioco: B2 si sostituisce all’attenzione morbida e costa fino a 27 punti sulla parità e ogni generalizzazione nel richiamo ritardato.
+2. **Mescolare invece di sostituire nella diade.** Provato in questo studio (§4.6): mescolare la previsione di B2 con l’attenzione B1, con il peso β scelto sulla validazione, elimina il danno di B2 (fino a 26 punti sulla parità, da 2,6 a 27 volte l’errore sulle serie caotiche) e lo rende un po’ utile sui dati rumorosi. Il richiamo ritardato mantiene la sua generalizzazione solo con β ≤ 0,5, un limite che la validazione sulle combinazioni viste non può trovare, quindi il peso va limitato per costruzione.
 3. **Strutture dati incrementali.** Fatto in questo studio (§5.1): array preallocati, B2 a interi e distanze sugli identificativi dei simboli danno le stesse risposte 3–80× più in fretta. Hashing per le corrispondenze esatte e vicini approssimati (per esempio KD-tree) per l’attenzione morbida eliminerebbero la scansione lineare residua per query.
 4. **Regressione lineare locale** invece di una media pesata nella modalità graduata, per avvicinarsi all’accuratezza di GP/NVAR sui flussi.
 5. **Togliere ψ.** Non ha effetto misurabile (Esperimento 5), e senza di essa l’addestramento esatto diventa un aggiornamento a tempo costante (§5.2).
 
 # Conclusione
 
-Syn²Pre è una memoria associativa online, esatta e trasparente su finestre di ordine fisso, e la sua legge di inferenza è un’attenzione softmax su quelle finestre memorizzate. È quell’attenzione che apprende. L’attenzione morbida, che permette alla macchina di votare tra vicini prossimi, è il suo modo migliore: su una piccola regola deterministica a stati finiti è il metodo più accurato tra quelli provati, con margini significativi su Kneser–Ney, LSTM e Transformer, comprese reti ottimizzate e riproducibili. Con B2 spento generalizza anche il richiamo ritardato a combinazioni di simboli mai viste. L’attenzione temporale B2 per lo più le va contro: quando è accesa sostituisce l’attenzione B1 con il successore registrato dello stato precedente, il che è giusto per le ricorrenze esatte e sbagliato quasi ovunque altrove. La plasticità dei contrasti ψ non ha effetto misurabile.
+Syn²Pre è una memoria associativa online, esatta e trasparente su finestre di ordine fisso, e la sua legge di inferenza è un’attenzione softmax su quelle finestre memorizzate. È quell’attenzione che apprende. L’attenzione morbida, che permette alla macchina di votare tra vicini prossimi, è il suo modo migliore: su una piccola regola deterministica a stati finiti è il metodo più accurato tra quelli provati, con margini significativi su Kneser–Ney, LSTM e Transformer, comprese reti ottimizzate e riproducibili. Con B2 spento generalizza anche il richiamo ritardato a combinazioni di simboli mai viste. L’attenzione temporale B2 per lo più le va contro: quando è accesa sostituisce l’attenzione B1 con il successore registrato dello stato precedente, il che è giusto per le ricorrenze esatte e sbagliato quasi ovunque altrove. Mescolare le due invece, una modifica di una riga, elimina quel danno e rende B2 un po’ utile sui dati rumorosi. La plasticità dei contrasti ψ non ha effetto misurabile.
 
-I metodi standard vincono non appena i dati sono continui, grandi e ad alta entropia, o richiedono memoria oltre la finestra. Il reservoir computing e i processi gaussiani sono più accurati di ordini di grandezza sulle serie caotiche, e n-grammi e LSTM restano avanti sul testo anche quando Syn²Pre è addestrata sull’intero corpus.
+I metodi standard vincono non appena i dati sono continui, grandi e ad alta entropia, o richiedono memoria oltre la finestra. Il reservoir computing e i processi gaussiani sono più accurati di ordini di grandezza sulle serie caotiche, e n-grammi, LSTM e un Transformer addestrato a fondo restano avanti sul testo anche quando Syn²Pre è addestrata sull’intero corpus.
 
 Su un portatile con sola CPU il quadro è migliore di quanto suggerisca l’implementazione di riferimento. Un motore che dà le stesse risposte è fino a 80× più veloce e addestra Syn²Pre sull’intero corpus di testo in due ore su un solo core. Senza ψ l’addestramento esatto è di fatto gratuito. La sua latenza è allora paragonabile a quella di un LSTM e il suo ingombro di memoria è il più piccolo tra i modelli appresi. Syn²Pre è praticabile su hardware modesto; dove non è accurata, la causa è il suo bias induttivo, non il suo costo.
 
@@ -878,7 +921,7 @@ Su un portatile con sola CPU il quadro è migliore di quanto suggerisca l’impl
 
 # Appendice A — Riproducibilità
 
-Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 23 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5, e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (338 controlli, 0 incongruenze). I singoli passi sono:
+Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5, e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (366 controlli, 0 incongruenze). I singoli passi sono:
 
 ```
 cd experiments
@@ -900,6 +943,9 @@ OPENBLAS_NUM_THREADS=1 $PY exp7_timing.py            # tempi, da eseguire DA SOL
 $PY verify_fastsyn.py                                # motore ottimizzato contro l’originale (~10 min)
 $PY exp_attention.py                                # ablazione dell’attenzione, 144 job su 15 worker (~2,1 h)
 $PY exp_latency.py                                  # latenza / memoria / throughput, DA SOLO a macchina inattiva (~30 min)
+$PY exp10_b2mix.py                                  # Esp. 10: B2 mescolato con B1 invece di sostituirla (~1 h su 6 worker)
+$PY exp9_neural_text.py                             # Esp. 9: baseline neurali sul testo senza limite di tempo (8 thread, ~3 h)
+LANG_REPORT=it $PY analysis_b2mix.py                # tabelle degli Esp. 9-10 (results_extra_it.md)
 EXTRA=1 $PY analysis_attn.py                        # figure e tabelle delle Parti 4-5 (inglese)
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # le stesse in italiano (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
@@ -923,6 +969,7 @@ bash ../report_build/build.sh it                    # REPORT_it.pdf da REPORT_it
 | `experiments/exp_attention.py`, `results/attn/*.json` | ablazione dell’attenzione (Parte 4) |
 | `experiments/exp_latency.py`, `results/exp_latency.json` | latenza, memoria e throughput sulla CPU del portatile (Parte 5) |
 | `experiments/analysis_attn.py` | figure e tabelle delle Parti 4–5 |
+| `experiments/exp9_neural_text.py`, `exp10_b2mix.py`, `analysis_b2mix.py` | Esperimenti 9 (baseline neurali sul testo senza limite di tempo) e 10 (B2 mescolato), e le loro tabelle |
 | `results_tables.md` | tutte le tabelle della Parte 3 (anche Appendice B) |
 | `results_attention_it.md` | tutte le tabelle delle Parti 4–5 (anche Appendice D) |
 
@@ -1251,6 +1298,7 @@ Una prima versione di questo report è stata rivista dopo un esame critico del p
 | Tempi misurati su una macchina sovraccarica | Esperimento 7, un thread per metodo su macchina inattiva | vedi §3.8 |
 | Dopo varie revisioni i numeri nel testo potevano non coincidere con i risultati rigenerati | `audit_report.py` (tutte le tabelle del testo principale) e un controllo manuale della prosa | tabelle: 0 numeri incongruenti su 237; prosa: corrette 15 affermazioni superate o troppo generali |
 | Il meccanismo di attenzione non era individuato né provato, e l’efficienza era misurata solo sull’implementazione di riferimento | §1.7 (dov’è l’attenzione), Parte 4 (ogni esperimento in otto varianti di attenzione), Parte 5 (motore ottimizzato equivalente, latenza e memoria sulla CPU del portatile) | il richiamo ritardato generalizza con B2 spento (lo 0 % precedente valeva solo con B2 acceso); l’intero corpus di testo è ora praticabile (2,1 h) |
+| Le baseline neurali sul testo si fermavano su un limite di tempo; il danno di B2 era diagnosticato ma nessuna correzione era provata | Esperimento 9 (esecuzioni limitate riaddestrate fino a convergenza, 8 thread) ed Esperimento 10 (B2 mescolato con B1, §4.6) | il Transformer diventa il miglior modello sul testo sull’intero corpus (70,1 %); mescolare elimina il danno di B2 e aiuta un po’ sui dati rumorosi |
 | Nessuna quantificazione dell’incertezza | IC bootstrap a blocchi appaiati (Esp. 1, 3), intervalli t (Esp. 2), intervalli di Wilson (Esp. 4) | confronti del tipo “Syn²Pre 53,9 % contro Transformer 53,4 %” sono ora verificati invece che solo ordinati |
 
 Il quadro qualitativo (eccellente su piccoli dati simbolici a stati finiti, debole sui flussi, limitata sul testo) è invariato, con una correzione venuta dallo studio dell’attenzione: entro la sua finestra, Syn²Pre con attenzione morbida e B2 spento generalizza a combinazioni mai viste; restano fuori portata solo le dipendenze oltre la finestra e la generalizzazione in lunghezza. Le revisioni hanno rafforzato il primo punto, corretto diverse affermazioni secondarie e aggiunto nuovi risultati: il riempimento nativo è meno accurato dei modelli dedicati; la plasticità dei contrasti ψ non ha effetto misurabile; e sull’automa stocastico un LSTM ottimizzato è di poco migliore di Syn²Pre da 300 token, mentre le vittorie sulla parità resistono all’ottimizzazione.
@@ -1592,3 +1640,83 @@ Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore
 | mg_2000 | gp | 15.7 | – | 0.105 | 0.114 | 571 | – | – |
 | mg_2000 | nvar | 0.00935 | – | 0.193 | 0.208 | 1.29 | – | – |
 | mg_2000 | esn | 0.204 | – | 0.0415 | 0.0576 | 25.2 | – | – |
+
+## Esperimenti 9 e 10
+
+Generate da `experiments/analysis_b2mix.py` a partire da `experiments/results/b2mix/` e `experiments/results/exp9_neural_text.json`.
+
+### Esp. 10 — B2 mescolato sulle sorgenti a stati finiti: accuratezza di test (media di 3 semi); IC appaiato al 95 %, grassetto = esclude 0
+
+**parità sparsa, attenzione morbida**
+
+| N | B2 spento | B2 sostituisce (originale) | B2 mescolato | β scelto (3 semi) | mescolato − originale (punti) | mescolato − spento (punti) |
+|---|---|---|---|---|---|---|
+| 100 | 0,764 | 0,556 | 0,764 | 0,0, 0,0, 0,0 | **+20,8 [+19,2, +22,5]** | +0,0 [+0,0, +0,0] |
+| 300 | 0,910 | 0,644 | 0,908 | 0,75, 0,0, 0,0 | **+26,4 [+24,6, +28,5]** | -0,2 [-1,0, +0,2] |
+| 1000 | 0,938 | 0,774 | 0,920 | 0,9, 0,9, 0,0 | **+14,6 [+12,9, +16,4]** | **-1,7 [-3,0, -0,8]** |
+| 3000 | 0,945 | 0,900 | 0,944 | 0,0, 0,25, 0,75 | **+4,4 [+3,7, +5,2]** | **-0,1 [-0,1, -0,0]** |
+| 10000 | 0,945 | 0,940 | 0,945 | 0,1, 0,1, 0,5 | **+0,4 [+0,2, +0,7]** | -0,0 [-0,1, +0,0] |
+
+**parità sparsa, attenzione esatta**
+
+| N | B2 spento | B2 sostituisce (originale) | B2 mescolato | β scelto (3 semi) | mescolato − originale (punti) | mescolato − spento (punti) |
+|---|---|---|---|---|---|---|
+| 100 | 0,689 | 0,690 | 0,690 | 1,0, 0,0, 0,0 | +0,0 [+0,0, +0,0] | **+0,1 [+0,1, +0,2]** |
+| 300 | 0,878 | 0,877 | 0,878 | 1,0, 0,0, 0,0 | **+0,1 [+0,1, +0,2]** | +0,0 [+0,0, +0,0] |
+| 1000 | 0,921 | 0,912 | 0,912 | 0,9, 0,9, 1,0 | +0,0 [+0,0, +0,0] | **-0,9 [-1,5, -0,4]** |
+| 3000 | 0,943 | 0,940 | 0,942 | 0,5, 0,25, 1,0 | +0,2 [+0,0, +0,6] | **-0,1 [-0,1, -0,0]** |
+| 10000 | 0,945 | 0,945 | 0,945 | 0,25, 0,1, 0,5 | +0,0 [+0,0, +0,0] | -0,0 [-0,1, +0,0] |
+
+**automa rumoroso, attenzione morbida**
+
+| N | B2 spento | B2 sostituisce (originale) | B2 mescolato | β scelto (3 semi) | mescolato − originale (punti) | mescolato − spento (punti) |
+|---|---|---|---|---|---|---|
+| 100 | 0,678 | 0,639 | 0,666 | 0,75, 0,75, 0,25 | **+2,7 [+2,0, +3,3]** | **-1,1 [-1,7, -0,6]** |
+| 300 | 0,695 | 0,676 | 0,695 | 0,9, 0,25, 0,25 | **+2,0 [+1,4, +2,4]** | +0,1 [-0,3, +0,4] |
+| 1000 | 0,706 | 0,688 | 0,713 | 0,0, 0,25, 0,5 | **+2,5 [+2,1, +3,0]** | **+0,7 [+0,4, +1,1]** |
+| 3000 | 0,721 | 0,718 | 0,725 | 1,0, 0,5, 0,75 | **+0,6 [+0,3, +0,9]** | **+0,3 [+0,0, +0,5]** |
+| 10000 | 0,731 | 0,724 | 0,731 | 1,0, 0,75, 0,75 | **+0,7 [+0,4, +1,0]** | +0,0 [-0,3, +0,4] |
+
+**automa rumoroso, attenzione esatta**
+
+| N | B2 spento | B2 sostituisce (originale) | B2 mescolato | β scelto (3 semi) | mescolato − originale (punti) | mescolato − spento (punti) |
+|---|---|---|---|---|---|---|
+| 100 | 0,661 | 0,673 | 0,681 | 0,75, 0,75, 0,75 | **+0,9 [+0,6, +1,1]** | **+2,1 [+1,7, +2,4]** |
+| 300 | 0,693 | 0,697 | 0,699 | 0,9, 0,75, 0,25 | +0,2 [-0,1, +0,6] | **+0,6 [+0,2, +0,9]** |
+| 1000 | 0,704 | 0,706 | 0,711 | 0,75, 0,5, 0,5 | **+0,5 [+0,1, +0,8]** | **+0,6 [+0,3, +1,0]** |
+| 3000 | 0,721 | 0,722 | 0,725 | 0,1, 0,5, 0,75 | **+0,3 [+0,0, +0,5]** | **+0,3 [+0,1, +0,6]** |
+| 10000 | 0,730 | 0,730 | 0,731 | 1,0, 0,75, 0,75 | +0,1 [-0,1, +0,3] | +0,1 [-0,1, +0,3] |
+
+### Esp. 10 — B2 mescolato sulle serie caotiche: NRMSE a un passo, attenzione morbida (media geometrica di 3 semi)
+
+| serie | N | B2 spento | B2 sostituisce (originale) | B2 mescolato | β scelto |
+|---|---|---|---|---|---|
+| Mackey–Glass | 250 | 0,1152 | 0,3907 | 0,1080 | 0,5, 0,75, 0,25 |
+| Mackey–Glass | 1000 | 0,0437 | 0,4007 | 0,0422 | 0,25, 0,5, 0,25 |
+| Mackey–Glass | 4000 | 0,0188 | 0,2041 | 0,0189 | 0,5, 0,25, 0,25 |
+| Mackey–Glass, rumore 5 % | 250 | 0,1331 | 0,3582 | 0,1198 | 0,5, 0,9, 0,5 |
+| Mackey–Glass, rumore 5 % | 1000 | 0,0826 | 0,3113 | 0,0670 | 0,75, 0,75, 0,75 |
+| Mackey–Glass, rumore 5 % | 4000 | 0,0679 | 0,1876 | 0,0533 | 0,75, 0,75, 0,75 |
+| Lorenz-63 | 250 | 0,0912 | 0,3718 | 0,0912 | 0,0, 0,0, 0,0 |
+| Lorenz-63 | 1000 | 0,0365 | 0,4733 | 0,0365 | 0,0, 0,0, 0,0 |
+| Lorenz-63 | 4000 | 0,0148 | 0,3950 | 0,0148 | 0,0, 0,0, 0,0 |
+
+### Esp. 10 — B2 mescolato sul richiamo ritardato (finestra T + 4): episodi richiamati per intero, combinazioni viste / mai viste, media di 3 semi
+
+| T | attenzione | β = 0,0 | β = 0,1 | β = 0,25 | β = 0,5 | β = 0,75 | β = 0,9 | β = 1,0 |
+|---|---|---|---|---|---|---|---|---|
+| 5 | morbida | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 |
+| 5 | esatta | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 |
+| 20 | morbida | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 1,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 |
+| 20 | esatta | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 |
+
+### Esp. 9 — baseline neurali sul testo senza limite di tempo (8 thread, arresto anticipato)
+
+| modello | N | acc. (Esp. 3) | bpc (Esp. 3) | passi (Esp. 3) | acc. (senza limite) | bpc (senza limite) | passi (senza limite) | fermato da |
+|---|---|---|---|---|---|---|---|---|
+| LSTM | 391186 | 0,698 | 1,46 | 2300 | 0,692 | 1,46 | 2300 | arresto anticipato |
+| Transformer | 391186 | 0,615 | 1,79 | 1000 | 0,701 | 1,45 | 7000 | arresto anticipato |
+| Transformer | 128000 | 0,614 | 1,83 | 1100 | 0,643 | 1,80 | 3100 | arresto anticipato |
+| Transformer | 32000 | 0,534 | 2,62 | 1100 | 0,534 | 2,62 | 1700 | arresto anticipato |
+| Transformer | 8000 | 0,345 | 3,54 | 1100 | 0,345 | 3,54 | 1300 | arresto anticipato |
+| Transformer | 2000 | 0,222 | 4,11 | 1100 | 0,222 | 4,11 | 1100 | arresto anticipato |

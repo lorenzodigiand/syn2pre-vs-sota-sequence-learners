@@ -4,16 +4,16 @@ Advanced Machine Learning — course project, Lorenzo Di Giandomenico, December 
 
 A study of the **Syn²Pre Core 3 LF3** learning machine (P. Caianiello, DISIM, University of L’Aquila):
 how it works, where its attention mechanism is, and how it compares with Kneser–Ney n-grams, LSTMs,
-Transformers, echo state networks, NVAR and Gaussian processes on eight experiments organised by the kind
+Transformers, echo state networks, NVAR and Gaussian processes on ten experiments organised by the kind
 of sequence, with and without attention, measured for accuracy, latency and feasibility on a CPU-only
 laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 
 | what | where |
 |---|---|
-| Full report, English (75 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
-| Full report, Italian (78 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
+| Full report, English (81 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
+| Full report, Italian (85 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
 | All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
-| Slide deck sources: short talk (15–20 min, 13 slides) and full talk (23 slides) | English: [`slides_src/en_short`](slides_src/en_short) · [`slides_src/en_long`](slides_src/en_long) · Italian: [`slides_src/it_short`](slides_src/it_short) · [`slides_src/it_long`](slides_src/it_long) |
+| Slide deck sources: short talk (15–20 min, 13 slides) and full talk (24 slides) | English: [`slides_src/en_short`](slides_src/en_short) · [`slides_src/en_long`](slides_src/en_long) · Italian: [`slides_src/it_short`](slides_src/it_short) · [`slides_src/it_long`](slides_src/it_long) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
 | Figures (report / slides) | [`figures/`](figures/) · [`figures_slides/`](figures_slides/) |
 | Reproduce everything | `bash run_all.sh` (pinned versions in [`requirements.txt`](requirements.txt)) |

@@ -8,7 +8,7 @@ and `sha256sum -c CORE3_LF3_SHA256SUMS` still passes after all runs.
 
 ```bash
 cd ..                                   # project root
-bash run_all.sh                         # everything (~23 h on 16 threads), or:
+bash run_all.sh                         # everything (~27 h on 16 threads), or:
 bash run_all.sh quick                   # skip the slow Exp. 3 and 4, reuse their results (~7 h)
 bash report_build/build.sh              # only rebuild REPORT.pdf from REPORT.md
 bash report_build/build.sh it           # only rebuild REPORT_it.pdf from REPORT_it.md
@@ -43,6 +43,9 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `exp_attention.py` | attention ablation: Exp. 1–4 and 6 in eight variants (soft / exact-match / top-1 / none × B2 on/off), 15 parallel workers (`results/attn/`) | Part 4 |
 | `exp_latency.py` | latency, memory and parallel throughput on the laptop CPU, one fresh process per method — **run on an idle machine** (`results/exp_latency.json`) | §5.3 |
 | `analysis_attn.py` | Part 4–5 figures and tables (`../results_attention.md`, Appendix D); `LANG_REPORT=it` for Italian, `EXTRA=1` for the trade-off figure | Parts 4–5 |
+| `exp9_neural_text.py` | Exp. 9: the neural text baselines that hit Exp. 3's wall-clock cap, retrained with 8 threads and early stopping only | §3.10 |
+| `exp10_b2mix.py` | Exp. 10: B2 mixed with the B1 attention (weight β chosen on validation) instead of replacing it (`results/b2mix/`) | §4.6 |
+| `analysis_b2mix.py` | tables for Exp. 9–10 (`../results_extra.md`, Italian with `LANG_REPORT=it`) | Appendix D |
 | `audit_attention.py` | checks the Part 4–5 tables and headline numbers against the results, and the Italian report against the English one (tables cell by cell, each section’s numbers) | — |
 | `figlang.py`, `figlang_it.json` | Italian versions of the Part 1–3 figures: with `FIG_LANG=it`, `plots.py` and `diagram.py` translate each figure’s texts at save time and write `*_it.png` | — |
 | `audit_report.py` | recomputes every number of the main-text tables from `results/` and compares with `REPORT.md` | — |

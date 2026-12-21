@@ -1,0 +1,67 @@
+exp1 parity 0 10000 {'soft': (0.1, 0.942), 'hard': (0.25, 0.942)} 124s
+exp1 parity 2 10000 {'soft': (0.5, 0.948), 'hard': (0.5, 0.948)} 134s
+exp1 parity 1 10000 {'soft': (0.1, 0.945), 'hard': (0.1, 0.945)} 137s
+exp1 pfa 0 10000 {'soft': (1.0, 0.773), 'hard': (1.0, 0.773)} 189s
+exp1 pfa 1 10000 {'soft': (0.75, 0.738), 'hard': (0.75, 0.738)} 188s
+exp1 pfa 2 10000 {'soft': (0.75, 0.682), 'hard': (0.75, 0.682)} 236s
+exp1 parity 0 3000 {'soft': (0.0, 0.942), 'hard': (0.5, 0.936)} 97s
+exp1 parity 1 3000 {'soft': (0.25, 0.945), 'hard': (0.25, 0.945)} 79s
+exp1 parity 2 3000 {'soft': (0.75, 0.946), 'hard': (1.0, 0.946)} 96s
+exp1 pfa 0 3000 {'soft': (1.0, 0.772), 'hard': (0.1, 0.773)} 108s
+exp1 pfa 1 3000 {'soft': (0.5, 0.736), 'hard': (0.5, 0.735)} 108s
+exp1 parity 0 1000 {'soft': (0.9, 0.921), 'hard': (0.9, 0.921)} 70s
+exp1 parity 1 1000 {'soft': (0.9, 0.892), 'hard': (0.9, 0.892)} 76s
+exp1 pfa 2 3000 {'soft': (0.75, 0.665), 'hard': (0.75, 0.665)} 130s
+exp1 parity 2 1000 {'soft': (0.0, 0.948), 'hard': (1.0, 0.922)} 78s
+exp1 pfa 0 1000 {'soft': (0.0, 0.757), 'hard': (0.75, 0.759)} 84s
+exp1 pfa 1 1000 {'soft': (0.25, 0.71), 'hard': (0.5, 0.707)} 73s
+exp1 pfa 2 1000 {'soft': (0.5, 0.672), 'hard': (0.5, 0.666)} 89s
+exp1 parity 0 300 {'soft': (0.75, 0.913), 'hard': (1.0, 0.913)} 65s
+exp1 parity 1 300 {'soft': (0.0, 0.889), 'hard': (0.0, 0.866)} 65s
+exp1 parity 2 300 {'soft': (0.0, 0.922), 'hard': (0.0, 0.855)} 66s
+exp1 pfa 0 300 {'soft': (0.9, 0.751), 'hard': (0.9, 0.76)} 63s
+exp1 parity 0 100 {'soft': (0.0, 0.767), 'hard': (1.0, 0.665)} 52s
+exp1 parity 1 100 {'soft': (0.0, 0.795), 'hard': (0.0, 0.72)} 60s
+exp1 pfa 1 300 {'soft': (0.25, 0.707), 'hard': (0.75, 0.709)} 69s
+exp1 pfa 2 300 {'soft': (0.25, 0.628), 'hard': (0.25, 0.628)} 66s
+exp1 parity 2 100 {'soft': (0.0, 0.73), 'hard': (0.0, 0.686)} 55s
+exp1 pfa 0 100 {'soft': (0.75, 0.753), 'hard': (0.75, 0.752)} 55s
+exp1 pfa 1 100 {'soft': (0.75, 0.654), 'hard': (0.75, 0.707)} 55s
+exp1 pfa 2 100 {'soft': (0.25, 0.593), 'hard': (0.75, 0.585)} 50s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/lorenzo/Documents/Universita/Magistrale secondo anno/Primo semestre/Advanced Machine Learning/project_Di_Giandomenico/experiments/exp10_b2mix.py", line 114, in run
+    return {'exp1': exp1_job, 'exp2': exp2_job, 'exp4': exp4_job}[name](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lorenzo/Documents/Universita/Magistrale secondo anno/Primo semestre/Advanced Machine Learning/project_Di_Giandomenico/experiments/exp10_b2mix.py", line 107, in exp4_job
+    print('exp4', T, seed, {b: (round(v['seen'], 2), round(v['unseen'], 2)) for b, v in R['soft']['sweep'].items()}, f'{time.time() - t0:.0f}s', flush=True)
+                                      ~^^^^^^^^
+KeyError: 'seen'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lorenzo/Documents/Universita/Magistrale secondo anno/Primo semestre/Advanced Machine Learning/project_Di_Giandomenico/experiments/exp10_b2mix.py", line 130, in <module>
+    list(ex.map(run, jobs(which)))
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+KeyError: 'seen'

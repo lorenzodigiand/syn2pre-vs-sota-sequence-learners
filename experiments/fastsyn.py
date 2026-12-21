@@ -79,6 +79,7 @@ class FastSym:
         self.Z = np.zeros((cap, self.K), np.int32); self.mass = np.zeros(cap); self.C = np.zeros((cap, self.K, self.V))
         self.P = np.zeros((cap, self.K)); self.cnt = np.zeros((self.K, self.V)); self.n = 0; self.rows = {}
         self.b2 = _B2(); self.last1 = np.zeros(cap); self.present = False
+        self.b2_mix = None   # None: B2 replaces the B1 attention (reference); beta in [0,1]: mix (Exp. 10)
 
     # ------------------------------------------------------------------ storage
     def _grow(self):
@@ -166,7 +167,9 @@ class FastSym:
             if prev.sum():
                 ev = _softmax(np.where(ok, ell, -np.inf))
                 dst = self.b2.realize(prev, ev, n)
-                if dst.sum(): a = dst
+                if dst.sum():
+                    if self.b2_mix is None: a = dst                  # reference behaviour: B2 replaces B1
+                    else: a = (1 - self.b2_mix) * a / a.sum() + self.b2_mix * dst / dst.sum()   # Exp. 10: mixing
         return a
 
     def query(self, row, cond='soft', live=False):
@@ -226,6 +229,7 @@ class FastReal:
         self.mean = np.zeros(self.d); self.m2 = np.zeros(self.d); self.events = 0; self.rows = {}
         self.cmin = np.full(self.d, np.inf); self.cmax = np.full(self.d, -np.inf)
         self.b2 = _B2(); self.last1 = np.zeros(cap); self.present = False
+        self.b2_mix = None   # None: B2 replaces the B1 attention (reference); beta in [0,1]: mix (Exp. 10)
 
     def _grow(self):
         cap = 2 * len(self.mass)
@@ -296,7 +300,9 @@ class FastReal:
             if prev.sum():
                 ev = _softmax(np.where(ok, ell, -np.inf))
                 dst = self.b2.realize(prev, ev, n)
-                if dst.sum(): a = dst
+                if dst.sum():
+                    if self.b2_mix is None: a = dst                  # reference behaviour: B2 replaces B1
+                    else: a = (1 - self.b2_mix) * a / a.sum() + self.b2_mix * dst / dst.sum()   # Exp. 10: mixing
         return a
 
     def query(self, w, cond='soft', live=False):

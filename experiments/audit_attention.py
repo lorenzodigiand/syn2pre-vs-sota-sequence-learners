@@ -9,6 +9,7 @@
 Run analysis_attn.py first (EXTRA=1) so that results_attention.md is current.
 """
 import os, re, sys, json, collections
+import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 EN = open(os.path.join(ROOT, 'REPORT.md'), encoding='utf-8').read()
 IT = open(os.path.join(ROOT, 'REPORT_it.md'), encoding='utf-8').read()
@@ -194,7 +195,30 @@ def italian():
             ISSUES.append(f'IT prose "{he[:45]}" / "{hi[:45]}": only EN {sorted((ce - ci).elements())[:8]} | only IT {sorted((ci - ce).elements())[:8]}')
 
 
+def extra():
+    """Section 4.6 summary table and Section 3.10 headline numbers (Experiments 9 and 10)."""
+    D = os.path.join(HERE, 'results', 'b2mix')
+    def acc(src, N, cond, which):
+        R = [json.load(open(os.path.join(D, f'exp1_{src}_s{s}_N{N}.json')))[cond] for s in range(3)]
+        return float(np.mean([r['sweep'][str(r['chosen']) if which == 'mix' else which]['test_acc'] for r in R]))
+    def nr(pat, N, which):
+        R = [json.load(open(os.path.join(D, f'exp2_{pat}_s{s}.json')))['soft'] for s in range(3)]
+        return float(np.exp(np.mean(np.log([r['sweep'][str(r['chosen']) if which == 'mix' else which]['test'] for r in R]))))
+    rows = {'parity, soft attention, N = 100': lambda w: acc('parity', 100, 'soft', w), 'parity, soft attention, N = 1000': lambda w: acc('parity', 1000, 'soft', w),
+            'noisy automaton, soft attention, N = 1000': lambda w: acc('pfa', 1000, 'soft', w), 'noisy automaton, exact-match, N = 100': lambda w: acc('pfa', 100, 'hard', w),
+            'Mackey–Glass, 5 % noise, N = 4000 (NRMSE)': lambda w: nr('mg_N4000_noise0.05', 4000, w), 'Lorenz-63, N = 4000 (NRMSE)': lambda w: nr('lorenz_N4000', 4000, w)}
+    T46 = [t for t in md_tables(EN) if 'B2 replaces (reference)' in t[0]]
+    assert len(T46) == 1, 'Section 4.6 table not found'
+    for r in T46[0][1:]:
+        if r[0] not in rows: ISSUES.append(f'4.6 unknown row {r[0]}'); continue
+        for c, w in zip(r[1:4], ('0.0', '1.0', 'mix')): check(f'4.6 {r[0]} {w}', shown_nums(c)[0], rows[r[0]](w))
+    X = json.load(open(os.path.join(HERE, 'results', 'exp9_neural_text.json')))
+    for name, shown, val in (('Exp9 transformer 391k acc (%)', '70.1', 100 * X['transformer_391186']['acc']), ('Exp9 transformer 391k bpc', '1.45', X['transformer_391186']['bpc']),
+                             ('Exp9 transformer 128k acc (%)', '64.3', 100 * X['transformer_128000']['acc']), ('Exp9 transformer 391k steps', '7000', X['transformer_391186']['steps'])):
+        check('claim ' + name, shown, val)
+
+
 if __name__ == '__main__':
-    part4_5(); claims(); italian()
+    part4_5(); claims(); extra(); italian()
     print(f'{CHECKED[0]} numbers / tables / sections checked, {len(ISSUES)} to review')
     for i in ISSUES: print(' -', i)

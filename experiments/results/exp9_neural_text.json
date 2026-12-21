@@ -1,0 +1,74 @@
+{
+ "lstm_391186": {
+  "acc": 0.6917670682730924,
+  "nll": 1.0128668546676636,
+  "bpc": 1.4612579883098407,
+  "coverage": 1.0,
+  "train_s": 327.69097423553467,
+  "steps": 2300,
+  "val_loss": 1.0494616270393173,
+  "params": 1077809,
+  "threads": 8,
+  "stopped": "early stopping"
+ },
+ "transformer_391186": {
+  "acc": 0.7013052208835341,
+  "nll": 1.005996326167394,
+  "bpc": 1.4513459109142157,
+  "coverage": 1.0,
+  "train_s": 2411.018785715103,
+  "steps": 7000,
+  "val_loss": 1.0353445059538693,
+  "params": 822321,
+  "threads": 8,
+  "stopped": "early stopping"
+ },
+ "transformer_128000": {
+  "acc": 0.6430722891566265,
+  "nll": 1.2442237854882332,
+  "bpc": 1.7950354850799675,
+  "coverage": 1.0,
+  "train_s": 882.7950339317322,
+  "steps": 3100,
+  "val_loss": 1.2088592372874734,
+  "params": 822321,
+  "threads": 8,
+  "stopped": "early stopping"
+ },
+ "transformer_32000": {
+  "acc": 0.5336345381526104,
+  "nll": 1.8148510664822348,
+  "bpc": 2.6182766335659666,
+  "coverage": 1.0,
+  "train_s": 478.792582988739,
+  "steps": 1700,
+  "val_loss": 1.614927085612264,
+  "params": 822321,
+  "threads": 8,
+  "stopped": "early stopping"
+ },
+ "transformer_8000": {
+  "acc": 0.34487951807228917,
+  "nll": 2.4528504838844847,
+  "bpc": 3.5387152291422406,
+  "coverage": 1.0,
+  "train_s": 367.1405291557312,
+  "steps": 1300,
+  "val_loss": 2.441594261782723,
+  "params": 822321,
+  "threads": 8,
+  "stopped": "early stopping"
+ },
+ "transformer_2000": {
+  "acc": 0.22188755020080322,
+  "nll": 2.8503200987723196,
+  "bpc": 4.112142671444966,
+  "coverage": 1.0,
+  "train_s": 310.9050302505493,
+  "steps": 1100,
+  "val_loss": 2.826573048193524,
+  "params": 822321,
+  "threads": 8,
+  "stopped": "early stopping"
+ }
+}
