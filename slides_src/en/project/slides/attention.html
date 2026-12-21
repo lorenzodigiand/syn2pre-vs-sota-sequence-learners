@@ -1,0 +1,28 @@
+<section id="attention" class="page" data-transition="fade">
+<p class="eyebrow">Where the attention is</p>
+<h2>Its inference law is attention in all but name</h2>
+<div class="split" style="align-items:stretch">
+<div class="side" style="flex:1.35;gap:20px">
+<div class="fig" style="--i:0;justify-content:flex-start;padding:28px 32px;flex-direction:column;align-items:flex-start;gap:10px">
+<p class="small" style="color:#1F6FD1;font-weight:600">Transformer</p>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;color:#15202B">a<sub>b</sub> = softmax<sub>b</sub>( q·k<sub>b</sub> / √d ),&nbsp; out = Σ a<sub>b</sub> v<sub>b</sub></p>
+<p class="small" style="color:#1F6FD1;font-weight:600;margin-top:16px">Syn²Pre, B1</p>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;color:#15202B">a<sub>b</sub> = softmax<sub>b</sub>( log m<sub>b</sub> − distance<sub>ψ,ρ</sub>(x, Y<sub>b</sub>) ),&nbsp; out = Σ a<sub>b</sub> Y<sub>b</sub></p>
+</div>
+<div class="rows">
+<div class="kv" style="--i:1;padding:12px 0;gap:32px"><h3 style="width:260px">Query</h3><p>the partial observation</p></div>
+<div class="kv" style="--i:2;padding:12px 0;gap:32px"><h3 style="width:260px">Keys / values</h3><p>the stored windows: observed part / whole row</p></div>
+<div class="kv" style="--i:3;padding:12px 0;gap:32px;border-bottom:2px solid #CBD6E4"><h3 style="width:260px">Temperature</h3><p>set by the local spacing ρ; counts are the prior</p></div>
+</div>
+</div>
+<div class="card" style="--i:4;flex:0.9;padding:44px;gap:22px"><p class="tag">Five conditions tested</p>
+<ul class="list" style="margin-top:8px">
+<li><b>Soft</b>: softmax over all witnesses</li>
+<li><b>Exact-match</b>: only exact matches (hard mode)</li>
+<li><b>Top-1</b>: read the single most-attended witness</li>
+<li><b>None</b>: every input masked, counts only</li>
+<li><b>B2 on / off</b>: temporal attention over transitions, combined with each of the above</li>
+</ul></div>
+</div>
+<aside>The assignment asked how attention is implemented in Syn²Pre. The surprise is that the word never appears: not in the code, not in the manual. But the inference law is attention in all but name. A query is the partial observation. The keys are the stored windows on the observed coordinates, the values are the whole rows, and the score is a scaled negative distance plus the log of the count. The temperature is set automatically by how densely the witnesses are packed, and the learned contrasts psi act as per-dimension sharpness. On top of that, B2 is a temporal attention: it reweights the answer by which witness followed which. So I could switch attention off and on in a controlled way: soft, exact-match only, top-1, or no attention at all, each with B2 on or off. That gives eight variants, and I re-ran every experiment with each of them.</aside>
+</section>

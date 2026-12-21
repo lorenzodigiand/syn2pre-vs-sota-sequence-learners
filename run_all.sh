@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Reproduce every result, figure and table of REPORT.md, then rebuild REPORT.pdf.
+# Reproduce every result, figure and table of REPORT.md / REPORT_it.md, then rebuild REPORT.pdf and REPORT_it.pdf.
 #
-#   bash run_all.sh                 # everything (~20 h on 16 CPU cores; Syn2Pre's O(N^2) runs dominate)
+#   bash run_all.sh                 # everything (~23 h on 16 CPU threads; Syn2Pre's O(N^2) reference runs dominate)
 #   bash run_all.sh quick           # skip the slow Exp. 3 and 4 (~7 h); their existing results are reused
 #   PY=/path/to/python bash run_all.sh
 #
@@ -41,10 +41,18 @@ run exp6            exp6_infill.py
 run exp8            exp8_tuning.py
 run exp7_timing     exp7_timing.py        # run on an otherwise idle machine: timings are reported as measured
 
+# 1b. attention ablation and efficiency (Parts 4-5): optimized engine, verified against the original first
+run verify_fastsyn  verify_fastsyn.py     # equivalence and speed-up of experiments/fastsyn.py (~10 min)
+run attention       exp_attention.py      # 144 jobs on 15 worker processes (~2.1 h)
+run latency         exp_latency.py        # run on an otherwise idle machine (~30 min)
+
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py
 run plots           plots.py
 (cd experiments && FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1) && echo "slide figures: figures_slides/"
+(cd experiments && for L in en it; do LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py > logs/analysis_attn_$L.log 2>&1;
+  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
 run audit           audit_report.py
 bash report_build/build.sh
-echo "done: REPORT.pdf"
+bash report_build/build.sh it
+echo "done: REPORT.pdf, REPORT_it.pdf"

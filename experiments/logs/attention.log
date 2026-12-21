@@ -1,0 +1,144 @@
+exp3 2000 2 train 2s total 20s witnesses 792
+exp3 2000 3 train 3s total 27s witnesses 1097
+exp3 2000 4 train 4s total 42s witnesses 1282
+exp3 8000 2 train 18s total 54s witnesses 1638
+exp3 8000 3 train 33s total 105s witnesses 2844
+exp3 8000 4 train 54s total 164s witnesses 3772
+exp3 32000 2 train 157s total 217s witnesses 2906
+exp4 recall 50 4 0 169s {'soft_live': [0.013333333333333334, 0.0], 'hard_live': [0.013333333333333334, 0.0], 'top1_live': [0.013333333333333334, 0.0], 'none_live': [0.013333333333333334, 0.0]}
+exp4 recall 50 4 1 161s {'soft_live': [0.04666666666666667, 0.0], 'hard_live': [0.0, 0.0], 'top1_live': [0.04666666666666667, 0.0], 'none_live': [0.03666666666666667, 0.0]}
+exp4 recall 50 8 0 252s {'soft_live': [0.013333333333333334, 0.0], 'hard_live': [0.013333333333333334, 0.0], 'top1_live': [0.013333333333333334, 0.0], 'none_live': [0.013333333333333334, 0.0]}
+exp4 recall 50 8 1 247s {'soft_live': [0.04666666666666667, 0.0], 'hard_live': [0.0, 0.0], 'top1_live': [0.04666666666666667, 0.0], 'none_live': [0.03666666666666667, 0.0]}
+exp4 recall 50 8 2 233s {'soft_live': [0.023333333333333334, 0.0], 'hard_live': [0.023333333333333334, 0.0], 'top1_live': [0.023333333333333334, 0.0], 'none_live': [0.023333333333333334, 0.0]}
+exp4 recall 50 4 2 162s {'soft_live': [0.023333333333333334, 0.0], 'hard_live': [0.023333333333333334, 0.0], 'top1_live': [0.023333333333333334, 0.0], 'none_live': [0.023333333333333334, 0.0]}
+exp4 recall 20 8 1 119s {'soft_live': [0.04666666666666667, 0.0], 'hard_live': [0.0, 0.0], 'top1_live': [0.04666666666666667, 0.0], 'none_live': [0.03666666666666667, 0.0]}
+exp4 recall 20 8 2 118s {'soft_live': [0.023333333333333334, 0.0], 'hard_live': [0.023333333333333334, 0.0], 'top1_live': [0.023333333333333334, 0.0], 'none_live': [0.023333333333333334, 0.0]}
+exp4 recall 20 8 0 129s {'soft_live': [0.013333333333333334, 0.0], 'hard_live': [0.013333333333333334, 0.0], 'top1_live': [0.013333333333333334, 0.0], 'none_live': [0.013333333333333334, 0.0]}
+exp4 recall 20 4 0 80s {'soft_live': [0.013333333333333334, 0.0], 'hard_live': [0.013333333333333334, 0.0], 'top1_live': [0.013333333333333334, 0.0], 'none_live': [0.013333333333333334, 0.0]}
+exp4 recall 5 9 0 67s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 20 4 2 79s {'soft_live': [0.023333333333333334, 0.0], 'hard_live': [0.023333333333333334, 0.0], 'top1_live': [0.023333333333333334, 0.0], 'none_live': [0.023333333333333334, 0.0]}
+exp4 recall 5 9 1 66s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 20 4 1 80s {'soft_live': [0.04666666666666667, 0.0], 'hard_live': [0.0, 0.0], 'top1_live': [0.04666666666666667, 0.0], 'none_live': [0.03666666666666667, 0.0]}
+exp4 recall 5 9 2 65s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 5 8 2 60s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 5 8 0 61s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 5 8 1 63s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 0 8 0 26s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 5 4 0 35s {'soft_live': [0.013333333333333334, 0.0], 'hard_live': [0.013333333333333334, 0.0], 'top1_live': [0.013333333333333334, 0.0], 'none_live': [0.013333333333333334, 0.0]}
+exp4 recall 5 4 1 36s {'soft_live': [0.04666666666666667, 0.0], 'hard_live': [0.0, 0.0], 'top1_live': [0.04666666666666667, 0.0], 'none_live': [0.03666666666666667, 0.0]}
+exp4 recall 5 4 2 38s {'soft_live': [0.023333333333333334, 0.0], 'hard_live': [0.023333333333333334, 0.0], 'top1_live': [0.023333333333333334, 0.0], 'none_live': [0.023333333333333334, 0.0]}
+exp3 32000 3 train 410s total 576s witnesses 6533
+exp4 recall 0 8 1 27s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 0 4 0 21s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 0 8 2 24s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 0 4 1 23s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 0 4 2 22s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 counting 12 25 0 12s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 counting 12 25 1 12s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 counting 12 25 2 12s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 counting 12 16 0 12s {'soft_live': [0.75, 0.0], 'hard_live': [0.75, 0.0], 'top1_live': [0.75, 0.0], 'none_live': [0.75, 0.0]}
+exp4 counting 12 16 1 11s {'soft_live': [0.75, 0.0], 'hard_live': [0.75, 0.0], 'top1_live': [0.75, 0.0], 'none_live': [0.75, 0.0]}
+exp4 counting 12 8 0 9s {'soft_live': [0.3333333333333333, 0.0], 'hard_live': [0.3333333333333333, 0.0], 'top1_live': [0.3333333333333333, 0.0], 'none_live': [0.3333333333333333, 0.0]}
+exp4 counting 12 16 2 12s {'soft_live': [0.75, 0.0], 'hard_live': [0.75, 0.0], 'top1_live': [0.75, 0.0], 'none_live': [0.75, 0.0]}
+exp4 counting 12 8 1 9s {'soft_live': [0.3333333333333333, 0.0], 'hard_live': [0.3333333333333333, 0.0], 'top1_live': [0.3333333333333333, 0.0], 'none_live': [0.3333333333333333, 0.0]}
+exp4 counting 12 8 2 10s {'soft_live': [0.3333333333333333, 0.0], 'hard_live': [0.3333333333333333, 0.0], 'top1_live': [0.3333333333333333, 0.0], 'none_live': [0.3333333333333333, 0.0]}
+exp4 counting 12 4 0 9s {'soft_live': [0.16666666666666666, 0.0], 'hard_live': [0.16666666666666666, 0.0], 'top1_live': [0.16666666666666666, 0.0], 'none_live': [0.16666666666666666, 0.0]}
+exp4 counting 12 4 1 8s {'soft_live': [0.16666666666666666, 0.0], 'hard_live': [0.16666666666666666, 0.0], 'top1_live': [0.16666666666666666, 0.0], 'none_live': [0.16666666666666666, 0.0]}
+exp4 counting 12 4 2 8s {'soft_live': [0.16666666666666666, 0.0], 'hard_live': [0.16666666666666666, 0.0], 'top1_live': [0.16666666666666666, 0.0], 'none_live': [0.16666666666666666, 0.0]}
+exp4 counting 12 2 0 9s {'soft_live': [0.08333333333333333, 0.0], 'hard_live': [0.08333333333333333, 0.0], 'top1_live': [0.08333333333333333, 0.0], 'none_live': [0.08333333333333333, 0.0]}
+exp4 counting 12 2 1 8s {'soft_live': [0.08333333333333333, 0.0], 'hard_live': [0.08333333333333333, 0.0], 'top1_live': [0.08333333333333333, 0.0], 'none_live': [0.08333333333333333, 0.0]}
+exp4 counting 12 2 2 9s {'soft_live': [0.08333333333333333, 0.0], 'hard_live': [0.08333333333333333, 0.0], 'top1_live': [0.08333333333333333, 0.0], 'none_live': [0.08333333333333333, 0.0]}
+exp1 parity 0 10000 101s
+exp1 parity 2 10000 100s
+exp1 parity 1 10000 103s
+exp1 parity 1 3000 53s
+exp1 parity 0 3000 55s
+exp1 pfa 1 10000 156s
+exp1 pfa 0 10000 161s
+exp1 parity 2 3000 54s
+exp1 pfa 0 3000 69s
+exp1 pfa 1 3000 71s
+exp1 parity 0 1000 37s
+exp1 pfa 2 3000 82s
+exp1 parity 1 1000 38s
+exp4 recall 20 24 0 673s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp1 parity 2 1000 42s
+exp4 recall 20 24 1 681s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp1 pfa 0 1000 42s
+exp1 pfa 1 1000 44s
+exp1 parity 0 300 36s
+exp1 parity 1 300 35s
+exp4 recall 20 24 2 667s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp1 pfa 2 10000 214s
+exp1 pfa 2 1000 51s
+exp1 parity 2 300 36s
+exp1 pfa 0 300 32s
+exp1 pfa 1 300 32s
+exp1 parity 0 100 29s
+exp1 parity 1 100 30s
+exp1 pfa 2 300 38s
+exp1 pfa 0 100 32s
+exp1 parity 2 100 33s
+exp1 pfa 1 100 28s
+exp1 pfa 2 100 30s
+exp3 32000 4 train 705s total 986s witnesses 10253
+exp2 lorenz_N1000_s0 43s {'soft_indep': 0.0227, 'soft_live': 0.3952, 'top1_indep': 0.03, 'top1_live': 0.3953, 'none_indep': 0.6002, 'none_live': 0.4174}
+exp2 lorenz_N1000_s1 50s {'soft_indep': 0.0404, 'soft_live': 0.4796, 'top1_indep': 0.0459, 'top1_live': 0.4799, 'none_indep': 0.6367, 'none_live': 0.4939}
+exp2 lorenz_N1000_s2 47s {'soft_indep': 0.0532, 'soft_live': 0.5594, 'top1_indep': 0.0569, 'top1_live': 0.5594, 'none_indep': 0.6406, 'none_live': 0.575}
+exp2 lorenz_N2000_s0 70s {'soft_indep': 0.0194, 'soft_live': 0.4439, 'top1_indep': 0.0247, 'top1_live': 0.4439, 'none_indep': 0.6022, 'none_live': 0.4754}
+exp2 lorenz_N2000_s1 75s {'soft_indep': 0.0238, 'soft_live': 0.3353, 'top1_indep': 0.0276, 'top1_live': 0.3354, 'none_indep': 0.626, 'none_live': 0.3523}
+exp2 lorenz_N2000_s2 77s {'soft_indep': 0.0258, 'soft_live': 0.3721, 'top1_indep': 0.0301, 'top1_live': 0.3721, 'none_indep': 0.6269, 'none_live': 0.384}
+exp2 lorenz_N500_s0 34s {'soft_indep': 0.0332, 'soft_live': 0.4877, 'top1_indep': 0.0416, 'top1_live': 0.4873, 'none_indep': 0.6014, 'none_live': 0.502}
+exp2 lorenz_N500_s1 37s {'soft_indep': 0.0608, 'soft_live': 0.3179, 'top1_indep': 0.0667, 'top1_live': 0.3208, 'none_indep': 0.6477, 'none_live': 0.3354}
+exp2 lorenz_N250_s0 30s {'soft_indep': 0.1399, 'soft_live': 0.393, 'top1_indep': 0.1424, 'top1_live': 0.3981, 'none_indep': 0.636, 'none_live': 0.4105}
+exp2 mg_N4000_noise0.0_s0 21s {'soft_indep': 0.0155, 'soft_live': 0.2947, 'top1_indep': 0.0199, 'top1_live': 0.3121, 'none_indep': 1.0, 'none_live': 0.2959}
+exp2 lorenz_N500_s2 32s {'soft_indep': 0.0549, 'soft_live': 0.3993, 'top1_indep': 0.0618, 'top1_live': 0.3998, 'none_indep': 0.6515, 'none_live': 0.413}
+exp2 lorenz_N250_s1 30s {'soft_indep': 0.0907, 'soft_live': 0.322, 'top1_indep': 0.0974, 'top1_live': 0.314, 'none_indep': 0.6806, 'none_live': 0.3342}
+exp2 lorenz_N250_s2 29s {'soft_indep': 0.0598, 'soft_live': 0.4059, 'top1_indep': 0.0708, 'top1_live': 0.4059, 'none_indep': 0.6479, 'none_live': 0.4227}
+exp2 mg_N4000_noise0.0_s1 21s {'soft_indep': 0.0168, 'soft_live': 0.3614, 'top1_indep': 0.0224, 'top1_live': 0.3614, 'none_indep': 1.0, 'none_live': 0.366}
+exp2 mg_N2000_noise0.0_s0 10s {'soft_indep': 0.0314, 'soft_live': 0.2148, 'top1_indep': 0.0373, 'top1_live': 0.2149, 'none_indep': 1.0, 'none_live': 0.2161}
+exp2 mg_N4000_noise0.05_s0 22s {'soft_indep': 0.0625, 'soft_live': 0.2121, 'top1_indep': 0.084, 'top1_live': 0.2121, 'none_indep': 1.0001, 'none_live': 0.217}
+exp2 mg_N4000_noise0.0_s2 22s {'soft_indep': 0.0256, 'soft_live': 0.0799, 'top1_indep': 0.0309, 'top1_live': 0.0799, 'none_indep': 1.0, 'none_live': 0.0829}
+exp2 mg_N2000_noise0.0_s1 10s {'soft_indep': 0.0259, 'soft_live': 0.1122, 'top1_indep': 0.0321, 'top1_live': 0.1122, 'none_indep': 1.0, 'none_live': 0.1206}
+exp2 mg_N4000_noise0.05_s1 24s {'soft_indep': 0.0709, 'soft_live': 0.1466, 'top1_indep': 0.0918, 'top1_live': 0.1466, 'none_indep': 1.0, 'none_live': 0.1546}
+exp2 mg_N2000_noise0.0_s2 10s {'soft_indep': 0.0294, 'soft_live': 0.5358, 'top1_indep': 0.0421, 'top1_live': 0.5358, 'none_indep': 1.0, 'none_live': 0.563}
+exp2 mg_N4000_noise0.05_s2 22s {'soft_indep': 0.0706, 'soft_live': 0.2123, 'top1_indep': 0.0902, 'top1_live': 0.2123, 'none_indep': 1.0, 'none_live': 0.2158}
+exp2 mg_N1000_noise0.0_s0 5s {'soft_indep': 0.0492, 'soft_live': 0.2689, 'top1_indep': 0.063, 'top1_live': 0.269, 'none_indep': 1.0, 'none_live': 0.2753}
+exp2 mg_N2000_noise0.05_s0 9s {'soft_indep': 0.0721, 'soft_live': 0.2038, 'top1_indep': 0.0949, 'top1_live': 0.2039, 'none_indep': 1.0, 'none_live': 0.2047}
+exp2 mg_N2000_noise0.05_s1 10s {'soft_indep': 0.0732, 'soft_live': 0.1487, 'top1_indep': 0.0954, 'top1_live': 0.1487, 'none_indep': 1.0, 'none_live': 0.1551}
+exp2 mg_N2000_noise0.05_s2 9s {'soft_indep': 0.0727, 'soft_live': 0.2227, 'top1_indep': 0.0948, 'top1_live': 0.2227, 'none_indep': 1.0, 'none_live': 0.2241}
+exp2 mg_N1000_noise0.0_s1 6s {'soft_indep': 0.0387, 'soft_live': 0.6318, 'top1_indep': 0.042, 'top1_live': 0.6318, 'none_indep': 1.0, 'none_live': 0.6336}
+exp2 mg_N1000_noise0.0_s2 6s {'soft_indep': 0.0438, 'soft_live': 0.3788, 'top1_indep': 0.0635, 'top1_live': 0.3788, 'none_indep': 1.0001, 'none_live': 0.3806}
+exp2 mg_N1000_noise0.05_s0 5s {'soft_indep': 0.0803, 'soft_live': 0.4637, 'top1_indep': 0.1036, 'top1_live': 0.4643, 'none_indep': 1.0, 'none_live': 0.4697}
+exp2 mg_N1000_noise0.05_s1 5s {'soft_indep': 0.0857, 'soft_live': 0.3526, 'top1_indep': 0.1032, 'top1_live': 0.3527, 'none_indep': 1.0, 'none_live': 0.356}
+exp2 lorenz_N4000_s2 139s {'soft_indep': 0.0134, 'soft_live': 0.259, 'top1_indep': 0.0182, 'top1_live': 0.259, 'none_indep': 0.6321, 'none_live': 0.2704}
+exp2 mg_N500_noise0.0_s0 4s {'soft_indep': 0.0666, 'soft_live': 0.3286, 'top1_indep': 0.0925, 'top1_live': 0.3294, 'none_indep': 1.0, 'none_live': 0.342}
+exp2 mg_N500_noise0.0_s1 3s {'soft_indep': 0.0351, 'soft_live': 0.1951, 'top1_indep': 0.0438, 'top1_live': 0.1953, 'none_indep': 1.0004, 'none_live': 0.2055}
+exp2 mg_N1000_noise0.05_s2 5s {'soft_indep': 0.082, 'soft_live': 0.1845, 'top1_indep': 0.104, 'top1_live': 0.1845, 'none_indep': 1.0, 'none_live': 0.1854}
+exp2 mg_N500_noise0.05_s0 4s {'soft_indep': 0.0951, 'soft_live': 0.3489, 'top1_indep': 0.1272, 'top1_live': 0.3498, 'none_indep': 1.0, 'none_live': 0.3612}
+exp2 mg_N500_noise0.0_s2 4s {'soft_indep': 0.0772, 'soft_live': 0.2698, 'top1_indep': 0.0984, 'top1_live': 0.2701, 'none_indep': 1.0002, 'none_live': 0.2755}
+exp2 mg_N500_noise0.05_s1 3s {'soft_indep': 0.0829, 'soft_live': 0.2114, 'top1_indep': 0.1025, 'top1_live': 0.211, 'none_indep': 1.0003, 'none_live': 0.2229}
+exp2 mg_N500_noise0.05_s2 3s {'soft_indep': 0.1042, 'soft_live': 0.2815, 'top1_indep': 0.1266, 'top1_live': 0.282, 'none_indep': 1.0001, 'none_live': 0.2874}
+exp2 mg_N250_noise0.0_s1 2s {'soft_indep': 0.1573, 'soft_live': 0.3034, 'top1_indep': 0.1649, 'top1_live': 0.3036, 'none_indep': 1.0001, 'none_live': 0.316}
+exp2 mg_N250_noise0.0_s0 3s {'soft_indep': 0.0998, 'soft_live': 0.5989, 'top1_indep': 0.116, 'top1_live': 0.5989, 'none_indep': 1.0003, 'none_live': 0.6064}
+exp2 mg_N250_noise0.0_s2 3s {'soft_indep': 0.0974, 'soft_live': 0.3284, 'top1_indep': 0.1244, 'top1_live': 0.3293, 'none_indep': 1.0001, 'none_live': 0.3333}
+exp2 mg_N250_noise0.05_s2 2s {'soft_indep': 0.1146, 'soft_live': 0.3533, 'top1_indep': 0.148, 'top1_live': 0.3538, 'none_indep': 1.0002, 'none_live': 0.3572}
+exp2 lorenz_N4000_s0 161s {'soft_indep': 0.0175, 'soft_live': 0.5071, 'top1_indep': 0.0201, 'top1_live': 0.5071, 'none_indep': 0.6004, 'none_live': 0.514}
+exp2 mg_N250_noise0.05_s0 3s {'soft_indep': 0.1194, 'soft_live': 0.4701, 'top1_indep': 0.1397, 'top1_live': 0.4702, 'none_indep': 1.0003, 'none_live': 0.4909}
+exp2 mg_N250_noise0.05_s1 3s {'soft_indep': 0.1725, 'soft_live': 0.2767, 'top1_indep': 0.189, 'top1_live': 0.2772, 'none_indep': 1.0002, 'none_live': 0.2876}
+exp6 0 300 7s
+exp6 0 1000 7s
+exp6 1 300 7s
+exp6 1 1000 7s
+exp2 lorenz_N4000_s1 153s {'soft_indep': 0.0139, 'soft_live': 0.4691, 'top1_indep': 0.0181, 'top1_live': 0.4691, 'none_indep': 0.6179, 'none_live': 0.4798}
+exp6 2 1000 9s
+exp6 0 3000 11s
+exp6 1 3000 11s
+exp6 2 300 4s
+exp6 2 3000 13s
+exp3 128000 3 train 2670s total 2852s witnesses 14079
+exp4 recall 50 54 0 3210s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 50 54 1 3233s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp4 recall 50 54 2 3246s {'soft_live': [1.0, 0.0], 'hard_live': [1.0, 0.0], 'top1_live': [1.0, 0.0], 'none_live': [1.0, 0.0]}
+exp3 128000 4 train 3875s total 4101s witnesses 25954
+exp3 391186 3 train 7442s total 7605s witnesses 24643

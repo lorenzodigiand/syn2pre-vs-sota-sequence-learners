@@ -1,0 +1,21 @@
+<section id="machine" class="page" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2>It stores every distinct observation and averages the closest ones</h2>
+<div style="position:relative;width:1664px;height:582px">
+<div class="dbox obs" style="--i:0;left:0;top:0;width:380px;height:240px"><h3>Complete observation</h3><p>A window x(t−k)…x(t) and its next token</p></div>
+<div class="dbox core" style="--i:1;left:480px;top:0;width:620px;height:240px"><h3>B1 · witness table</h3><p>One row per distinct observation, with its count and learned contrasts ψ</p></div>
+<div class="dbox core" style="--i:2;left:1200px;top:0;width:464px;height:240px"><h3>B2 · transitions</h3><p>Counts of witness-to-witness steps in a sequence</p></div>
+<div class="dbox obs" style="--i:3;left:0;top:330px;width:380px;height:236px"><h3>Partial observation</h3><p>Any coordinates missing: next, past or a gap</p></div>
+<div class="dbox core" style="--i:4;left:480px;top:330px;width:620px;height:236px"><h3>Reflect → realise</h3><p>Softmax over stored rows on the observed coordinates, then their weighted mean</p></div>
+<div class="dbox core" style="--i:5;left:1200px;top:330px;width:464px;height:236px"><h3>Live actuality</h3><p>Previous state × B2 counts × new evidence</p></div>
+<x-connector x1="384" y1="120" x2="476" y2="120" head="end" class="arrow"></x-connector>
+<x-connector x1="1104" y1="120" x2="1196" y2="120" head="end" class="arrow"></x-connector>
+<x-connector x1="384" y1="448" x2="476" y2="448" head="end" class="arrow"></x-connector>
+<x-connector x1="790" y1="244" x2="790" y2="326" head="end" class="arrow"></x-connector>
+<x-connector x1="1432" y1="244" x2="1432" y2="326" head="end" class="arrow"></x-connector>
+<x-connector x1="1196" y1="448" x2="1104" y2="448" head="end" class="arrow"></x-connector>
+<p class="dlabel" style="left:810px;top:264px">reads rows and counts</p>
+<p class="dlabel" style="left:1452px;top:264px">reads counts</p>
+</div>
+<aside>This is what I reconstructed from the source code, about a thousand lines of Python. Top row, learning: every complete observation becomes a row of the witness table, or increases the count of an identical row. There is no gradient descent, no epochs, no loss function. The second table, B2, counts transitions between consecutive witnesses. Bottom row, inference: a query is an observation with missing coordinates. Each stored row gets a weight from how close it is on the observed coordinates, a softmax with the counts as a prior, and the answer is their weighted mean. In hard mode only exact matches are admitted. In a live sequence, B2 combines the previous state with the current evidence, which adds exactly one step of context. The learned contrasts psi will come back later: they turn out to do nothing measurable.</aside>
+</section>

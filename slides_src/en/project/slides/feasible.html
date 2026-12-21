@@ -1,0 +1,12 @@
+<section id="feasible" class="page alt" data-transition="fade">
+<p class="eyebrow">What is feasible on this laptop</p>
+<h2>Hours became minutes; threads must match cores</h2>
+<div class="rows" style="margin-top:16px">
+<div class="kv" style="padding:30px 0;--i:0"><h3>Full 391k corpus</h3><p>reference ≈ 40 h · optimized 2.1 h on one core · without ψ: seconds · LSTM ≈ 4 min with 8 threads</p></div>
+<div class="kv" style="padding:30px 0;--i:1"><h3>Recall, T = 50</h3><p>≈ 4 h → 54 min per configuration</p></div>
+<div class="kv" style="padding:30px 0;--i:2"><h3>Whole ablation</h3><p>144 jobs in 2.1 h of wall-clock time on 15 workers</p></div>
+<div class="kv" style="padding:30px 0;--i:3"><h3>PyTorch threads</h3><p>8, one per physical core, is fastest: LSTM ×3.4 over 1 thread; 16 (SMT) is slower than 8, and 4–10× slower than 1 when another job is running</p></div>
+<div class="kv" style="padding:30px 0;--i:4;border-bottom:2px solid #CBD6E4"><h3>Parallel queries</h3><p>16 processes: 78 500 exact-match predictions/s (×6.2), 3 700 soft (×2.9, memory-bound)</p></div>
+</div>
+<aside>What does this mean in practice on a laptop? The full text corpus, which was out of reach, now trains in two hours on a single core, and in seconds if you drop psi. Recall with a 55-token window went from four hours to under one, and the entire attention ablation, 144 jobs, ran in two hours on fifteen workers. Two lessons about the CPU itself. For PyTorch, use one thread per physical core: eight threads are fastest, sixteen are slightly slower, and if anything else is running they can be ten times slower than a single thread. For Syn²Pre, independent queries parallelise well: exact-match scales six times over sixteen processes; soft attention only three, because every query scans the whole table and the laptop runs out of memory bandwidth.</aside>
+</section>

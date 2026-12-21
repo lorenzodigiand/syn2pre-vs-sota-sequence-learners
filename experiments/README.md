@@ -1,6 +1,6 @@
 # Experiments — Syn²Pre vs state-of-the-art sequence learners
 
-Code behind every number, figure and table of [`../REPORT.md`](../REPORT.md) / `REPORT.pdf`.
+Code behind every number, figure and table of [`../REPORT.md`](../REPORT.md) / `REPORT.pdf` (Italian: [`../REPORT_it.md`](../REPORT_it.md) / `REPORT_it.pdf`).
 The Syn²Pre distribution in `../Syn2Pre_Core3_LF3/` is **never modified**: it is imported from its folder,
 and `sha256sum -c CORE3_LF3_SHA256SUMS` still passes after all runs.
 
@@ -8,9 +8,10 @@ and `sha256sum -c CORE3_LF3_SHA256SUMS` still passes after all runs.
 
 ```bash
 cd ..                                   # project root
-bash run_all.sh                         # everything (~20 h on 16 cores), or:
+bash run_all.sh                         # everything (~23 h on 16 threads), or:
 bash run_all.sh quick                   # skip the slow Exp. 3 and 4, reuse their results (~7 h)
 bash report_build/build.sh              # only rebuild REPORT.pdf from REPORT.md
+bash report_build/build.sh it           # only rebuild REPORT_it.pdf from REPORT_it.md
 ```
 
 Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](../requirements.txt)
@@ -37,6 +38,11 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `analysis_v2.py`, `plots.py` | all figures (`../figures/`) and tables (`../results_tables.md`, Appendix B) | — |
 | `diagram.py` | architecture diagram (`../figures/architecture.png`) | §1 |
 | `plots.py` with `FIG_DIR=../figures_slides FIG_SCALE=0.68` | larger-text versions of the figures for the presentation slides | — |
+| `fastsyn.py` | optimized Syn²Pre engine: same computations without the per-event rebuild, symbol ids instead of one-hot, integer B2; optional ψ-free tier | §5.1–5.2 |
+| `verify_fastsyn.py` | equivalence of `fastsyn.py` with the original in every attention condition, and speed-ups (`results/verify_fastsyn.json`) | §2.8, §5.1 |
+| `exp_attention.py` | attention ablation: Exp. 1–4 and 6 in eight variants (soft / exact-match / top-1 / none × B2 on/off), 15 parallel workers (`results/attn/`) | Part 4 |
+| `exp_latency.py` | latency, memory and parallel throughput on the laptop CPU, one fresh process per method — **run on an idle machine** (`results/exp_latency.json`) | §5.3 |
+| `analysis_attn.py` | Part 4–5 figures and tables (`../results_attention.md`, Appendix D); `LANG_REPORT=it` for Italian, `EXTRA=1` for the trade-off figure | Parts 4–5 |
 | `audit_report.py` | recomputes every number of the main-text tables from `results/` and compares with `REPORT.md` | — |
 | `from_logs.py` | rebuilds Exp. 3/4 result files from `logs/` if a run is interrupted | — |
 
@@ -45,6 +51,7 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 - `results/*.json` — per-run summaries (v1 experiments, Exp. 2 supplement, ablation, timing, audits).
 - `results/v2/*.npz` — saved predictive distributions on validation and test (Exp. 1, 3, 6, 8), used for
   calibration and paired bootstrap confidence intervals.
+- `results/attn/*.json`, `results/exp_latency.json`, `results/verify_fastsyn.json` — attention ablation, laptop latency and engine equivalence.
 - `logs/*.log` — progress logs of every run.
 
 ## Notes on reproducibility
@@ -52,5 +59,7 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 - Syn²Pre is deterministic. Data generators are seeded (`seed` 0–2).
 - The tuned networks of Exp. 8 are **bit-reproducible** (one thread, `torch.use_deterministic_algorithms`,
   no wall-clock budget). The neural runs of Exp. 1–4 and 6 used several threads and a time budget, so
-  re-running them reproduces the results up to small numerical differences (discussed in §4.3).
-- Wall-clock times inside §3.1–3.5 were measured under shared load; §3.8 gives clean timings.
+  re-running them reproduces the results up to small numerical differences (discussed in §6.3).
+- Wall-clock times inside §3.1–3.5 were measured under shared load; §3.8 and Part 5 give clean timings.
+- Hardware: AMD Ryzen 7 5825U (8 cores / 16 threads), 16 GB RAM, no GPU. Absolute times will differ elsewhere.
+- Slide decks: their sources are in `../slides_src/en` and `../slides_src/it`.

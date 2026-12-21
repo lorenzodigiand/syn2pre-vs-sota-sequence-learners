@@ -1,0 +1,2 @@
+@page { @top-right { content: "Syn²Pre e lo stato dell’arte nelle sequenze"; } }
+nav#TOC::before { content: "Indice"; }

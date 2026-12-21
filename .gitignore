@@ -9,3 +9,4 @@ report_build/report.html
 # editor / OS
 .DS_Store
 *.swp
+report_build/report_it.html

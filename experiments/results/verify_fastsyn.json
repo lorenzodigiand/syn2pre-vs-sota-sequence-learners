@@ -1,0 +1,516 @@
+{
+ "parity_N1000_k6": {
+  "train_s": {
+   "original": 0.7352775340004882,
+   "fast": 0.27212352700007614
+  },
+  "witnesses": 124,
+  "conds": {
+   "soft_indep": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.364480956852673,
+     "fast": 0.09847168527771205
+    }
+   },
+   "soft_live": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 2.4424906541753444e-15,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 1.046037736039598,
+     "fast": 0.281283868020099
+    }
+   },
+   "hard_indep": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.3444312842660152,
+     "fast": 0.03318184009940939
+    }
+   },
+   "hard_live": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.9820870736018201,
+     "fast": 0.1395989060911972
+    }
+   },
+   "top1_indep": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.3691930659890555,
+     "fast": 0.09991299238979733
+    }
+   },
+   "top1_live": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 1.0445130279217225,
+     "fast": 0.28070327918732785
+    }
+   },
+   "none_indep": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.2380902588825146,
+     "fast": 0.029861565990774445
+    }
+   },
+   "none_live": {
+    "positions": 394,
+    "same_coverage": true,
+    "max_abs_diff": 2.3869795029440866e-15,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.931808571063987,
+     "fast": 0.21256664720955445
+    }
+   }
+  }
+ },
+ "parity_N300_k7": {
+  "train_s": {
+   "original": 0.19879581200075336,
+   "fast": 0.07220990899986646
+  },
+  "witnesses": 136,
+  "conds": {
+   "soft_indep": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 2.7755575615628914e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.37913853943919046,
+     "fast": 0.10506656488466477
+    }
+   },
+   "soft_live": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 1.609823385706477e-14,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 1.073111547073856,
+     "fast": 0.3004559770969774
+    }
+   },
+   "hard_indep": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.35834127990199394,
+     "fast": 0.03401375572472182
+    }
+   },
+   "hard_live": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.9596750050897648,
+     "fast": 0.13434545547404012
+    }
+   },
+   "top1_indep": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.3790156972019814,
+     "fast": 0.10306117557413975
+    }
+   },
+   "top1_live": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 1.0692249618334926,
+     "fast": 0.300878641219219
+    }
+   },
+   "none_indep": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.2510716208639944,
+     "fast": 0.03251479643792638
+    }
+   },
+   "none_live": {
+    "positions": 393,
+    "same_coverage": true,
+    "max_abs_diff": 8.770761894538737e-15,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.94381238931287,
+     "fast": 0.23201782951635336
+    }
+   }
+  }
+ },
+ "pfa_N1000_k3": {
+  "train_s": {
+   "original": 0.5960268709986849,
+   "fast": 0.22968862999914563
+  },
+  "witnesses": 44,
+  "conds": {
+   "soft_indep": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 2.220446049250313e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.30384139546628053,
+     "fast": 0.08126486146083467
+    }
+   },
+   "soft_live": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 8.881784197001252e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.7915147808519346,
+     "fast": 0.23154423929634652
+    }
+   },
+   "hard_indep": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.3041981989936771,
+     "fast": 0.03040734760540066
+    }
+   },
+   "hard_live": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.7877647909316365,
+     "fast": 0.1389466045338277
+    }
+   },
+   "top1_indep": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.303569282115323,
+     "fast": 0.08108693199063316
+    }
+   },
+   "top1_live": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.790083869016383,
+     "fast": 0.23340344584541997
+    }
+   },
+   "none_indep": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.19290218891731936,
+     "fast": 0.024130566749082216
+    }
+   },
+   "none_live": {
+    "positions": 397,
+    "same_coverage": true,
+    "max_abs_diff": 9.71445146547012e-16,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.6932172544097636,
+     "fast": 0.18712179092929337
+    }
+   }
+  }
+ },
+ "text_N2000_k3": {
+  "train_s": {
+   "original": 7.535920255999372,
+   "fast": 0.9511009249999915
+  },
+  "witnesses": 1097,
+  "conds": {
+   "soft_indep": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 4.440892098500626e-15,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 3.2117689225629347,
+     "fast": 0.2086665959594562
+    }
+   },
+   "soft_live": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 4.951594689828198e-14,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 10.312352255887806,
+     "fast": 0.6560742592598587
+    }
+   },
+   "hard_indep": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 2.6673531447832595,
+     "fast": 0.035398498316727006
+    }
+   },
+   "hard_live": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 7.045775074074964,
+     "fast": 0.1138559326608191
+    }
+   },
+   "top1_indep": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 3.301966111112266,
+     "fast": 0.21003772727218112
+    }
+   },
+   "top1_live": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 9.442953858585806,
+     "fast": 0.6551498080800155
+    }
+   },
+   "none_indep": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 5.551115123125783e-17,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 0.8751808855173931,
+     "fast": 0.043567851853765854
+    }
+   },
+   "none_live": {
+    "positions": 297,
+    "same_coverage": true,
+    "max_abs_diff": 9.747758156208874e-14,
+    "top1_agreement": 1.0,
+    "query_ms": {
+     "original": 7.297031966329381,
+     "fast": 0.48087587205532223
+    }
+   }
+  }
+ },
+ "mackey_glass_N500": {
+  "train_s": {
+   "original": 0.5263529870007915,
+   "fast": 0.1295838250007364
+  },
+  "witnesses": 500,
+  "conds": {
+   "soft_indep": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.48572949500339746,
+     "fast": 0.10780442000395851
+    }
+   },
+   "soft_live": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.668043019999459,
+     "fast": 0.3445780849961011
+    }
+   },
+   "top1_indep": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.48249933499391773,
+     "fast": 0.10437252999508928
+    }
+   },
+   "top1_live": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.6768380899975455,
+     "fast": 0.33935462000044936
+    }
+   },
+   "none_indep": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.34418072999869764,
+     "fast": 0.045986655004526256
+    }
+   },
+   "none_live": {
+    "positions": 200,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.5329348999966896,
+     "fast": 0.2786329749960714
+    }
+   }
+  }
+ },
+ "lorenz_N300_k2": {
+  "train_s": {
+   "original": 0.26874168700123846,
+   "fast": 0.07459322300019267
+  },
+  "witnesses": 300,
+  "conds": {
+   "soft_indep": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.4153301466673535,
+     "fast": 0.10519450000477566
+    }
+   },
+   "soft_live": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.3366828399981994,
+     "fast": 0.3297742733411724
+    }
+   },
+   "top1_indep": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.411858206668209,
+     "fast": 0.1013805799933228
+    }
+   },
+   "top1_live": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.3355551200099096,
+     "fast": 0.3273601399996551
+    }
+   },
+   "none_indep": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 0.275985386664009,
+     "fast": 0.04316722000415515
+    }
+   },
+   "none_live": {
+    "positions": 150,
+    "max_abs_diff": 0.0,
+    "query_ms": {
+     "original": 1.199723639995985,
+     "fast": 0.2667050133338004
+    }
+   }
+  }
+ },
+ "infill_N1000_w5": {
+  "conds": {
+   "soft": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 4.440892098500626e-16,
+    "top1_agreement": 1.0
+   },
+   "hard": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0
+   },
+   "top1": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0
+   }
+  }
+ },
+ "infill_N1000_w8": {
+  "conds": {
+   "soft": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 1.4432899320127035e-15,
+    "top1_agreement": 1.0
+   },
+   "hard": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0
+   },
+   "top1": {
+    "positions": 300,
+    "same_coverage": true,
+    "max_abs_diff": 0.0,
+    "top1_agreement": 1.0
+   }
+  }
+ }
+}

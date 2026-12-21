@@ -1,0 +1,13 @@
+<section id="chaos" lang="it" class="page" data-transition="fade">
+<p class="eyebrow">Esperimento 2 · dinamiche caotiche</p>
+<h2>Sulle serie caotiche prevede male</h2>
+<div class="split">
+<div class="fig" style="--i:0;width:784px;height:600px"><img src="/_blob/04f81dec5a5868d221cb6577768c2c37" alt="Quattro pannelli rispetto alla dimensione dell’addestramento, da 250 a 4000 campioni. Errore a un passo su Mackey–Glass senza e con il 5 % di rumore e su Lorenz-63, in scala logaritmica: l’errore di Syn²Pre è molto sopra echo state network, processo gaussiano e NVAR sui dati puliti, più vicino con il rumore, e la sua modalità live è la peggiore di tutte. Tempo di validità in corsa libera su Lorenz-63: Syn²Pre resta vicino a 1–2 tempi di Lyapunov, mentre NVAR, processo gaussiano ed echo state network arrivano a 5–9. Etichette del grafico in inglese." style="width:736px;height:552px;object-fit:contain"></div>
+<div class="side">
+<div class="point" style="--i:1"><h3>Errore 10–1000× più alto</h3><p>A un passo, rispetto al processo gaussiano e alla echo state network sui dati puliti</p></div>
+<div class="point" style="--i:2"><h3>≈ 2 contro 8,8 tempi di Lyapunov</h3><p>Quanto resta valida una previsione libera di Lorenz-63, rispetto alla echo state network</p></div>
+<div class="point" style="--i:3"><h3>Target incrementale: 3× meglio, il divario resta</h3><p>Prevedere la variazione invece del valore; ancora 65× peggio di NVAR</p></div>
+</div>
+</div>
+<aside>Ora l’altro lato. Sulle serie caotiche a valori reali, Mackey–Glass e Lorenz, Syn²Pre impara la dinamica: il suo errore scende con più dati. Ma è il modello appreso più debole: da dieci a mille volte peggio del processo gaussiano e della echo state network, che è il metodo di riferimento per la previsione del caos. In corsa libera, le sue previsioni restano valide per circa due tempi di Lyapunov, contro quasi nove della echo state network. Le ho dato anche l’impostazione più favorevole, prevedere l’incremento invece del valore successivo, come fanno gli altri modelli. Su Lorenz migliora di tre volte ma resta 65 volte peggio di NVAR. La ragione è strutturale: fa la media di punti memorizzati, quindi non può modellare la struttura lineare locale del flusso né estrapolare. Con il 5 % di rumore il divario si riduce, perché tutti toccano il livello del rumore.</aside>
+</section>

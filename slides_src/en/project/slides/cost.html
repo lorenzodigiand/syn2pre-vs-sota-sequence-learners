@@ -1,0 +1,13 @@
+<section id="cost" class="page" data-transition="fade">
+<p class="eyebrow">Experiment 7 · the reference implementation, one thread, idle machine</p>
+<h2>As distributed: cheap with little data, quadratic beyond</h2>
+<div class="split">
+<div class="fig" style="--i:0;width:986px;height:600px"><img src="/_blob/89a70657711abc513bdbfecfefeb93c7" alt="Log–log chart of training time against data size. Syn²Pre’s training time rises steeply, with fitted slopes 1.87 on text and 1.69 on real-valued windows, and its extrapolation reaches far beyond the others at 391k characters. Kneser–Ney stays around a second or less, and the LSTM and Transformer stay around ten to twenty minutes." style="width:938px;height:552px;object-fit:contain"></div>
+<div class="side">
+<div class="point" style="--i:1"><h3>Training ∝ N<sup>1.9</sup></h3><p>Fitted exponent 1.87 on text, close to the quadratic cost in the code</p></div>
+<div class="point" style="--i:2"><h3>7 s → 6 min → ≈ 40 h</h3><p>At 2k, 16k and 391k characters</p></div>
+<div class="point" style="--i:3"><h3>1 s and 21 min</h3><p>Kneser–Ney and the LSTM on the full corpus; their queries are about 1000× faster</p></div>
+</div>
+</div>
+<aside>Finally, cost, measured cleanly: one thread per method on an otherwise idle machine. Syn²Pre’s training time grows with exponent 1.87, close to the quadratic cost you can see in the code, because every new observation rebuilds and rescans the whole table. At small sizes that is fast: seven seconds for two thousand characters, while a neural network needs about ten minutes of training. But at sixteen thousand characters it already takes six minutes, and the full corpus would take about forty hours, against one second for Kneser–Ney and twenty-one minutes for the LSTM. Queries are about a thousand times slower than the baselines’ too. But, as the next slide shows, most of this is the implementation, not the method.</aside>
+</section>

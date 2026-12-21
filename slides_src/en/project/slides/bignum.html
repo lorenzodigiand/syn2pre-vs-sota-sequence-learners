@@ -1,0 +1,9 @@
+<section id="bignum" class="page dark" data-transition="fade">
+<p class="eyebrow">Experiment 1 · sparse-parity rule after only 100 training tokens</p>
+<div style="display:flex;gap:160px;margin-top:120px;align-items:flex-end">
+<div class="card" style="--i:0;flex:none;background:#15202B;border:none;padding:0"><p class="big win">76 %</p><p style="font-size:34px;color:#F2F5F9">Syn²Pre</p><p>graded, independent mode</p></div>
+<div class="card" style="--i:1;flex:none;background:#15202B;border:none;padding:0"><p class="big rest">50–57 %</p><p style="font-size:34px;color:#F2F5F9">Kneser–Ney, LSTM, Transformer</p><p>with or without hyper-parameter tuning</p></div>
+</div>
+<p class="small" style="margin-top:auto">Next bit x<sub>t</sub> = x<sub>t−1</sub> ⊕ x<sub>t−4</sub> ⊕ x<sub>t−7</sub>, each bit flipped with 5 % probability · chance 50 % · best possible 94.5 % · 3 seeds</p>
+<aside>This is the headline. The sequence follows a hidden rule: each bit is the XOR of the bits one, four and seven steps back, with five per cent noise. Parity is notoriously hard for gradient-trained models, because there are no simple correlations to pick up. After seeing only 100 tokens, Syn²Pre predicts 76 per cent of the bits correctly. Every other learner is at or near chance, 50 to 57 per cent, and that stays true even after tuning the networks. It learned in one pass in under a second.</aside>
+</section>

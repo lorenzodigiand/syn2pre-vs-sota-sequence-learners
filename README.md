@@ -3,17 +3,21 @@
 Advanced Machine Learning — course project, Lorenzo Di Giandomenico, December 2026.
 
 A study of the **Syn²Pre Core 3 LF3** learning machine (P. Caianiello, DISIM, University of L’Aquila):
-how it works, and how it compares with Kneser–Ney n-grams, LSTMs, Transformers, echo state networks,
-NVAR and Gaussian processes on eight experiments organised by the kind of sequence.
+how it works, where its attention mechanism is, and how it compares with Kneser–Ney n-grams, LSTMs,
+Transformers, echo state networks, NVAR and Gaussian processes on eight experiments organised by the kind
+of sequence, with and without attention, measured for accuracy, latency and feasibility on a CPU-only
+laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 
 | what | where |
 |---|---|
-| Full report (49 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
-| All result tables | [`results_tables.md`](results_tables.md) |
+| Full report, English (76 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
+| Full report, Italian (77 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
+| All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
+| Slide deck sources (English / Italian) | [`slides_src/en`](slides_src/en) · [`slides_src/it`](slides_src/it) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
 | Figures (report / slides) | [`figures/`](figures/) · [`figures_slides/`](figures_slides/) |
 | Reproduce everything | `bash run_all.sh` (pinned versions in [`requirements.txt`](requirements.txt)) |
-| Rebuild the PDF | `bash report_build/build.sh` |
+| Rebuild the PDFs | `bash report_build/build.sh` · `bash report_build/build.sh it` |
 
 `Syn2Pre_Core3_LF3/` is the **unmodified Syn²Pre distribution provided for the course** (not part of this
 project's own work), kept here so that the experiments can be rerun; `sha256sum -c CORE3_LF3_SHA256SUMS`

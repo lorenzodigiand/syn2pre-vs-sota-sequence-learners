@@ -1,0 +1,9 @@
+<section id="bignum" lang="it" class="page dark" data-transition="fade">
+<p class="eyebrow">Esperimento 1 · regola di parità sparsa dopo soli 100 token di addestramento</p>
+<div style="display:flex;gap:160px;margin-top:120px;align-items:flex-end">
+<div class="card" style="--i:0;flex:none;background:#15202B;border:none;padding:0"><p class="big win">76 %</p><p style="font-size:34px;color:#F2F5F9">Syn²Pre</p><p>attenzione morbida, B2 spento</p></div>
+<div class="card" style="--i:1;flex:none;background:#15202B;border:none;padding:0"><p class="big rest">50–57 %</p><p style="font-size:34px;color:#F2F5F9">Kneser–Ney, LSTM, Transformer</p><p>con o senza ottimizzazione degli iperparametri</p></div>
+</div>
+<p class="small" style="margin-top:auto">Bit successivo x<sub>t</sub> = x<sub>t−1</sub> ⊕ x<sub>t−4</sub> ⊕ x<sub>t−7</sub>, ogni bit invertito con probabilità 5 % · caso 50 % · massimo possibile 94,5 % · 3 semi</p>
+<aside>Questo è il risultato principale. La sequenza segue una regola nascosta: ogni bit è lo XOR dei bit uno, quattro e sette passi indietro, con il cinque per cento di rumore. La parità è notoriamente difficile per i modelli addestrati col gradiente, perché non ci sono correlazioni semplici da cogliere. Dopo aver visto solo 100 token, Syn²Pre prevede correttamente il 76 per cento dei bit. Ogni altro modello è al caso o quasi, tra il 50 e il 57 per cento, e resta così anche dopo aver ottimizzato le reti. Ha imparato in una passata, in meno di un secondo.</aside>
+</section>

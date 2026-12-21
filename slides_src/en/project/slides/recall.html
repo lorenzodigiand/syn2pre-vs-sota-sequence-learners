@@ -1,0 +1,13 @@
+<section id="recall" class="page" data-transition="fade">
+<p class="eyebrow">Attention on / off · delayed recall, window spanning the gap</p>
+<h2>Switch B2 off, and recall generalises</h2>
+<div class="split">
+<div class="fig" style="--i:0;width:1060px;height:560px"><img src="/_blob/04bd6ae3ef8d61d98a5ac3c461f9cdc9" alt="Heatmap of episodes fully recalled for eight Syn²Pre variants at gaps 0, 5, 20 and 50, on seen and unseen symbol combinations. Soft attention with B2 off scores 1.00 everywhere, including all unseen combinations. Every other variant scores 1.00 on seen combinations and 0.00 on unseen ones, except no attention with B2 off, which is 0.00 everywhere." style="width:1012px;height:512px;object-fit:contain"></div>
+<div class="side">
+<div class="point" style="--i:1"><h3>100 % on held-out combinations</h3><p>Soft attention, B2 off, at gaps 0, 5, 20 and 50; every other variant ≤ 5 %</p></div>
+<div class="point" style="--i:2"><h3>Why</h3><p>No stored window matches exactly; soft attention votes across windows one symbol away: 0.50 of the weight on the right symbol, ≤ 0.22 on any wrong one</p></div>
+<div class="point" style="--i:3"><h3>Checked on the original</h3><p>40 / 40 with B2 off, 0 / 40 with B2 on</p></div>
+</div>
+</div>
+<aside>This is where the ablation overturned one of my earlier conclusions. Before, I had run delayed recall only in the live mode, with B2 on, and Syn²Pre recalled zero per cent of held-out symbol combinations. With B2 off and soft attention it recalls all of them, at every gap up to fifty. The reason is that a held-out episode matches no stored window exactly, so exact-match attention has nothing to attend to, but soft attention spreads its weight over windows that differ in one symbol, and each of those votes for the right answer. The right symbol gets half the attention, any wrong one at most a fifth. B2, when on, overrides this vote with the memorised episode. I checked the result directly with the original code: forty out of forty with B2 off, zero with B2 on. Counting, on the other hand, stays at zero beyond the training lengths for every variant.</aside>
+</section>

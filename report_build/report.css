@@ -11,12 +11,12 @@ body { margin: 0; }
 p, li { text-align: justify; hyphens: auto; }
 
 /* title page */
-.titlepage { page-break-after: always; text-align: left; padding-top: 22mm; }
-.titlepage h1.title { font-family: "DejaVu Sans", sans-serif; font-size: 25pt; line-height: 1.15; margin: 0 0 6mm 0; border: none; color: #191919; }
-.titlepage .subtitle { font-family: "DejaVu Sans", sans-serif; font-size: 13pt; color: #444; margin-bottom: 12mm; }
+.titlepage { page-break-after: always; text-align: left; padding-top: 6mm; }
+.titlepage h1.title { font-family: "DejaVu Sans", sans-serif; font-size: 22pt; line-height: 1.15; margin: 0 0 4mm 0; border: none; color: #191919; }
+.titlepage .subtitle { font-family: "DejaVu Sans", sans-serif; font-size: 13pt; color: #444; margin-bottom: 7mm; }
 .titlepage .meta { font-family: "DejaVu Sans", sans-serif; font-size: 10.5pt; color: #333; line-height: 1.7; }
 .titlepage .rule { width: 60mm; height: 3px; background: #257de0; margin: 0 0 8mm 0; }
-.abstract { margin-top: 12mm; font-size: 9pt; line-height: 1.4; color: #333; border-left: 3px solid #257de0; padding-left: 5mm; }
+.abstract { margin-top: 7mm; font-size: 8.6pt; line-height: 1.36; color: #333; border-left: 3px solid #257de0; padding-left: 5mm; }
 
 /* table of contents */
 nav#TOC { page-break-after: always; font-family: "DejaVu Sans", sans-serif; font-size: 10pt; }

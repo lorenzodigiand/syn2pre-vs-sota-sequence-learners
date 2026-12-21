@@ -1,0 +1,11 @@
+<section id="laptop" lang="it" class="page alt" data-transition="fade">
+<p class="eyebrow">Il banco di prova</p>
+<h2>Un portatile, nessuna GPU, sfruttato fino all’ultimo core</h2>
+<div class="rows" style="margin-top:24px">
+<div class="kv" style="padding:32px 0;--i:0"><h3>Macchina</h3><p>AMD Ryzen 7 5825U: 8 core / 16 thread, fino a 4,5 GHz, AVX2 · 16 GB di RAM · nessuna GPU né acceleratore · Linux, Python 3.12, PyTorch su CPU</p></div>
+<div class="kv" style="padding:32px 0;--i:1"><h3>Esperimenti</h3><p>15 processi worker in parallelo, uno per thread hardware meno uno, ciascuno con BLAS e PyTorch limitati a 1 thread: nessuna sovrasottoscrizione</p></div>
+<div class="kv" style="padding:32px 0;--i:2"><h3>Tempi</h3><p>Un metodo alla volta, in un processo nuovo, a macchina inattiva, alimentazione di rete, governor <i>performance</i></p></div>
+<div class="kv" style="padding:32px 0;--i:3;border-bottom:2px solid #CBD6E4"><h3>Motore</h3><p>Syn²Pre reimplementato senza costi aggiuntivi, verificato: stesse risposte dell’originale in ogni condizione</p></div>
+</div>
+<aside>La seconda metà del compito riguarda la fattibilità su una macchina senza acceleratori, quindi ecco il banco di prova. È il mio portatile: un Ryzen 7 5825U con otto core e sedici thread, sedici gigabyte di RAM e nessuna GPU. Per sfruttarlo a pieno senza falsare nulla, gli esperimenti indipendenti girano come quindici processi paralleli, ciascuno limitato a un solo thread BLAS e PyTorch, così non si contendono i core. Ogni numero di latenza e di memoria, invece, è stato misurato un metodo alla volta a macchina inattiva, con l’alimentatore collegato e il governor performance. E, come mostrerò più avanti, ho scritto un motore ottimizzato per Syn²Pre che dà esattamente le stesse risposte dell’originale: è ciò che ha reso possibile ripetere tutto.</aside>
+</section>

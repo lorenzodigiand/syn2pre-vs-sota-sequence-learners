@@ -1,0 +1,28 @@
+<section id="attention" lang="it" class="page" data-transition="fade">
+<p class="eyebrow">Dov’è l’attenzione</p>
+<h2>La sua legge di inferenza è attenzione, tranne che nel nome</h2>
+<div class="split" style="align-items:stretch">
+<div class="side" style="flex:1.35;gap:20px">
+<div class="fig" style="--i:0;justify-content:flex-start;padding:28px 32px;flex-direction:column;align-items:flex-start;gap:10px">
+<p class="small" style="color:#1F6FD1;font-weight:600">Transformer</p>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;color:#15202B">a<sub>b</sub> = softmax<sub>b</sub>( q·k<sub>b</sub> / √d ),&nbsp; out = Σ a<sub>b</sub> v<sub>b</sub></p>
+<p class="small" style="color:#1F6FD1;font-weight:600;margin-top:16px">Syn²Pre, B1</p>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;color:#15202B">a<sub>b</sub> = softmax<sub>b</sub>( log m<sub>b</sub> − distanza<sub>ψ,ρ</sub>(x, Y<sub>b</sub>) ),&nbsp; out = Σ a<sub>b</sub> Y<sub>b</sub></p>
+</div>
+<div class="rows">
+<div class="kv" style="--i:1;padding:12px 0;gap:32px"><h3 style="width:260px">Query</h3><p>l’osservazione parziale</p></div>
+<div class="kv" style="--i:2;padding:12px 0;gap:32px"><h3 style="width:260px">Chiavi / valori</h3><p>le finestre memorizzate: parte osservata / riga intera</p></div>
+<div class="kv" style="--i:3;padding:12px 0;gap:32px;border-bottom:2px solid #CBD6E4"><h3 style="width:260px">Temperatura</h3><p>fissata dalla spaziatura locale ρ; i conteggi sono il prior</p></div>
+</div>
+</div>
+<div class="card" style="--i:4;flex:0.9;padding:44px;gap:22px"><p class="tag">Cinque condizioni provate</p>
+<ul class="list" style="margin-top:8px">
+<li><b>Morbida</b>: softmax su tutti i testimoni</li>
+<li><b>Esatta</b>: solo corrispondenze esatte (modalità rigida)</li>
+<li><b>Top-1</b>: si legge il solo testimone più attenzionato</li>
+<li><b>Nessuna</b>: ingresso tutto mascherato, solo conteggi</li>
+<li><b>B2 acceso / spento</b>: attenzione temporale sulle transizioni, combinata con ciascuna delle precedenti</li>
+</ul></div>
+</div>
+<aside>Il compito chiedeva come è implementata l’attenzione in Syn²Pre. La sorpresa è che la parola non compare mai: né nel codice né nel manuale. Eppure la legge di inferenza è attenzione a tutti gli effetti. La query è l’osservazione parziale. Le chiavi sono le finestre memorizzate sulle coordinate osservate, i valori sono le righe intere, e il punteggio è una distanza scalata cambiata di segno più il logaritmo del conteggio. La temperatura è fissata automaticamente da quanto sono fitti i testimoni, e i contrasti appresi psi fanno da nitidezza per dimensione. Sopra a tutto questo, B2 è un’attenzione temporale: ripesa la risposta in base a quale testimone è seguito a quale. Così ho potuto spegnere e accendere l’attenzione in modo controllato: morbida, solo esatta, top-1 o nessuna, ciascuna con B2 acceso o spento. Sono otto varianti, e ho ripetuto ogni esperimento con ciascuna di esse.</aside>
+</section>
