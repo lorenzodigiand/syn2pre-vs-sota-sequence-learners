@@ -2,10 +2,10 @@
 <p class="eyebrow">Come funziona</p>
 <h2>Una memoria che vota</h2>
 <div class="cards large" style="flex:1">
-<div class="card" style="--i:0;padding:44px;gap:20px"><p class="tag">1 · Impara</p><h3>Memorizza ogni schema</h3><p>Conserva ogni breve finestra della sequenza che vede, e conta quante volte compare</p></div>
-<div class="card" style="--i:1;padding:44px;gap:20px"><p class="tag">2 · Risponde</p><h3>Fa votare gli schemi simili</h3><p>Dato uno schema con una parte mancante, lo confronta con tutti quelli memorizzati e fa un voto pesato dei più vicini</p></div>
-<div class="card" style="--i:2;padding:44px;gap:20px"><p class="tag">3 · B2</p><h3>Ricorda cosa veniva dopo</h3><p>Una seconda tabella registra quale schema è seguito a quale, per portare il contesto lungo la sequenza</p></div>
+<div class="card" style="--i:0;padding:44px;gap:20px"><p class="tag">1 · Impara</p><h3>Memorizza ogni schema</h3><p>Conserva ogni breve tratto della sequenza che incontra e conta quante volte lo ha visto</p></div>
+<div class="card" style="--i:1;padding:44px;gap:20px"><p class="tag">2 · Risponde</p><h3>Fa votare gli schemi simili</h3><p>Davanti a uno schema incompleto, lo confronta con tutti quelli in memoria e fa votare i più simili</p></div>
+<div class="card" style="--i:2;padding:44px;gap:20px"><p class="tag">3 · B2</p><h3>Ricorda cosa veniva dopo</h3><p>Una seconda tabella registra quale schema è venuto dopo quale, così tiene conto di ciò che è appena successo</p></div>
 </div>
-<p class="take">Niente ciclo di addestramento né gradienti: <b>una sola lettura dei dati</b>, e ogni risposta si riconduce a esempi memorizzati.</p>
-<aside>Ecco come funziona la macchina, in tre passi. Uno: mentre impara, memorizza ogni breve finestra della sequenza e conta quante volte l’ha vista. Due: per rispondere, prende uno schema con una parte mancante, lo confronta con tutto ciò che ha memorizzato, e fa votare gli schemi più simili sulla risposta. Tre: una seconda tabella, chiamata B2, ricorda quale schema è venuto dopo quale. Quindi niente ciclo di addestramento e niente discesa del gradiente: legge i dati una volta, e si può sempre vedere quali esempi hanno prodotto una risposta.</aside>
+<p class="take">Nessun addestramento a epoche, nessun gradiente: <b>legge i dati una volta sola</b>, e ogni risposta si può far risalire agli esempi in memoria.</p>
+<aside>Ecco come funziona la macchina, in tre passi. Uno: mentre impara, memorizza ogni breve tratto della sequenza e conta quante volte l’ha vista. Due: per rispondere, prende uno schema con una parte mancante, lo confronta con tutto ciò che ha memorizzato, e fa votare gli schemi più simili sulla risposta. Tre: una seconda tabella, chiamata B2, ricorda quale schema è venuto dopo quale. Quindi niente addestramento a epoche e niente discesa del gradiente: legge i dati una volta sola, e si può sempre vedere da quali esempi nasce una risposta.</aside>
 </section>

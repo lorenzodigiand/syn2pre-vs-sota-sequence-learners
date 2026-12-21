@@ -1,6 +1,6 @@
 <section id="attention" lang="it" class="page" data-transition="fade">
 <p class="eyebrow">Dov’è l’attenzione</p>
-<h2>La sua legge di inferenza è attenzione, tranne che nel nome</h2>
+<h2>Risponde con l’attenzione, anche se non la chiama così</h2>
 <div class="split" style="align-items:stretch">
 <div class="side" style="flex:1.35;gap:20px">
 <div class="fig" style="--i:0;justify-content:flex-start;padding:28px 32px;flex-direction:column;align-items:flex-start;gap:10px">
@@ -19,10 +19,10 @@
 <ul class="list" style="margin-top:8px">
 <li><b>Morbida</b>: votano tutti, per somiglianza</li>
 <li><b>Esatta</b>: solo corrispondenze esatte (modalità rigida)</li>
-<li><b>Top-1</b>: si legge il solo testimone più attenzionato</li>
-<li><b>Nessuna</b>: ingresso tutto mascherato, solo conteggi</li>
+<li><b>Top-1</b>: risponde solo il testimone con più peso</li>
+<li><b>Nessuna</b>: ingresso del tutto nascosto, contano solo le frequenze</li>
 <li><b>B2 acceso / spento</b>: attenzione temporale sulle transizioni, combinata con ciascuna delle precedenti</li>
 </ul></div>
 </div>
-<aside>Il compito chiedeva come è implementata l’attenzione in Syn²Pre. La sorpresa è che la parola non compare mai: né nel codice né nel manuale. Eppure la legge di inferenza è attenzione a tutti gli effetti. La query è l’osservazione parziale. Le chiavi sono le finestre memorizzate sulle coordinate osservate, i valori sono le righe intere, e il punteggio è una distanza scalata cambiata di segno più il logaritmo del conteggio. La temperatura è fissata automaticamente da quanto sono fitti i testimoni, e i contrasti appresi psi fanno da nitidezza per dimensione. Sopra a tutto questo, B2 è un’attenzione temporale: ripesa la risposta in base a quale testimone è seguito a quale. Così ho potuto spegnere e accendere l’attenzione in modo controllato: morbida, solo esatta, top-1 o nessuna, ciascuna con B2 acceso o spento. Sono otto varianti, e ho ripetuto ogni esperimento con ciascuna di esse.</aside>
+<aside>Il compito chiedeva come è implementata l’attenzione in Syn²Pre. La sorpresa è che la parola non compare mai: né nel codice né nel manuale. Eppure la legge di inferenza è attenzione a tutti gli effetti. La query è l’osservazione parziale. Le chiavi sono le finestre memorizzate sulle coordinate osservate, i valori sono le righe intere, e il punteggio è una distanza scalata cambiata di segno più il logaritmo del conteggio. La temperatura è fissata automaticamente da quanto sono fitti i testimoni, e i contrasti appresi psi fanno da nitidezza per dimensione. Sopra a tutto questo, B2 è un’attenzione temporale: ridistribuisce i pesi della risposta in base a quale testimone è venuto dopo quale. Così ho potuto spegnere e accendere l’attenzione in modo controllato: morbida, solo esatta, top-1 o nessuna, ciascuna con B2 acceso o spento. Sono otto varianti, e ho ripetuto ogni esperimento con ciascuna di esse.</aside>
 </section>

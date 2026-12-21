@@ -1,14 +1,14 @@
 <section id="lock" lang="it" class="page alt" data-transition="fade">
 <p class="eyebrow">Meccanismo</p>
-<h2>Perché la modalità live si rompe sui dati continui</h2>
+<h2>Perché la modalità live non funziona sui dati continui</h2>
 <div class="cards">
 <div class="card" style="--i:0"><p class="tag">Passo 1</p><h3>Lo stato collassa</h3><p>Nessuna finestra reale si ripete, quindi lo stato precedente finisce su una sola finestra memorizzata, peso ≈ 1</p></div>
-<div class="card" style="--i:1"><p class="tag">Passo 2</p><h3>B2 prende il comando</h3><p>Sostituisce l’evidenza corrente con il successore registrato di quella finestra</p></div>
+<div class="card" style="--i:1"><p class="tag">Passo 2</p><h3>B2 prende il comando</h3><p>Sostituisce il dato appena osservato con il successore registrato di quella finestra</p></div>
 <div class="card" style="--i:2"><p class="tag">Passo 3</p><h3>La previsione si blocca</h3><p>Segue la traiettoria di addestramento più vicina, che in un sistema caotico diverge</p></div>
 </div>
 <div class="card" style="--i:3;flex:none;margin-top:36px;flex-direction:row;align-items:center;gap:48px;background:#15202B;border:none">
 <p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#8DB8F2;line-height:1.1;flex:none">0,43 → 0,04</p>
 <p style="color:#DCE4EE">Prova per ablazione: spento B2, l’errore live su Mackey–Glass scende al livello indipendente (Lorenz: 0,48 → 0,04)</p>
 </div>
-<aside>La modalità live merita una slide a sé, perché qui il progetto della macchina fa attivamente danno. Con i simboli, lo stato precedente è la finestra effettivamente avvenuta, e B2 ne dà i successori reali: un passo di contesto in più gratis. Con i numeri reali nessuna finestra si ripete. Dopo pochi passi lo stato precedente sta praticamente su una sola finestra memorizzata, e B2 sostituisce allora l’evidenza corrente con il successore registrato di quella finestra. La previsione resta agganciata alla traiettoria di addestramento che era più vicina un passo prima, e in un sistema caotico le traiettorie divergono. L’ho confermato con un’ablazione: spegnendo B2 l’errore live scende da 0,43 a 0,04 su Mackey–Glass, e in modo simile su Lorenz.</aside>
+<aside>La modalità live merita una slide a sé, perché qui il progetto della macchina fa attivamente danno. Con i simboli, lo stato precedente è la finestra effettivamente avvenuta, e B2 ne dà i successori reali: un passo di contesto in più gratis. Con i numeri reali nessuna finestra si ripete. Dopo pochi passi lo stato precedente sta praticamente su una sola finestra memorizzata, e allora B2 sostituisce il dato appena osservato con il successore registrato di quella finestra. La previsione resta agganciata alla traiettoria di addestramento che era più vicina un passo prima, e in un sistema caotico le traiettorie divergono. L’ho confermato con un’ablazione: spegnendo B2 l’errore live scende da 0,43 a 0,04 su Mackey–Glass, e in modo simile su Lorenz.</aside>
 </section>

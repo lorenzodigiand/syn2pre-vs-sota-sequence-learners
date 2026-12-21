@@ -1,11 +1,11 @@
 <section id="terms" lang="it" class="page alt" data-transition="fade">
 <p class="eyebrow">In termini di machine learning</p>
-<h2>Una memoria a nucleo online, basata su conteggi, su finestre di ordine fisso</h2>
+<h2>Una memoria a nucleo che impara contando, su finestre fisse</h2>
 <div class="rows" style="margin-top:24px">
 <div class="kv" style="padding:36px 0;--i:0"><h3>Modalità rigida</h3><p>Una tabella di n-grammi non smussata: solo corrispondenze esatte, frequenze relative grezze, nessuna risposta per un contesto mai visto</p></div>
 <div class="kv" style="padding:36px 0;--i:1"><h3>Modalità graduata</h3><p>Una media sui vicini prossimi a banda adattiva (Nadaraya–Watson) sulle finestre memorizzate</p></div>
 <div class="kv" style="padding:36px 0;--i:2"><h3>Modalità live (B2)</h3><p>Un passo in più di contesto markoviano: una finestra k si comporta come una finestra k+1</p></div>
-<div class="kv" style="padding:36px 0;--i:3;border-bottom:2px solid #CBD6E4"><h3>Apprendimento</h3><p>Una passata, online, nessuna ottimizzazione; ogni risposta si riconduce alle righe memorizzate</p></div>
+<div class="kv" style="padding:36px 0;--i:3;border-bottom:2px solid #CBD6E4"><h3>Apprendimento</h3><p>Una sola passata, online, senza ottimizzazione; ogni risposta si può far risalire alle righe in memoria</p></div>
 </div>
-<aside>La macchina ha un vocabolario tutto suo: OS bipolare, diade, attualità, identificazione e differenziazione. Tradotta in termini standard, è una memoria a nucleo online basata su conteggi, su finestre di ordine fisso. In modalità rigida è una tabella di n-grammi senza alcuno smussamento. In modalità graduata è una media sui vicini prossimi con una banda scelta automaticamente. La modalità live aggiunge un passo di contesto markoviano. Questa traduzione predice già gran parte dei risultati: dovrebbe essere molto efficiente con pochi dati simbolici, e non può generalizzare oltre ciò che ha memorizzato o oltre la sua finestra.</aside>
+<aside>La macchina ha un vocabolario tutto suo: OS bipolare, diade, attualità, identificazione e differenziazione. Tradotta in termini standard, è una memoria a nucleo online basata su conteggi, su finestre di ordine fisso. In modalità rigida è una tabella di n-grammi senza alcuno smussamento. In modalità graduata è una media sui vicini prossimi con una banda scelta automaticamente. La modalità live aggiunge un passo di contesto markoviano. Questa traduzione lascia già intuire gran parte dei risultati: dovrebbe essere molto efficiente con pochi dati simbolici, e non può generalizzare oltre ciò che ha memorizzato o oltre la sua finestra.</aside>
 </section>
