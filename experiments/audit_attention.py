@@ -1,0 +1,200 @@
+"""Consistency audit for Parts 4-5 and for the Italian report.
+
+1. Every number in the hand-written tables of Parts 4-5 of REPORT.md is compared, within the rounding shown,
+   with the tables that analysis_attn.py generates from the result files (results_attention.md) and with the
+   raw latency / equivalence files (results/exp_latency.json, results/verify_fastsyn.json).
+2. Headline numbers quoted in the prose of the summary, Parts 4-5 and the conclusion are recomputed.
+3. REPORT_it.md is compared with REPORT.md: every table cell by cell, and the numbers of every section's prose
+   as multisets (the Italian text was translated by hand, with decimal commas).
+Run analysis_attn.py first (EXTRA=1) so that results_attention.md is current.
+"""
+import os, re, sys, json, collections
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+EN = open(os.path.join(ROOT, 'REPORT.md'), encoding='utf-8').read()
+IT = open(os.path.join(ROOT, 'REPORT_it.md'), encoding='utf-8').read()
+GEN = open(os.path.join(ROOT, 'results_attention.md'), encoding='utf-8').read()
+LAT = json.load(open(os.path.join(HERE, 'results', 'exp_latency.json')))
+VER = json.load(open(os.path.join(HERE, 'results', 'verify_fastsyn.json')))
+ISSUES, CHECKED = [], [0]
+NUM = re.compile(r'(?<![A-Za-z_])[−-]?\d+(?:[  ]\d{3})*(?:[.,]\d+)?')
+
+
+def nums(s, comma=False):
+    s = s.replace('−', '-').replace('*', '')
+    out = []
+    for m in NUM.findall(s):
+        m = m.replace(' ', '').replace(' ', '')
+        if comma: m = m.replace(',', '.')
+        elif ',' in m: m = m.replace(',', '')
+        try: out.append(float(m))
+        except ValueError: pass
+    return out
+
+
+def check(where, shown, expected):
+    CHECKED[0] += 1
+    s = shown if isinstance(shown, str) else repr(shown)
+    dec = len(s.split('.')[1]) if '.' in s else 0
+    tol = 0.5 * 10 ** (-dec) + 1e-9
+    if abs(float(s) - expected) > tol: ISSUES.append(f'{where}: shown {s}, expected {expected:.5g}')
+
+
+def md_tables(text):
+    """All markdown tables of `text` as lists of rows (cells stripped)."""
+    T, cur = [], []
+    for line in text.split('\n'):
+        if line.strip().startswith('|'):
+            cur.append([c.strip() for c in line.strip().strip('|').split('|')])
+        elif cur: T.append(cur); cur = []
+    if cur: T.append(cur)
+    return [[r for r in t if not set(''.join(r)) <= set('-: ')] for t in T]
+
+
+def table_after(text, header_start):
+    for t in md_tables(text):
+        if t[0][0].startswith(header_start): return t[1:]
+    raise KeyError(header_start)
+
+
+def gen_table(title_part):
+    sec = GEN.split('### ')
+    for s in sec:
+        if s.startswith(title_part): return md_tables(s)[0][1:]
+    raise KeyError(title_part)
+
+
+def shown_nums(cell):  # numbers as printed (strings), ignoring parentheses and bold
+    cell = re.sub(r'\(.*?\)', '', cell).replace('*', '')
+    return [m.replace(' ', '').replace(' ', '') for m in NUM.findall(cell.replace('−', '-'))]
+
+
+def first_nums(cell): return [float(x) for x in shown_nums(cell)]
+
+
+LABEL_FIX = {'exact-match': 'exact-match'}
+
+
+def part4_5():
+    P = EN.split('# Part 4 —')[1].split('# Part 6 —')[0]
+    # 4.1 parity
+    g = {r[0]: r[1:] for r in gen_table('Attention ablation — Exp. 1 parity')}
+    for r in table_after(P, 'parity, accuracy'):
+        lab = r[0].replace('*', '').strip()
+        if lab.startswith('Kneser'):
+            for j, c in enumerate(r[1:]):
+                for name, v in zip(('Kneser–Ney n-gram', 'LSTM', 'Transformer'), shown_nums(c)):
+                    check(f'4.1 {name} col{j}', v, first_nums(g[name][j])[0])
+            continue
+        for j, c in enumerate(r[1:]): check(f'4.1 {lab} col{j}', shown_nums(c)[0], first_nums(g[lab][j])[0])
+    # 4.2 chaos, N = 4000 (last column)
+    g = {(r[0], r[1]): r[2:] for r in gen_table('Attention ablation — Exp. 2')}
+    for r in table_after(P, 'N = 4000, one-step NRMSE'):
+        lab = r[0].replace('*', '').strip()
+        for sysname, c in zip(('mg0.0', 'mg0.05', 'lorenz'), r[1:4]):
+            check(f'4.2 {lab} {sysname}', shown_nums(c)[0], first_nums(g[(sysname, lab)][-1])[0])
+        if shown_nums(r[4]): check(f'4.2 {lab} VPT', shown_nums(r[4])[0], first_nums(g[('lorenz', lab)][-1])[1])
+    # 4.3 text
+    g = {r[0]: r[1:] for r in gen_table('Attention ablation — Exp. 3 text')}
+    for r in table_after(P, 'accuracy / calibrated bpc'):
+        lab = r[0].strip(); key = lab if lab in g else {'Kneser–Ney': 'Kneser–Ney n-gram'}.get(lab, lab)
+        for j, c in enumerate(r[1:]):
+            for a, b in zip(shown_nums(c), first_nums(g[key][j])): check(f'4.3 {lab} col{j}', a, b)
+    # 4.5 infilling, N = 3000
+    g = {r[0]: r[1:] for r in gen_table('Attention ablation — Exp. 6')}
+    names = {'soft': 'soft', 'top-1': 'top1', 'exact-match': 'hard', 'none': 'none'}
+    for r in table_after(P, 'infilling accuracy'):
+        lab = r[0].replace('*', '').strip(); v = shown_nums(r[1])
+        if lab in names:
+            check(f'4.5 {lab} 8', v[0], first_nums(g[names[lab]][-1])[0]); check(f'4.5 {lab} 5', v[1], first_nums(g[names[lab] + '_local'][-1])[0])
+        else:
+            for a, n in zip(v, ('bilstm_mlm', 'kn_bayes', 'transformer_mlm')): check(f'4.5 {n}', a, first_nums(g[n][-1])[0])
+    # 5.1 equivalence table
+    cases = ['parity_N1000_k6', 'pfa_N1000_k3', 'text_N2000_k3', 'mackey_glass_N500', 'lorenz_N300_k2']
+    for r, case in zip(table_after(P, 'case'), cases):
+        v = VER[case]; t = v['train_s']
+        q = [w['query_ms']['original'] / w['query_ms']['fast'] for w in v['conds'].values()]
+        n = shown_nums(r[1]); check(f'5.1 {case} witnesses', n[0], v['witnesses'])
+        tr = re.findall(r'\d+\.\d+', r[2]); check(f'5.1 {case} train orig', tr[0], t['original']); check(f'5.1 {case} train fast', tr[1], t['fast'])
+        check(f'5.1 {case} train ratio', tr[2], t['original'] / t['fast'])
+        qs = re.findall(r'[\d.]+', r[3]); check(f'5.1 {case} q min', qs[0], min(q)); check(f'5.1 {case} q max', qs[1], max(q))
+        md = max(w['max_abs_diff'] for w in v['conds'].values())
+        if r[4].strip() == '0': CHECKED[0] += 1; (md == 0) or ISSUES.append(f'5.1 {case} max diff shown 0, is {md}')
+        else:
+            mant, ex = re.match(r'([\d.]+)·10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)', r[4]).groups()
+            ex = -int(ex.translate(str.maketrans('⁻⁰¹²³⁴⁵⁶⁷⁸⁹', '-0123456789')))
+            check(f'5.1 {case} max diff mantissa', mant, md * 10 ** (-ex) if False else md / 10 ** (-ex))
+        CHECKED[0] += 1
+        if not all(w.get('same_coverage', True) and w.get('top1_agreement', 1.0) == 1.0 for w in v['conds'].values()):
+            ISSUES.append(f'5.1 {case}: not all identical')
+    # 5.3 latency table (text_32000)
+    m = {'Syn²Pre optimized, soft attention, B2 off': 'syn2pre_fast_soft_indep', 'Syn²Pre optimized, exact-match, B2 off': 'syn2pre_fast_hard_indep',
+         'Syn²Pre optimized, soft attention, B2 on': 'syn2pre_fast_soft_live', 'Syn²Pre optimized, exact-match, B2 on': 'syn2pre_fast_hard_live',
+         'Syn²Pre without ψ, exact-match, B2 off': 'syn2pre_fast_nopsi_hard_indep', 'Kneser–Ney (order 5)': 'kneser_ney',
+         'LSTM (1.08M parameters)': 'lstm_1thr', 'Transformer (0.82M parameters)': 'transformer_1thr'}
+    for r in table_after(P, 'English text, N = 32 000'):
+        L = LAT['text_32000|' + m[r[0].replace('*', '').strip()]]
+        tr = shown_nums(r[1])
+        check(f'5.3 {r[0]} train', tr[0], L['train_s'] if 'train_s' in L else L['step_s'])
+        check(f'5.3 {r[0]} p50', shown_nums(r[2])[0], L['median_ms'])
+        mb = float(shown_nums(r[3])[0]); CHECKED[0] += 1
+        if abs(mb - L['mem_mb']) > max(0.5, 0.06 * L['mem_mb']): ISSUES.append(f'5.3 {r[0]} MB: shown {mb}, measured {L["mem_mb"]:.1f}')
+
+
+def claims():
+    """Headline numbers quoted in the prose (summary, Parts 4-5, conclusion)."""
+    g1 = {r[0]: [first_nums(c)[0] for c in r[1:]] for r in gen_table('Attention ablation — Exp. 1 parity')}
+    g3 = {r[0]: [first_nums(c) for c in r[1:]] for r in gen_table('Attention ablation — Exp. 3 text')}
+    t = {(int(r[0]), int(r[1])): float(r[2]) for r in gen_table('Exp. 3: training time')}
+    C = [('soft − exact-match at N=100 (points)', '7.5', 100 * (g1['soft, B2 off'][0] - g1['exact-match, B2 off'][0])),
+         ('max B2 cost on parity, soft (points)', '27', 100 * max(a - b for a, b in zip(g1['soft, B2 off'], g1['soft, B2 on']))),
+         ('391k best Syn²Pre accuracy (%)', '67.1', 100 * max(v[-1][0] for k, v in g3.items() if not k.startswith(('Kneser', 'LSTM', 'Transformer')))),
+         ('391k Kneser–Ney accuracy (%)', '69.7', 100 * g3['Kneser–Ney n-gram'][-1][0]),
+         ('391k gap to KN (points)', '2.6', 100 * (g3['Kneser–Ney n-gram'][-1][0] - max(v[-1][0] for k, v in g3.items() if not k.startswith(('Kneser', 'LSTM', 'Transformer'))))),
+         ('391k training time (h)', '2.1', max(v for (N, k), v in t.items() if N == 391186 and k == 3) / 3600),
+         ('391k order-4 training time (h)', '3.3', max(v for (N, k), v in t.items() if N == 391186 and k == 4) / 3600),
+         ('391k soft gain from order 4 (points)', '4.8', 100 * (g3['soft, B2 off'][-1][0] - 0.604)),
+         ('32k text, fast train min (s)', '78', LAT['text_32000|syn2pre_fast_hard_indep']['train_s']),
+         ('32k text, fast train max (s)', '89', max(LAT[f'text_32000|syn2pre_fast_{v}']['train_s'] for v in ('soft_indep', 'hard_indep', 'soft_live', 'hard_live', 'top1_indep', 'none_indep'))),
+         ('no-ψ train 32k (s)', '0.44', LAT['text_32000|syn2pre_fast_nopsi_hard_indep']['train_s']),
+         ('parallel exact q/s (thousands)', '78.5', LAT['text_32000|syn2pre_fast_hard_parallel16']['parallel_qps'] / 1e3),
+         ('LSTM 8-thread speed-up over 1 thread', '3.4', LAT['text_32000|lstm_1thr']['step_s'] / LAT['text_32000|lstm_8thr']['step_s']),
+         ('parity soft fast latency (ms)', '0.10', LAT['parity_1000|syn2pre_fast_soft_indep']['median_ms']),
+         ('parity exact fast latency (ms)', '0.03', LAT['parity_1000|syn2pre_fast_hard_indep']['median_ms']),
+         ('Transformer latency 1 thread (ms)', '3.9', LAT['text_32000|transformer_1thr']['median_ms'])]
+    for name, shown, val in C:
+        if val != val: continue
+        check('claim ' + name, shown, val)
+
+
+def italian():
+    cut = lambda s, a: s.split(a)[0]
+    en_t = md_tables(cut(EN, '# Appendix B')); it_t = md_tables(cut(IT, '# Appendice B'))
+    if len(en_t) != len(it_t): ISSUES.append(f'IT: {len(it_t)} tables vs {len(en_t)} in English')
+    for i, (a, b) in enumerate(zip(en_t, it_t)):
+        na = [x for r in a for c in r for x in nums(c)]; nb = [x for r in b for c in r for x in nums(c, comma=True)]
+        CHECKED[0] += 1
+        if na != nb:
+            d = [(x, y) for x, y in zip(na, nb) if x != y][:3]
+            ISSUES.append(f'IT table {i + 1} ("{a[0][0][:40]}"): numbers differ, first {d or (len(na), len(nb))}')
+    # prose, section by section (headings paired in order)
+    def sections(text, stop):
+        text = cut(text, stop); parts = re.split(r'\n(?=#{1,2} )', text)
+        out = []
+        for p in parts:
+            body = '\n'.join(l for l in p.split('\n')[1:] if not l.strip().startswith('|') and not l.strip().startswith('!['))
+            body = re.sub(r'```.*?```', '', body, flags=re.S)
+            out.append((p.split('\n')[0], body))
+        return out
+    se, si = sections(EN, '# Appendix B'), sections(IT, '# Appendice B')
+    if len(se) != len(si): ISSUES.append(f'IT: {len(si)} sections vs {len(se)}')
+    for (he, be), (hi, bi) in zip(se, si):
+        ce = collections.Counter(nums(be)); ci = collections.Counter(nums(bi, comma=True))
+        CHECKED[0] += 1
+        if ce != ci:
+            ISSUES.append(f'IT prose "{he[:45]}" / "{hi[:45]}": only EN {sorted((ce - ci).elements())[:8]} | only IT {sorted((ci - ce).elements())[:8]}')
+
+
+if __name__ == '__main__':
+    part4_5(); claims(); italian()
+    print(f'{CHECKED[0]} numbers / tables / sections checked, {len(ISSUES)} to review')
+    for i in ISSUES: print(' -', i)

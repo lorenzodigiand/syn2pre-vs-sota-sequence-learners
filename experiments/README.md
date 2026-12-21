@@ -43,6 +43,8 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `exp_attention.py` | attention ablation: Exp. 1–4 and 6 in eight variants (soft / exact-match / top-1 / none × B2 on/off), 15 parallel workers (`results/attn/`) | Part 4 |
 | `exp_latency.py` | latency, memory and parallel throughput on the laptop CPU, one fresh process per method — **run on an idle machine** (`results/exp_latency.json`) | §5.3 |
 | `analysis_attn.py` | Part 4–5 figures and tables (`../results_attention.md`, Appendix D); `LANG_REPORT=it` for Italian, `EXTRA=1` for the trade-off figure | Parts 4–5 |
+| `audit_attention.py` | checks the Part 4–5 tables and headline numbers against the results, and the Italian report against the English one (tables cell by cell, each section’s numbers) | — |
+| `figlang.py`, `figlang_it.json` | Italian versions of the Part 1–3 figures: with `FIG_LANG=it`, `plots.py` and `diagram.py` translate each figure’s texts at save time and write `*_it.png` | — |
 | `audit_report.py` | recomputes every number of the main-text tables from `results/` and compares with `REPORT.md` | — |
 | `from_logs.py` | rebuilds Exp. 3/4 result files from `logs/` if a run is interrupted | — |
 

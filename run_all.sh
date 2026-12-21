@@ -49,10 +49,12 @@ run latency         exp_latency.py        # run on an otherwise idle machine (~3
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py
 run plots           plots.py
-(cd experiments && FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1) && echo "slide figures: figures_slides/"
+(cd experiments && FIG_LANG=it "$PY" -W ignore plots.py > logs/plots_it.log 2>&1 && FIG_LANG=it "$PY" -W ignore diagram.py >> logs/plots_it.log 2>&1) && echo "Italian figures: figures/*_it.png"
+(cd experiments && FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1 && FIG_LANG=it FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py >> logs/plots_slides.log 2>&1) && echo "slide figures: figures_slides/"
 (cd experiments && for L in en it; do LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py > logs/analysis_attn_$L.log 2>&1;
   FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
 run audit           audit_report.py
+run audit_attention audit_attention.py   # Parts 4-5 tables and claims, and the Italian report against the English one
 bash report_build/build.sh
 bash report_build/build.sh it
 echo "done: REPORT.pdf, REPORT_it.pdf"

@@ -26,7 +26,7 @@ On efficiency, most of the reference implementation's cost turns out to be overh
 | 1, 8 | deterministic finite-state rule (sparse parity), 100–300 tokens | **76 % / 91 %** accuracy | tuned Transformer 50 % / 71 %; Kneser–Ney 53 % / 82 % | **clear strength**, robust to tuning |
 | 1, 8 | noisy finite-state automaton, 100–1000 tokens | 67–71 % | tuned LSTM, about 1 point better from 300 tokens | on par |
 | 2 | chaotic real-valued series (Mackey–Glass, Lorenz) | Lorenz one-step error 0.005; forecast valid ≈ 2 Lyapunov times | echo state network: 1.7·10⁻⁶; 8.8 Lyapunov times | **weakness** (10–1000× worse) |
-| 3 | character-level English | 65.5 % accuracy, 1.9 bits/char on the full 391k corpus | Kneser–Ney / LSTM 70 %, 1.5 bits/char | 4 points below |
+| 3 | character-level English | 67.1 % accuracy, 1.9 bits/char on the full 391k corpus | Kneser–Ney / LSTM 70 %, 1.5 bits/char | 2.6 points below |
 | 4 | long-range memory | delayed recall: 100 % on held-out combinations with soft attention and B2 off (0 % with B2 on); counting: 0 % beyond the training lengths | Transformer 100 % recall; LSTM 83 % on longer strings | **recall: generalises; counting: fails** |
 | A | attention on/off (all experiments) | without attention: symbol frequencies only; soft attention best while data are scarce; B2 on overrides B1 attention | — | the softmax over memory is what learns |
 | 5 | ablation of the learned contrasts ψ | no measurable effect | — | ψ can be removed |
@@ -670,10 +670,10 @@ Every experiment of Part 3 was re-run in the eight variants of §1.7: soft, exac
 
 | accuracy / calibrated bpc | 2k | 8k | 32k | 128k | 391k |
 |---|---|---|---|---|---|
-| soft, B2 off | **0.339** / 3.87 | **0.454** / **3.08** | 0.531 / **2.55** | 0.621 / 2.14 | 0.604 / **1.89** |
-| exact-match, B2 on | **0.339** / **3.81** | 0.453 / 3.19 | 0.530 / 2.59 | **0.624** / **2.11** | **0.655** / 1.95 |
-| exact-match, B2 off | 0.276 / 3.88 | 0.426 / 3.17 | 0.513 / 2.62 | 0.577 / 2.12 | 0.603 / **1.89** |
-| top-1, B2 off | 0.325 / 4.07 | 0.445 / 3.62 | **0.534** / 3.27 | 0.617 / 2.80 | 0.603 / 2.87 |
+| soft, B2 off | **0.339** / 3.87 | **0.454** / **3.08** | 0.531 / **2.55** | 0.621 / 2.14 | 0.652 / 1.94 |
+| exact-match, B2 on | **0.339** / **3.81** | 0.453 / 3.19 | 0.530 / 2.59 | **0.624** / **2.11** | **0.671** / **1.93** |
+| exact-match, B2 off | 0.276 / 3.88 | 0.426 / 3.17 | 0.513 / 2.62 | 0.577 / 2.12 | 0.646 / 1.96 |
+| top-1, B2 off | 0.325 / 4.07 | 0.445 / 3.62 | **0.534** / 3.27 | 0.617 / 2.80 | 0.650 / 2.61 |
 | soft, B2 on | 0.195 / 4.41 | 0.343 / 3.84 | 0.469 / 3.06 | 0.517 / 2.89 | 0.595 / 2.42 |
 | none, B2 on | 0.176 / 4.45 | 0.323 / 3.90 | 0.462 / 3.09 | 0.499 / 3.02 | 0.581 / 2.49 |
 | none, B2 off | 0.151 / 4.58 | 0.151 / 4.51 | 0.151 / 4.54 | 0.151 / 4.50 | 0.151 / 4.45 |
@@ -681,11 +681,11 @@ Every experiment of Part 3 was re-run in the eight variants of §1.7: soft, exac
 | LSTM | 0.310 / 4.69 | 0.457 / 3.01 | 0.565 / 2.31 | 0.641 / 1.75 | 0.698 / 1.46 |
 | Transformer | 0.222 / 4.11 | 0.345 / 3.54 | 0.534 / 2.62 | 0.614 / 1.83 | 0.615 / 1.79 |
 
-Each Syn²Pre variant uses the window order (2, 3 or 4; 3 only at 391k) chosen on validation; bold marks the best Syn²Pre value per column. Baseline values are those of Part 3 (bpc uncalibrated).
+Each Syn²Pre variant uses the window order (2, 3 or 4; 3 or 4 at 391k) chosen on validation; bold marks the best Syn²Pre value per column. Baseline values are those of Part 3 (bpc uncalibrated).
 
-- **Syn²Pre now reaches the full corpus.** With the optimized engine, training on all 391k characters took 2.1 hours on one core (order 3, 24 643 witnesses), and 128k characters took 45 minutes (order 3) or 65 minutes (order 4), all measured while other jobs shared the CPU. The reference implementation would have needed an estimated 40 hours for the full corpus (§3.8).
-- **The best attention mode shifts with the amount of data.** Up to 128k characters, soft attention with B2 off and exact-match attention with B2 on are within 0.3 points of each other at every size (top-1 is equally close at 32k). At 391k, exact-match attention with B2 on is 5 points ahead (0.655 against 0.604). With that much data nearly every context has exact matches (coverage 1.00), so the exact table is reliable, and B2 turns an order-3 window into order-4 context. Part of the gap may come from the window rather than the attention mode: only window 3 was run at 391k, while at 128k soft attention preferred window 4.
-- **Against the baselines.** At 391k the best Syn²Pre variant is 4.2 points below Kneser–Ney and the LSTM (0.697–0.698) and 4 points above the budget-limited Transformer (0.615); at 128k it is 2 points below Kneser–Ney and the LSTM and 1 point above the Transformer. Its probabilities remain the weak side: 1.89 bits/char at best, against 1.46–1.79.
+- **Syn²Pre now reaches the full corpus.** With the optimized engine, training on all 391k characters took 2.1 hours on one core at order 3 (24 643 witnesses) and 3.3 hours at order 4 (49 395 witnesses), and 128k characters took 45 minutes (order 3) or 65 minutes (order 4), all measured while other jobs shared the CPU. The reference implementation would have needed an estimated 40 hours for the full corpus (§3.8).
+- **The best attention mode shifts with the amount of data.** Up to 128k characters, soft attention with B2 off and exact-match attention with B2 on are within 0.3 points of each other at every size (top-1 is equally close at 32k). At 391k, both choose window order 4, and exact-match attention with B2 on is 1.9 points ahead (0.671 against 0.652; paired 95 % CI [0.8, 3.1] points). With that much data nearly every context has exact matches (coverage 0.98), so the exact table is reliable, and B2 adds one more step of exact context. The window matters more than the attention mode: with order 3 the gap was 5 points (0.655 against 0.604), and order 4 gains soft attention 4.8 points.
+- **Against the baselines.** At 391k the best Syn²Pre variant is 2.6 points below Kneser–Ney (0.697) and 2.7 below the LSTM (0.698), and 5.6 points above the budget-limited Transformer (0.615); at 128k it is 2 points below Kneser–Ney and the LSTM and 1 point above the Transformer. Its probabilities remain the weak side: 1.93 bits/char at best, against 1.46–1.79.
 - **Without attention** Syn²Pre outputs the character frequencies (0.151); B2 alone, a Markov chain over stored windows, reaches 0.581 at 391k.
 
 ## 4.4 Long-range memory
@@ -736,7 +736,7 @@ Reading and profiling the reference code shows that most of its cost is implemen
 | random automaton, N = 1000, window 3 | 44 | 0.60 s → 0.23 s (×2.6) | ×3.4–10.0 | 9.7·10⁻¹⁶ | yes |
 | English text, N = 2000, window 3 | 1 097 | 7.5 s → 0.95 s (×7.9) | ×14–75 | 9.7·10⁻¹⁴ | yes |
 | Mackey–Glass, N = 500 | 500 | 0.53 s → 0.13 s (×4.1) | ×4.5–7.5 | 0 | yes |
-| Lorenz-63, N = 300, window 2 | 300 | 0.27 s → 0.08 s (×3.6) | ×3.9–6.4 | 0 | yes |
+| Lorenz-63, N = 300, window 2 | 300 | 0.27 s → 0.07 s (×3.6) | ×3.9–6.4 | 0 | yes |
 
 The differences are floating-point rounding (0 for real-valued data, bit-identical for exact-match and top-1 answers), and every case answers the same positions with the same top-1 prediction. **The gain grows with the size of the model:** on 32k text characters, training drops from 1.3 hours (§3.3) to 78–89 seconds, and the gap-50 recall runs from about 4 hours to 54 minutes. The training cost stays quadratic in the graded modes, because every ψ update touches every stored window, but with a far smaller constant.
 
@@ -777,7 +777,7 @@ The figure in §5.3 puts accuracy and latency together.
 | task | reference Syn²Pre | optimized Syn²Pre | without ψ (exact-match) | neural baselines |
 |---|---|---|---|---|
 | train on 32k text characters | 1.3 h | 78–89 s | 0.44 s | LSTM ≈ 3 min with 8 threads |
-| train on the full 391k corpus | ≈ 40 h (extrapolated) | **2.1 h** (one core) | seconds | LSTM ≈ 4 min with 8 threads (≈ 21 min with one) |
+| train on the full 391k corpus | ≈ 40 h (extrapolated, order 3) | **2.1 h** (order 3, one core); 3.3 h at order 4 | seconds | LSTM ≈ 4 min with 8 threads (≈ 21 min with one) |
 | recall with a 55-token window (T = 50) | ≈ 4 h per configuration | 54 min | — | 12–37 min |
 | complete attention ablation (144 jobs, 15 workers) | days (estimated) | 2.1 h of wall-clock time | — | — |
 
@@ -832,7 +832,7 @@ The competing methods all have something Syn²Pre lacks:
 - **Run-to-run variability of the neural models.** In Experiments 1–4 and 6 the neural models were trained multi-threaded with a wall-clock budget, which is not bit-reproducible: re-running Experiment 1 changed the Transformer's parity accuracy at N = 10 000 from 0.895 to 0.856. Experiment 8 removes this for the small-data comparisons on which the main positive claim rests: it trains deterministically, and two runs were verified to be bit-identical. The other experiments' conclusions depend on large or structural differences that this variability cannot explain.
 - **Calibration family.** All models get the same one-parameter interpolation. A richer calibration (e.g. Kneser–Ney-style back-off for Syn²Pre) could help it further, but would no longer evaluate the machine as distributed.
 - **Seeds.** Experiment 3 uses a single corpus split; its CIs reflect sampling over test positions only.
-- **Window at 391k.** Only window order 3 was run on the full corpus (order 4 would have taken about 5 hours more); at 128k soft attention preferred order 4, so its 391k result may be pessimistic.
+- **Window at 391k.** Window orders 3 and 4 were run on the full corpus; order 5 (about 6 hours more) was not. Order 4 raised every attentive variant, so a longer window might narrow the gap to Kneser–Ney further.
 - **Latency measurements.** They were taken on one laptop, with a fixed clock policy (`performance` governor) and on mains power; absolute times will differ on other machines, but the ratios between methods should hold on similar CPUs. The memory figure is the peak resident memory above a baseline taken after libraries are loaded.
 - **Optimized engine.** All Part 4 results come from the re-implementation, which is verified equivalent on the cases of §2.8 (item 7) but was not compared exhaustively on every run; spot checks against the original (§4.4) agree exactly.
 - **Corpus.** The English corpus is technical prose, more repetitive than literary text; this favours memorising methods.
@@ -878,7 +878,7 @@ On a CPU-only laptop the picture is better than the reference implementation sug
 
 # Appendix A — Reproducibility
 
-Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 20 hours on 16 cores), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies). The individual stages are:
+Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 23 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5, and compares every table and every section’s numbers of the Italian report with this one (338 checks, 0 inconsistencies). The individual stages are:
 
 ```
 cd experiments
@@ -904,6 +904,8 @@ EXTRA=1 $PY analysis_attn.py                        # Part 4-5 figures and resul
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # the same in Italian (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
 $PY plots.py                                        # figures/ and results_tables.md (uses analysis_v2.py)
+FIG_LANG=it $PY plots.py; FIG_LANG=it $PY diagram.py   # Italian versions of the figures (*_it.png)
+$PY audit_attention.py                              # Parts 4-5 and Italian report consistency check
 bash ../report_build/build.sh                       # REPORT.pdf from REPORT.md
 ```
 
@@ -921,7 +923,7 @@ bash ../report_build/build.sh                       # REPORT.pdf from REPORT.md
 | `experiments/exp_attention.py`, `results/attn/*.json` | attention ablation (Part 4) |
 | `experiments/exp_latency.py`, `results/exp_latency.json` | latency, memory and throughput on the laptop CPU (Part 5) |
 | `experiments/analysis_attn.py` | Part 4–5 figures and tables |
-| `results_tables.md` | all tables of Parts 3 (also Appendix B) |
+| `results_tables.md` | all tables of Part 3 (also Appendix B) |
 | `results_attention.md` | all tables of Parts 4–5 (also Appendix D) |
 
 # Appendix B — Complete result tables
@@ -1342,13 +1344,13 @@ Syn²Pre now trained up to the full 391k-character corpus with the optimized eng
 
 | variant | N=2000 | N=8000 | N=32000 | N=128000 | N=391186 |
 |---|---|---|---|---|---|
-| soft, B2 off | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.604 / 1.89 (k=3, cov 1.00) |
+| soft, B2 off | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.652 / 1.94 (k=4, cov 1.00) |
 | soft, B2 on | 0.195 / 4.41 (k=2, cov 1.00) | 0.343 / 3.84 (k=2, cov 1.00) | 0.469 / 3.06 (k=2, cov 1.00) | 0.517 / 2.89 (k=3, cov 1.00) | 0.595 / 2.42 (k=3, cov 1.00) |
-| exact-match, B2 off | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.603 / 1.89 (k=3, cov 1.00) |
-| exact-match, B2 on | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.655 / 1.95 (k=3, cov 1.00) |
-| top-1, B2 off | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.603 / 2.87 (k=3, cov 1.00) |
-| top-1, B2 on | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.592 / 2.93 (k=3, cov 1.00) |
-| none, B2 off | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=3, cov 1.00) |
+| exact-match, B2 off | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.646 / 1.96 (k=4, cov 0.98) |
+| exact-match, B2 on | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.671 / 1.93 (k=4, cov 0.98) |
+| top-1, B2 off | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.650 / 2.61 (k=4, cov 1.00) |
+| top-1, B2 on | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.572 / 3.03 (k=4, cov 1.00) |
+| none, B2 off | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=4, cov 1.00) |
 | none, B2 on | 0.176 / 4.45 (k=2, cov 1.00) | 0.323 / 3.90 (k=2, cov 1.00) | 0.462 / 3.09 (k=2, cov 1.00) | 0.499 / 3.02 (k=3, cov 1.00) | 0.581 / 2.49 (k=3, cov 1.00) |
 | Kneser–Ney n-gram | 0.367 / 3.47 | 0.512 / 2.76 | 0.588 / 2.21 | 0.644 / 1.78 | 0.697 / 1.52 |
 | LSTM | 0.310 / 4.69 | 0.457 / 3.01 | 0.565 / 2.31 | 0.641 / 1.75 | 0.698 / 1.46 |
@@ -1370,6 +1372,7 @@ Syn²Pre now trained up to the full 391k-character corpus with the optimized eng
 | 128000 | 3 | 2670 | 14079 |
 | 128000 | 4 | 3875 | 25954 |
 | 391186 | 3 | 7442 | 24643 |
+| 391186 | 4 | 12007 | 49395 |
 
 ### Attention ablation — Exp. 4: episodes fully correct (seen / unseen combinations, or n ≤ 12 / n = 13…24), mean of 3 seeds
 

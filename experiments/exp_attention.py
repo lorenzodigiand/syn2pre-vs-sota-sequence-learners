@@ -168,8 +168,10 @@ def run(job):
 def jobs(which):
     J = []
     if 'exp3' in which:      # longest first
-        J += [('exp3', (391186, 3)), ('exp3', (128000, 3)), ('exp3', (128000, 4))] + \
+        J += [('exp3', (391186, 4)), ('exp3', (391186, 3)), ('exp3', (128000, 3)), ('exp3', (128000, 4))] + \
              [('exp3', (N, k)) for N in (32000, 8000, 2000) for k in (4, 3, 2)]
+    if 'exp3_391k4' in which:  # single job: full corpus, window order 4
+        J += [('exp3', (391186, 4))]
     if 'exp4' in which:
         for T in (50, 20, 5, 0):
             for w in sorted({T + 4, 8, 4}, reverse=True):

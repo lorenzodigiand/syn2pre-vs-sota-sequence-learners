@@ -3,6 +3,8 @@ import os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+if os.environ.get('FIG_LANG'):
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import figlang; figlang.install(os.environ['FIG_LANG'])
 
 FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures')
 BLUE, BLUE_L, GREY, INK, ORANGE = '#257de0', '#e8f1fc', '#8a8a8a', '#191919', '#f47230'

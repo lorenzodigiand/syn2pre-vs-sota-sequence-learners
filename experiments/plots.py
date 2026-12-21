@@ -15,7 +15,8 @@ LABEL = {'syn2pre_hard_live': 'Syn²Pre (hard, live)', 'syn2pre_graded_live': 'S
          'transformer': 'Transformer', 'bayes': 'Bayes optimum', 'gaussian_process': 'Gaussian process',
          'esn': 'Echo state network', 'nvar': 'NVAR', 'nvar_poly': 'NVAR (poly ridge)', 'persistence': 'Persistence'}
 _SC = float(os.environ.get('FIG_SCALE', 1))        # < 1: smaller canvas, same fonts -> larger text (slide versions)
-if _SC != 1:
+if _SC != 1 and not getattr(matplotlib.figure, '_slide_patched', False):   # once per process: plots.py is also imported as a module
+    matplotlib.figure._slide_patched = True
     _subplots, _savefig = plt.subplots, matplotlib.figure.Figure.savefig
     def _sp(*a, figsize=None, **k): return _subplots(*a, figsize=None if figsize is None else (figsize[0] * _SC, figsize[1] * _SC), **k)
     def _sv(self, *a, dpi=150, **k): return _savefig(self, *a, dpi=dpi / _SC, **k)
@@ -57,6 +58,8 @@ if _SC != 1:
             self.legend(h, l, loc='lower center', ncol=ncol, frameon=False, fontsize=matplotlib.rcParams['font.size'] * 0.9)
         return _savefig(self, *a, dpi=dpi / _SC, **k)
     matplotlib.figure.Figure.savefig = _sv
+if os.environ.get('FIG_LANG'):                 # Italian figure versions (figlang.py)
+    import figlang; figlang.install(os.environ['FIG_LANG'])
 plt.rcParams.update({'font.size': float(os.environ.get('FIG_FONT', 10)), 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.edgecolor': '#999999', 'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': .8,
                      'axes.titleweight': 'bold', 'axes.titlesize': float(os.environ.get('FIG_FONT', 10)) + 1, 'legend.frameon': False, 'lines.linewidth': 2})

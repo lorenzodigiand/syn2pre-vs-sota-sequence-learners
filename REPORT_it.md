@@ -26,7 +26,7 @@ Quanto all’efficienza, gran parte del costo dell’implementazione di riferime
 | 1, 8 | regola deterministica a stati finiti (parità sparsa), 100–300 token | **76 % / 91 %** di accuratezza | Transformer ottimizzato 50 % / 71 %; Kneser–Ney 53 % / 82 % | **punto di forza netto**, robusto all’ottimizzazione |
 | 1, 8 | automa a stati finiti rumoroso, 100–1000 token | 67–71 % | LSTM ottimizzato, circa 1 punto meglio da 300 token | alla pari |
 | 2 | serie caotiche a valori reali (Mackey–Glass, Lorenz) | errore a un passo su Lorenz 0,005; previsione valida ≈ 2 tempi di Lyapunov | echo state network: 1,7·10⁻⁶; 8,8 tempi di Lyapunov | **debolezza** (10–1000× peggio) |
-| 3 | inglese a livello di carattere | 65,5 % di accuratezza, 1,9 bit/carattere sull’intero corpus di 391k | Kneser–Ney / LSTM 70 %, 1,5 bit/carattere | 4 punti sotto |
+| 3 | inglese a livello di carattere | 67,1 % di accuratezza, 1,9 bit/carattere sull’intero corpus di 391k | Kneser–Ney / LSTM 70 %, 1,5 bit/carattere | 2,6 punti sotto |
 | 4 | memoria a lungo raggio | richiamo ritardato: 100 % sulle combinazioni escluse con attenzione morbida e B2 spento (0 % con B2 acceso); conteggio: 0 % oltre le lunghezze di addestramento | Transformer 100 % sul richiamo; LSTM 83 % sulle stringhe più lunghe | **richiamo: generalizza; conteggio: fallisce** |
 | A | attenzione accesa/spenta (tutti gli esperimenti) | senza attenzione: solo frequenze dei simboli; attenzione morbida migliore con pochi dati; B2 acceso si sostituisce all’attenzione B1 | — | è la softmax sulla memoria che apprende |
 | 5 | ablazione dei contrasti appresi ψ | nessun effetto misurabile | — | ψ si può togliere |
@@ -71,7 +71,7 @@ Abbiamo quindi scelto quattro problemi che vanno dalla combinazione più favorev
 
 *Macchina studiata:* **Syn²Pre Core 3 LF3** (P. Caianiello, DISIM, Università dell’Aquila, versione del 15 dicembre 2026). L’analisi deriva dalla lettura del codice sorgente (`synpre/*.py`, circa 1000 righe, più il front end `observations.py`) e dall’esecuzione della suite di verifica degli autori (`verify_lf3.py`, che passa). Nessun file della distribuzione è stato modificato: `sha256sum -c CORE3_LF3_SHA256SUMS` passa ancora.
 
-![Figura 1. Architettura di Syn²Pre come implementata nel codice di riferimento. L’apprendimento (in alto) aggiunge o rinforza una riga-testimone per ogni osservazione completa e conta le transizioni tra testimoni consecutivi; l’inferenza (in basso) pesa i testimoni memorizzati rispetto a un’osservazione parziale e ne restituisce la media pesata, eventualmente condizionata dall’attualità precedente tramite B2.](figures/architecture.png)
+![Figura 1. Architettura di Syn²Pre come implementata nel codice di riferimento. L’apprendimento (in alto) aggiunge o rinforza una riga-testimone per ogni osservazione completa e conta le transizioni tra testimoni consecutivi; l’inferenza (in basso) pesa i testimoni memorizzati rispetto a un’osservazione parziale e ne restituisce la media pesata, eventualmente condizionata dall’attualità precedente tramite B2.](figures/architecture_it.png)
 
 ## 1.1 Architettura del software
 
@@ -273,7 +273,7 @@ Ciò non cambia l’accuratezza. I valori calibrati e non calibrati (λ = 10⁻�
 
 ## 2.6 Suddivisione dei dati e semi
 
-Ogni metodo vede esattamente gli stessi flussi di addestramento, validazione e test. Tutti i modelli sono valutati sulle stesse posizioni: dalla posizione 9 nell’Esp. 1 (la finestra Syn²Pre più grande) e dalla posizione 8 nell’Esp. 3. Gli Esperimenti 1, 2 e 4 usano 3 semi (dati e inizializzazioni diversi); l’Esperimento 3 usa una suddivisione fissa del corpus. Syn²Pre è deterministico.
+Ogni metodo vede esattamente gli stessi flussi di addestramento, validazione e test. Tutti i modelli sono valutati sulle stesse posizioni: dalla posizione 9 nell’Esp. 1 (la finestra Syn²Pre più grande) e dalla posizione 8 nell’Esp. 3. Gli Esperimenti 1, 2 e 4 usano 3 semi (dati e inizializzazioni diversi); l’Esperimento 3 usa una suddivisione fissa del corpus. Syn²Pre è deterministico. (Nella Parte 3 i risultati di richiamo di Syn²Pre usavano il solo seme 0; la ripetizione della Parte 4 usa tutti e 3 i semi.)
 
 ## 2.7 Risorse di calcolo
 
@@ -324,7 +324,7 @@ La Parte 4 ripete ogni esperimento nelle otto varianti di attenzione del §1.7: 
 
 **Protocollo.** Lunghezza di addestramento N ∈ {100, 300, 1000, 3000, 10000} token; un flusso fisso di validazione (1000 token) per la scelta dell’ordine, la calibrazione e l’early stopping; 3000 token di test; 3 semi.
 
-![Esperimento 1. Accuratezza (a sinistra) e log-loss calibrata (a destra) al variare della dimensione di addestramento, per la ricorrenza di parità sparsa (in alto) e l’automa casuale (in basso). Bande: intervalli di confidenza al 95 % con bootstrap a blocchi, aggregati su 3 semi; linea grigia tratteggiata: predittore ottimo di Bayes. (Etichette del grafico in inglese.)](figures/exp1_finite_state.png)
+![Esperimento 1. Accuratezza (a sinistra) e log-loss calibrata (a destra) al variare della dimensione di addestramento, per la ricorrenza di parità sparsa (in alto) e l’automa casuale (in basso). Bande: intervalli di confidenza al 95 % con bootstrap a blocchi, aggregati su 3 semi; linea grigia tratteggiata: predittore ottimo di Bayes.](figures/exp1_finite_state_it.png)
 
 | parità: accuratezza / log-loss calibrata | N=100 | 300 | 1 000 | 3 000 | 10 000 |
 |---|---|---|---|---|---|
@@ -375,7 +375,7 @@ Le semi-ampiezze degli intervalli al 95 % sono 0,005–0,023 (Appendice B).
 - Gli iperparametri (ordine della finestra di Syn²Pre 1–2, ESN, NVAR) sono scelti sull’errore a un passo in validazione per la metrica a un passo, e sul VPT in corsa libera in validazione per la metrica in corsa libera.
 - Le corse libere sono fatte fuori dalla macchina, reimmettendo le sue previsioni come nuove query indipendenti.
 
-![Esperimento 2. NRMSE a un passo (scala logaritmica) su Mackey–Glass senza e con rumore e su Lorenz-63, e tempo di previsione valido in corsa libera su Lorenz-63. Media e intervallo t al 95 % su 3 semi. Syn²Pre-Δ: la stessa macchina con l’incremento come target. (Etichette del grafico in inglese.)](figures/exp2_chaos.png)
+![Esperimento 2. NRMSE a un passo (scala logaritmica) su Mackey–Glass senza e con rumore e su Lorenz-63, e tempo di previsione valido in corsa libera su Lorenz-63. Media e intervallo t al 95 % su 3 semi. Syn²Pre-Δ: la stessa macchina con l’incremento come target.](figures/exp2_chaos_it.png)
 
 | N = 4000 | NRMSE MG pulito | NRMSE MG rumore 5 % | NRMSE Lorenz | VPT Lorenz (tempi di Lyapunov) |
 |---|---|---|---|---|
@@ -415,7 +415,7 @@ Le semi-ampiezze degli intervalli al 95 % sono 0,005–0,023 (Appendice B).
 - L’ordine indicato come “Syn²Pre ★” è scelto sulla log-loss calibrata di **validazione**.
 - Le baseline sono eseguite a ogni N; a N ≤ 32k le loro previsioni sono salvate per il confronto appaiato.
 
-![Esperimento 3. Accuratezza top-1 sul carattere successivo (a sinistra) e bit per carattere (a destra) al variare della dimensione di addestramento. Bande: intervalli al 95 % con bootstrap a blocchi. Syn²Pre (ordine scelto in validazione) con l’implementazione di riferimento non poteva essere addestrato oltre 32k caratteri; i suoi bpc non calibrati sono a puntini. (Etichette del grafico in inglese.)](figures/exp3_text.png)
+![Esperimento 3. Accuratezza top-1 sul carattere successivo (a sinistra) e bit per carattere (a destra) al variare della dimensione di addestramento. Bande: intervalli al 95 % con bootstrap a blocchi. Syn²Pre (ordine scelto in validazione) con l’implementazione di riferimento non poteva essere addestrato oltre 32k caratteri; i suoi bpc non calibrati sono a puntini.](figures/exp3_text_it.png)
 
 | N caratteri | 2k | 8k | 32k | 128k | 391k |
 |---|---|---|---|---|---|
@@ -470,13 +470,13 @@ In un sistema caotico le traiettorie vicine divergono, quindi questo blocco cost
 
 **Protocollo.** Gli episodi di Syn²Pre sono preceduti da simboli di inizio, così che ogni posizione abbia una finestra completa. Finestre w ∈ {4, 8, T+4} (richiamo) e w ∈ {2, 4, 8, 16, 25} (conteggio); w = T+4 è la finestra più piccola che copre l’intervallo. In questa sezione Syn²Pre è valutato nella sola modalità live (B2 acceso); l’ablazione completa è nel §4.4.
 
-![Esperimento 4. A sinistra: frazione di episodi di richiamo riprodotti per intero, per ogni modello e intervallo T, su combinazioni viste e escluse. A destra: conteggio aⁿbⁿ, episodi del tutto corretti entro le lunghezze di addestramento (pieno) e su stringhe più lunghe (sbiadito). Intervalli di Wilson al 95 % nell’Appendice B. (Etichette del grafico in inglese.)](figures/exp4_long_range.png)
+![Esperimento 4. A sinistra: frazione di episodi di richiamo riprodotti per intero, per ogni modello e intervallo T, su combinazioni viste e escluse. A destra: conteggio aⁿbⁿ, episodi del tutto corretti entro le lunghezze di addestramento (pieno) e su stringhe più lunghe (sbiadito). Intervalli di Wilson al 95 % nell’Appendice B.](figures/exp4_long_range_it.png)
 
 **Richiamo ritardato.**
 
 - Con una finestra più corta dell’intervallo Syn²Pre è al caso per costruzione. La finestra 8 riesce ancora a T = 5, perché il simbolo da richiamare è 9 passi indietro e B2 live aggiunge quel nono passo.
 - Con una finestra che **copre** l’intervallo (w = T+4), Syn²Pre in modalità live richiama il 100 % delle combinazioni viste e lo **0 % di quelle escluse** (IC 95 % [0; 0,013] su 300 episodi), a ogni T e sia con inferenza rigida sia graduata. **Questa conclusione vale solo con B2 acceso:** il §4.4 mostra che con B2 spento l’attenzione morbida richiama il 100 % delle combinazioni escluse.
-- La finestra larga è anche molto costosa con l’implementazione di riferimento: T = 20 richiedeva 53 min e T = 50 circa 4 ore di un core per configurazione. Il motore ottimizzato riduce questi tempi (Parte 5).
+- La finestra larga è anche molto costosa con l’implementazione di riferimento: T = 20 richiedeva 53 min e T = 50 circa 4 ore di un core per configurazione (14 873 s rigida, 14 269 s graduata), contro 12–37 min per i modelli neurali. Il motore ottimizzato riduce questi tempi (Parte 5).
 - Il **Transformer** risolve ogni intervallo, comprese le combinazioni escluse (100 %), perché l’attenzione realizza una copia basata sul contenuto.
 - L’**LSTM** generalizza in parte: dall’80 % al 47 % delle combinazioni escluse al crescere di T da 5 a 20, e crolla a T = 50 (circa al caso anche sulle combinazioni viste).
 
@@ -536,7 +536,7 @@ I risultati completi per tutte le dimensioni sono nell’Appendice B.
 
 Tutti i modelli ricevono la stessa calibrazione λ.
 
-![Esperimento 6. Accuratezza di riempimento (a sinistra) e log-loss calibrata (a destra) al variare della dimensione di addestramento. Bande: intervalli bootstrap al 95 % sulle finestre di test, aggregati su 3 semi. (Etichette del grafico in inglese.)](figures/exp6_infill.png)
+![Esperimento 6. Accuratezza di riempimento (a sinistra) e log-loss calibrata (a destra) al variare della dimensione di addestramento. Bande: intervalli bootstrap al 95 % sulle finestre di test, aggregati su 3 semi.](figures/exp6_infill_it.png)
 
 | accuratezza di riempimento | N=300 | 1 000 | 3 000 |
 |---|---|---|---|
@@ -569,7 +569,7 @@ Tutti i modelli ricevono la stessa calibrazione λ.
 - Kneser–Ney (ordine 5): tempo di adattamento e di query fino a 391k caratteri.
 - LSTM e Transformer (configurazioni dell’Esperimento 3): secondi per passo di addestramento e per carattere previsto. Il tempo fino alla convergenza è il numero di passi usati nell’Esperimento 3 per i secondi per passo.
 
-![Esperimento 7. Tempo di addestramento al variare della dimensione dei dati, un thread per metodo, assi log–log. L’esponente stimato del tempo di addestramento di Syn²Pre è in legenda; un esponente 2 è quadratico. (Etichette del grafico in inglese.)](figures/exp7_timing.png)
+![Esperimento 7. Tempo di addestramento al variare della dimensione dei dati, un thread per metodo, assi log–log. L’esponente stimato del tempo di addestramento di Syn²Pre è in legenda; un esponente 2 è quadratico.](figures/exp7_timing_it.png)
 
 | metodo | addestramento (N = 2k / 16k / 391k caratteri) | query per previsione |
 |---|---|---|
@@ -600,7 +600,7 @@ Tutti i modelli ricevono la stessa calibrazione λ.
 - L’addestramento è deterministico: un thread, kernel deterministici, limiti in passi invece che un budget di tempo. Due esecuzioni dello stesso lavoro hanno prodotto previsioni identiche bit per bit.
 - Calibrazione e bootstrap appaiato come nell’Esperimento 1.
 
-![Esperimento 8. Accuratezza di test delle reti predefinite (a puntini) e ottimizzate (piene) rispetto a Syn²Pre e Kneser–Ney, nel regime con pochi dati dell’Esperimento 1. Media di 3 semi. (Etichette del grafico in inglese.)](figures/exp8_tuning.png)
+![Esperimento 8. Accuratezza di test delle reti predefinite (a puntini) e ottimizzate (piene) rispetto a Syn²Pre e Kneser–Ney, nel regime con pochi dati dell’Esperimento 1. Media di 3 semi.](figures/exp8_tuning_it.png)
 
 | accuratezza | parità N=100 | 300 | 1 000 | automa N=100 | 300 | 1 000 |
 |---|---|---|---|---|---|---|
@@ -670,10 +670,10 @@ Intervalli di confidenza al 95 %, log-loss, l’automa e i test appaiati sono ne
 
 | accuratezza / bpc calibrato | 2k | 8k | 32k | 128k | 391k |
 |---|---|---|---|---|---|
-| morbida, B2 spento | **0,339** / 3,87 | **0,454** / **3,08** | 0,531 / **2,55** | 0,621 / 2,14 | 0,604 / **1,89** |
-| esatta, B2 acceso | **0,339** / **3,81** | 0,453 / 3,19 | 0,530 / 2,59 | **0,624** / **2,11** | **0,655** / 1,95 |
-| esatta, B2 spento | 0,276 / 3,88 | 0,426 / 3,17 | 0,513 / 2,62 | 0,577 / 2,12 | 0,603 / **1,89** |
-| top-1, B2 spento | 0,325 / 4,07 | 0,445 / 3,62 | **0,534** / 3,27 | 0,617 / 2,80 | 0,603 / 2,87 |
+| morbida, B2 spento | **0,339** / 3,87 | **0,454** / **3,08** | 0,531 / **2,55** | 0,621 / 2,14 | 0,652 / 1,94 |
+| esatta, B2 acceso | **0,339** / **3,81** | 0,453 / 3,19 | 0,530 / 2,59 | **0,624** / **2,11** | **0,671** / **1,93** |
+| esatta, B2 spento | 0,276 / 3,88 | 0,426 / 3,17 | 0,513 / 2,62 | 0,577 / 2,12 | 0,646 / 1,96 |
+| top-1, B2 spento | 0,325 / 4,07 | 0,445 / 3,62 | **0,534** / 3,27 | 0,617 / 2,80 | 0,650 / 2,61 |
 | morbida, B2 acceso | 0,195 / 4,41 | 0,343 / 3,84 | 0,469 / 3,06 | 0,517 / 2,89 | 0,595 / 2,42 |
 | nessuna, B2 acceso | 0,176 / 4,45 | 0,323 / 3,90 | 0,462 / 3,09 | 0,499 / 3,02 | 0,581 / 2,49 |
 | nessuna, B2 spento | 0,151 / 4,58 | 0,151 / 4,51 | 0,151 / 4,54 | 0,151 / 4,50 | 0,151 / 4,45 |
@@ -681,11 +681,11 @@ Intervalli di confidenza al 95 %, log-loss, l’automa e i test appaiati sono ne
 | LSTM | 0,310 / 4,69 | 0,457 / 3,01 | 0,565 / 2,31 | 0,641 / 1,75 | 0,698 / 1,46 |
 | Transformer | 0,222 / 4,11 | 0,345 / 3,54 | 0,534 / 2,62 | 0,614 / 1,83 | 0,615 / 1,79 |
 
-Ogni variante di Syn²Pre usa l’ordine di finestra (2, 3 o 4; solo 3 a 391k) scelto sulla validazione; il grassetto indica il miglior valore di Syn²Pre per colonna. I valori delle baseline sono quelli della Parte 3 (bpc non calibrato).
+Ogni variante di Syn²Pre usa l’ordine di finestra (2, 3 o 4; 3 o 4 a 391k) scelto sulla validazione; il grassetto indica il miglior valore di Syn²Pre per colonna. I valori delle baseline sono quelli della Parte 3 (bpc non calibrato).
 
-- **Syn²Pre ora arriva all’intero corpus.** Con il motore ottimizzato, l’addestramento su tutti i 391k caratteri ha richiesto 2,1 ore su un solo core (ordine 3, 24 643 testimoni), e su 128k caratteri 45 minuti (ordine 3) o 65 minuti (ordine 4), tutto misurato mentre altri job condividevano la CPU. Per l’implementazione di riferimento si stimano circa 40 ore per l’intero corpus (§3.8).
-- **Il modo di attenzione migliore cambia con la quantità di dati.** Fino a 128k caratteri l’attenzione morbida con B2 spento e quella esatta con B2 acceso restano entro 0,3 punti l’una dall’altra a ogni dimensione (la top-1 è altrettanto vicina a 32k). A 391k l’attenzione esatta con B2 acceso è avanti di 5 punti (0,655 contro 0,604). Con così tanti dati quasi ogni contesto ha corrispondenze esatte (copertura 1,00), quindi la tabella esatta è affidabile, e B2 trasforma una finestra di ordine 3 in un contesto di ordine 4. Parte del divario può dipendere dalla finestra più che dal modo di attenzione: a 391k è stata eseguita solo la finestra 3, mentre a 128k l’attenzione morbida preferiva la finestra 4.
-- **Rispetto alle baseline.** A 391k la migliore variante di Syn²Pre è 4,2 punti sotto Kneser–Ney e l’LSTM (0,697–0,698) e 4 punti sopra il Transformer limitato dal budget (0,615); a 128k è 2 punti sotto Kneser–Ney e l’LSTM e 1 punto sopra il Transformer. Le sue probabilità restano il lato debole: 1,89 bit/carattere nel caso migliore, contro 1,46–1,79.
+- **Syn²Pre ora arriva all’intero corpus.** Con il motore ottimizzato, l’addestramento su tutti i 391k caratteri ha richiesto 2,1 ore su un solo core con l’ordine 3 (24 643 testimoni) e 3,3 ore con l’ordine 4 (49 395 testimoni), e su 128k caratteri 45 minuti (ordine 3) o 65 minuti (ordine 4), tutto misurato mentre altri job condividevano la CPU. Per l’implementazione di riferimento si stimano circa 40 ore per l’intero corpus (§3.8).
+- **Il modo di attenzione migliore cambia con la quantità di dati.** Fino a 128k caratteri l’attenzione morbida con B2 spento e quella esatta con B2 acceso restano entro 0,3 punti l’una dall’altra a ogni dimensione (la top-1 è altrettanto vicina a 32k). A 391k entrambe scelgono l’ordine di finestra 4, e l’attenzione esatta con B2 acceso è avanti di 1,9 punti (0,671 contro 0,652; IC appaiato al 95 % [0,8, 3,1] punti). Con così tanti dati quasi ogni contesto ha corrispondenze esatte (copertura 0,98), quindi la tabella esatta è affidabile, e B2 aggiunge un ulteriore passo di contesto esatto. La finestra conta più del modo di attenzione: con l’ordine 3 il divario era di 5 punti (0,655 contro 0,604), e l’ordine 4 fa guadagnare all’attenzione morbida 4,8 punti.
+- **Rispetto alle baseline.** A 391k la migliore variante di Syn²Pre è 2,6 punti sotto Kneser–Ney (0,697) e 2,7 sotto l’LSTM (0,698), e 5,6 punti sopra il Transformer limitato dal budget (0,615); a 128k è 2 punti sotto Kneser–Ney e l’LSTM e 1 punto sopra il Transformer. Le sue probabilità restano il lato debole: 1,93 bit/carattere nel caso migliore, contro 1,46–1,79.
 - **Senza attenzione** Syn²Pre restituisce le frequenze dei caratteri (0,151); B2 da solo, una catena di Markov sulle finestre memorizzate, arriva a 0,581 a 391k.
 
 ## 4.4 Memoria a lungo raggio
@@ -736,7 +736,7 @@ La lettura e la profilazione del codice di riferimento mostrano che gran parte d
 | automa casuale, N = 1000, finestra 3 | 44 | 0,60 s → 0,23 s (×2,6) | ×3,4–10,0 | 9,7·10⁻¹⁶ | sì |
 | testo inglese, N = 2000, finestra 3 | 1 097 | 7,5 s → 0,95 s (×7,9) | ×14–75 | 9,7·10⁻¹⁴ | sì |
 | Mackey–Glass, N = 500 | 500 | 0,53 s → 0,13 s (×4,1) | ×4,5–7,5 | 0 | sì |
-| Lorenz-63, N = 300, finestra 2 | 300 | 0,27 s → 0,08 s (×3,6) | ×3,9–6,4 | 0 | sì |
+| Lorenz-63, N = 300, finestra 2 | 300 | 0,27 s → 0,07 s (×3,6) | ×3,9–6,4 | 0 | sì |
 
 Le differenze sono arrotondamenti in virgola mobile (0 sui dati reali, identiche bit per bit per le risposte esatte e top-1), e in ogni caso vengono risposte le stesse posizioni con la stessa previsione top-1. **Il guadagno cresce con la dimensione del modello:** su 32k caratteri di testo l’addestramento scende da 1,3 ore (§3.3) a 78–89 secondi, e le esecuzioni di richiamo con intervallo 50 da circa 4 ore a 54 minuti. Nei modi graduati il costo di addestramento resta quadratico, perché ogni aggiornamento di ψ tocca ogni finestra memorizzata, ma con una costante molto più piccola.
 
@@ -777,7 +777,7 @@ La figura del §5.3 mette insieme accuratezza e latenza.
 | compito | Syn²Pre di riferimento | Syn²Pre ottimizzato | senza ψ (esatta) | baseline neurali |
 |---|---|---|---|---|
 | addestrare su 32k caratteri di testo | 1,3 h | 78–89 s | 0,44 s | LSTM ≈ 3 min con 8 thread |
-| addestrare sull’intero corpus di 391k | ≈ 40 h (estrapolate) | **2,1 h** (un core) | secondi | LSTM ≈ 4 min con 8 thread (≈ 21 min con uno) |
+| addestrare sull’intero corpus di 391k | ≈ 40 h (estrapolate, ordine 3) | **2,1 h** (ordine 3, un core); 3,3 h con l’ordine 4 | secondi | LSTM ≈ 4 min con 8 thread (≈ 21 min con uno) |
 | richiamo con una finestra di 55 token (T = 50) | ≈ 4 h per configurazione | 54 min | — | 12–37 min |
 | ablazione completa dell’attenzione (144 job, 15 worker) | giorni (stima) | 2,1 h di tempo reale | — | — |
 
@@ -832,7 +832,7 @@ I metodi concorrenti hanno tutti qualcosa che a Syn²Pre manca:
 - **Variabilità tra esecuzioni dei modelli neurali.** Negli Esperimenti 1–4 e 6 i modelli neurali sono stati addestrati su più thread con un budget di tempo, il che non è riproducibile bit per bit: ripetere l’Esperimento 1 ha cambiato l’accuratezza del Transformer sulla parità a N = 10 000 da 0,895 a 0,856. L’Esperimento 8 elimina il problema per i confronti con pochi dati su cui poggia l’affermazione positiva principale: addestra in modo deterministico, e due esecuzioni sono risultate identiche bit per bit. Le conclusioni degli altri esperimenti dipendono da differenze grandi o strutturali che questa variabilità non può spiegare.
 - **Famiglia di calibrazione.** Tutti i modelli ricevono la stessa interpolazione a un parametro. Una calibrazione più ricca (per esempio un back-off alla Kneser–Ney per Syn²Pre) potrebbe aiutarla ancora, ma non valuterebbe più la macchina così come è distribuita.
 - **Semi.** L’Esperimento 3 usa un’unica suddivisione del corpus; i suoi intervalli riflettono solo il campionamento sulle posizioni di test.
-- **Finestra a 391k.** Sull’intero corpus è stato eseguito solo l’ordine di finestra 3 (l’ordine 4 avrebbe richiesto circa 5 ore in più); a 128k l’attenzione morbida preferiva l’ordine 4, quindi il suo risultato a 391k può essere pessimistico.
+- **Finestra a 391k.** Sull’intero corpus sono stati eseguiti gli ordini di finestra 3 e 4; l’ordine 5 (circa 6 ore in più) no. L’ordine 4 ha migliorato ogni variante con attenzione, quindi una finestra più lunga potrebbe ridurre ancora il divario da Kneser–Ney.
 - **Misure di latenza.** Sono state prese su un solo portatile, con una politica di clock fissa (governor `performance`) e con alimentazione di rete; i tempi assoluti saranno diversi su altre macchine, ma i rapporti tra i metodi dovrebbero valere su CPU simili. La memoria indicata è il picco di memoria residente sopra una base presa dopo il caricamento delle librerie.
 - **Motore ottimizzato.** Tutti i risultati della Parte 4 vengono dalla reimplementazione, verificata equivalente sui casi del §2.8 (punto 7) ma non confrontata in modo esaustivo su ogni esecuzione; i controlli a campione con l’originale (§4.4) coincidono esattamente.
 - **Corpus.** Il corpus inglese è prosa tecnica, più ripetitiva di un testo letterario; ciò favorisce i metodi che memorizzano.
@@ -878,7 +878,7 @@ Su un portatile con sola CPU il quadro è migliore di quanto suggerisca l’impl
 
 # Appendice A — Riproducibilità
 
-Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 20 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze). I singoli passi sono:
+Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 23 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5, e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (338 controlli, 0 incongruenze). I singoli passi sono:
 
 ```
 cd experiments
@@ -904,6 +904,8 @@ EXTRA=1 $PY analysis_attn.py                        # figure e tabelle delle Par
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # le stesse in italiano (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
 $PY plots.py                                        # figures/ e results_tables.md
+FIG_LANG=it $PY plots.py; FIG_LANG=it $PY diagram.py   # versioni italiane delle figure (*_it.png)
+$PY audit_attention.py                              # controllo delle Parti 4-5 e del report italiano
 bash ../report_build/build.sh it                    # REPORT_it.pdf da REPORT_it.md
 ```
 
@@ -911,20 +913,22 @@ bash ../report_build/build.sh it                    # REPORT_it.pdf da REPORT_it
 |---|---|
 | `experiments/syn2pre_wrapper.py` | pilota fedele del pacchetto Syn²Pre non modificato |
 | `experiments/baselines.py` | Kneser–Ney, LSTM, Transformer, ESN, NVAR, regressore LSTM |
-| `experiments/exp1…exp8*.py` | gli esperimenti della Parte 3 e le revisioni (Appendice C) |
-| `experiments/calib.py`, `analysis_v2.py` | calibrazione, bootstrap a blocchi, intervalli di Wilson, figure e tabelle |
+| `experiments/exp1…exp4*.py` | i quattro esperimenti (v1) |
+| `experiments/exp1_v2.py`, `exp2_v2.py`, `exp3_v2.py` | le esecuzioni di revisione (Appendice C) |
+| `experiments/calib.py`, `analysis_v2.py` | calibrazione, bootstrap a blocchi, intervalli di Wilson, figure e tabelle v2 |
+| `experiments/results/*.json` | risultati grezzi (per seme e per modello) |
+| `experiments/logs/*.log` | log di avanzamento; `from_logs.py` ricostruisce da essi i risultati se un’esecuzione si interrompe |
 | `experiments/fastsyn.py` | motore Syn²Pre ottimizzato, stesse risposte dell’originale (§5.1) |
 | `experiments/verify_fastsyn.py`, `results/verify_fastsyn.json` | prova di equivalenza del motore con l’originale |
 | `experiments/exp_attention.py`, `results/attn/*.json` | ablazione dell’attenzione (Parte 4) |
 | `experiments/exp_latency.py`, `results/exp_latency.json` | latenza, memoria e throughput sulla CPU del portatile (Parte 5) |
 | `experiments/analysis_attn.py` | figure e tabelle delle Parti 4–5 |
-| `experiments/results/*.json`, `experiments/logs/*.log` | risultati grezzi (per seme e per modello) e log di avanzamento |
-| `results_tables.md` | tutte le tabelle della Parte 3 (Appendice B) |
-| `results_attention_it.md` | tutte le tabelle delle Parti 4–5 (Appendice D) |
+| `results_tables.md` | tutte le tabelle della Parte 3 (anche Appendice B) |
+| `results_attention_it.md` | tutte le tabelle delle Parti 4–5 (anche Appendice D) |
 
 # Appendice B — Tabelle complete dei risultati
 
-Le tabelle di questa appendice sono generate automaticamente da `experiments/plots.py` e mantengono le intestazioni in inglese (*accuracy* = accuratezza, *calibrated log-loss* = log-loss calibrata, *seed* = seme, *mean of 3 seeds* = media di 3 semi). Lo stesso vale per le etichette delle figure delle Parti 1–3.
+Le tabelle di questa appendice sono generate automaticamente da `experiments/plots.py` e mantengono le intestazioni in inglese (*accuracy* = accuratezza, *calibrated log-loss* = log-loss calibrata, *seed* = seme, *mean of 3 seeds* = media di 3 semi).
 
 <!-- TABLES -->
 
@@ -1342,13 +1346,13 @@ Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore
 
 | variante | N=2000 | N=8000 | N=32000 | N=128000 | N=391186 |
 |---|---|---|---|---|---|
-| morbida, B2 spento | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.604 / 1.89 (k=3, cov 1.00) |
+| morbida, B2 spento | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.652 / 1.94 (k=4, cov 1.00) |
 | morbida, B2 acceso | 0.195 / 4.41 (k=2, cov 1.00) | 0.343 / 3.84 (k=2, cov 1.00) | 0.469 / 3.06 (k=2, cov 1.00) | 0.517 / 2.89 (k=3, cov 1.00) | 0.595 / 2.42 (k=3, cov 1.00) |
-| esatta, B2 spento | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.603 / 1.89 (k=3, cov 1.00) |
-| esatta, B2 acceso | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.655 / 1.95 (k=3, cov 1.00) |
-| top-1, B2 spento | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.603 / 2.87 (k=3, cov 1.00) |
-| top-1, B2 acceso | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.592 / 2.93 (k=3, cov 1.00) |
-| nessuna, B2 spento | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=3, cov 1.00) |
+| esatta, B2 spento | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.646 / 1.96 (k=4, cov 0.98) |
+| esatta, B2 acceso | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.671 / 1.93 (k=4, cov 0.98) |
+| top-1, B2 spento | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.650 / 2.61 (k=4, cov 1.00) |
+| top-1, B2 acceso | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.572 / 3.03 (k=4, cov 1.00) |
+| nessuna, B2 spento | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=4, cov 1.00) |
 | nessuna, B2 acceso | 0.176 / 4.45 (k=2, cov 1.00) | 0.323 / 3.90 (k=2, cov 1.00) | 0.462 / 3.09 (k=2, cov 1.00) | 0.499 / 3.02 (k=3, cov 1.00) | 0.581 / 2.49 (k=3, cov 1.00) |
 | Kneser–Ney n-gram | 0.367 / 3.47 | 0.512 / 2.76 | 0.588 / 2.21 | 0.644 / 1.78 | 0.697 / 1.52 |
 | LSTM | 0.310 / 4.69 | 0.457 / 3.01 | 0.565 / 2.31 | 0.641 / 1.75 | 0.698 / 1.46 |
@@ -1370,6 +1374,7 @@ Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore
 | 128000 | 3 | 2670 | 14079 |
 | 128000 | 4 | 3875 | 25954 |
 | 391186 | 3 | 7442 | 24643 |
+| 391186 | 4 | 12007 | 49395 |
 
 ### Ablazione dell’attenzione — Exp. 4: episodi completamente corretti (combinazioni viste / non viste, oppure n ≤ 12 / n = 13…24), media di 3 semi
 

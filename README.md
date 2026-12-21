@@ -10,8 +10,8 @@ laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 
 | what | where |
 |---|---|
-| Full report, English (76 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
-| Full report, Italian (77 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
+| Full report, English (75 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
+| Full report, Italian (78 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
 | All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
 | Slide deck sources (English / Italian) | [`slides_src/en`](slides_src/en) · [`slides_src/it`](slides_src/it) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
