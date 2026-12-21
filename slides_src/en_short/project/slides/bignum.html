@@ -4,6 +4,6 @@
 <div class="card" style="--i:0;flex:none;background:#15202B;border:none;padding:0"><p class="big win">76 %</p><p style="font-size:34px;color:#F2F5F9">Syn²Pre</p><p>soft attention, B2 off</p></div>
 <div class="card" style="--i:1;flex:none;background:#15202B;border:none;padding:0"><p class="big rest">50–57 %</p><p style="font-size:34px;color:#F2F5F9">n-gram, LSTM, Transformer</p><p>even after tuning; 50 % is a coin flip</p></div>
 </div>
-<p class="small" style="margin-top:auto">Each bit = XOR of the bits 1, 4 and 7 steps back, with 5 % noise · best possible score 94.5 % · 3 runs</p>
-<aside>This is where Syn²Pre shines. The sequence follows a hidden rule: each bit is the exclusive-or of three earlier bits, with a little noise. Rules like this are very hard for neural networks with little data, because there is no simple pattern to pick up. After only one hundred examples, Syn²Pre gets seventy-six per cent right. The other models are close to a coin flip, even after I tuned them. And Syn²Pre learned this in a single pass, in under a second.</aside>
+<p class="small" style="margin-top:auto">Each bit follows a hidden rule that mixes three earlier bits, with 5 % noise · best possible score 94.5 % · 3 runs</p>
+<aside>This is where Syn²Pre shines. The sequence follows a hidden rule: each bit is a fixed combination of three earlier bits, with a little noise. Rules like this are very hard for neural networks with little data, because there is no simple pattern to pick up. After only one hundred examples, Syn²Pre gets seventy-six per cent right. The other models are close to a coin flip, even after I tuned them. And Syn²Pre learned this in a single pass, in under a second.</aside>
 </section>

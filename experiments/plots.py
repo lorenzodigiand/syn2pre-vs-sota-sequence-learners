@@ -24,7 +24,7 @@ if _SC != 1 and not getattr(matplotlib.figure, '_slide_patched', False):   # onc
     # slide versions: no super-titles (the slide has its own), short panel titles, legends below the plots
     import math, matplotlib.axes
     matplotlib.figure.Figure.suptitle = lambda self, *a, **k: None
-    _SHORT = {'Delayed recall': 'Delayed recall: episodes fully recalled', 'Counting': 'Counting aⁿbⁿ (solid n ≤ 12, faded 13–24)', 'Exp. 7': ''}
+    _SHORT = {'Delayed recall': 'Delayed recall: episodes fully recalled', 'Richiamo ritardato': 'Richiamo ritardato: episodi richiamati per intero', 'Counting': 'Counting aⁿbⁿ (solid n ≤ 12, faded 13–24)', 'Exp. 7': ''}
     _setylabel = matplotlib.axes.Axes.set_ylabel
     _YSHORT = {'bits per character (lower is better)': 'bits per character', 'training time (s, one CPU thread)': 'training time (s)'}
     matplotlib.axes.Axes.set_ylabel = lambda self, label, *a, **k: _setylabel(self, _YSHORT.get(label, label), *a, **k)
