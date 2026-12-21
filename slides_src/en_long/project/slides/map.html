@@ -1,0 +1,22 @@
+<section id="map" class="page" data-transition="fade">
+<p class="eyebrow">Summary</p>
+<h2>When to use Syn²Pre</h2>
+<div class="cards" style="flex:1">
+<div class="card" style="--i:0;border-color:#1F6FD1;padding:48px;gap:28px"><p class="tag">Use it for</p>
+<ul class="list roomy">
+<li>Small symbolic data sets, especially deterministic and non-smooth rules</li>
+<li>Learning online, usable after a few hundred observations</li>
+<li>Answers that must trace back to the stored data</li>
+<li>Questions in any direction, with no retraining</li>
+<li>Laptops: no GPU, 15 MB, sub-millisecond answers; use soft attention, B2 off</li>
+</ul></div>
+<div class="card" style="--i:1;padding:48px;gap:28px"><p class="tag" style="color:#4A5568">Avoid it for</p>
+<ul class="list roomy">
+<li>Continuous signals: reservoir computing and GPs are far more accurate</li>
+<li>Large, high-entropy data: n-grams and LSTMs stay more accurate</li>
+<li>Dependencies longer than its window, or unseen lengths</li>
+<li>Calibrated probabilities out of the box</li>
+</ul></div>
+</div>
+<aside>So, in practice. Syn²Pre is the right tool for small symbolic problems, especially deterministic rules, and above all non-smooth ones like parity, where you have a few hundred observations, need to use them immediately, and want every answer to be traceable. One learned relation also answers forward, backward and fill-in questions without retraining, and it runs comfortably on a laptop. Use soft attention with B2 off. It is the wrong tool for continuous signals, for large high-entropy data like text, for anything that depends on context beyond its window or on generalising to new lengths, and wherever you need calibrated probabilities without adding a smoothing step yourself.</aside>
+</section>

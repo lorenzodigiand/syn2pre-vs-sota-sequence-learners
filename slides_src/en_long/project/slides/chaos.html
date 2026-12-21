@@ -1,0 +1,13 @@
+<section id="chaos" class="page" data-transition="fade">
+<p class="eyebrow">Experiment 2 · chaotic dynamics</p>
+<h2>On chaotic series it is a weak forecaster</h2>
+<div class="split">
+<div class="fig" style="--i:0;width:784px;height:600px"><img src="/_blob/18e53af5b183877d903e3a2501e011db" alt="Four panels against training size from 250 to 4000 samples. One-step error on Mackey–Glass without and with 5 % noise and on Lorenz-63, log scale: Syn²Pre’s error is far above the echo state network, Gaussian process and NVAR on clean data, closer to them with noise, and its live mode is worst of all. Free-run valid time on Lorenz-63: Syn²Pre stays near 1 to 2 Lyapunov times while NVAR, the Gaussian process and the echo state network reach 5 to 9." style="width:736px;height:552px;object-fit:contain"></div>
+<div class="side">
+<div class="point" style="--i:1"><h3>10–1000× higher error</h3><p>One-step, against the Gaussian process and the echo state network on clean data</p></div>
+<div class="point" style="--i:2"><h3>≈ 2 vs 8.8 Lyapunov times</h3><p>How long a free-running Lorenz-63 forecast stays valid, against the echo state network</p></div>
+<div class="point" style="--i:3"><h3>Increment target: 3× better, gap stays</h3><p>Predicting the change instead of the value; still 65× worse than NVAR</p></div>
+</div>
+</div>
+<aside>Now the other side. On chaotic real-valued series, Mackey–Glass and Lorenz, Syn²Pre does learn the dynamics: its error falls with more data. But it is the weakest learned model: ten to a thousand times worse than the Gaussian process and the echo state network, which is the reference method for chaotic forecasting. Run freely, its forecasts stay valid for about two Lyapunov times, against almost nine for the echo state network. I also gave it the most favourable setup, predicting the increment rather than the next value, as the other models do. That helps three times on Lorenz but leaves it 65 times worse than NVAR. The reason is structural: it averages stored points, so it can’t model the local linear structure of the flow or extrapolate. With 5 % noise the gap narrows, because everyone hits the noise floor.</aside>
+</section>

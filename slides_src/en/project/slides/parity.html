@@ -1,7 +1,0 @@
-<section id="parity" hidden class="page" data-transition="fade">
-<p class="eyebrow">Experiments 1 &amp; 8 · finite-state sources</p>
-<h2>The parity lead survives tuning</h2>
-<div class="fig" style="--i:0;height:528px"><img src="/_blob/6a408a27a4324214b8a6a7489903b23b" alt="Two line charts of test accuracy against 100, 300 and 1000 training tokens. On the sparse-parity recurrence, Syn²Pre’s two variants lie well above Kneser–Ney and above both the default and the tuned LSTM and Transformer. On the random probabilistic automaton all methods are close, and the tuned LSTM is slightly highest from 300 tokens." style="width:1616px;height:480px;object-fit:contain"></div>
-<p class="take"><b>Parity:</b> +4 to +27 points over tuned networks, significant at every size.<br><b>Noisy automaton:</b> on par; a tuned LSTM is about 1 point better from 300 tokens.</p>
-<aside>Here are the curves, now including tuned networks: each LSTM and Transformer tried eight configurations and kept the best on validation. Dotted lines are the default networks, solid ones the tuned. Tuning helps them, sometimes a lot, but on parity Syn²Pre stays 4 to 27 points ahead at every size, and the differences are statistically significant. On the noisy automaton, on the right, it’s a different story: all methods are within a couple of points of the optimum, and a tuned LSTM is about one point better from 300 tokens. So the honest claim is: Syn²Pre wins clearly on deterministic finite-state rules with little data, and is on par on noisy ones.</aside>
-</section>

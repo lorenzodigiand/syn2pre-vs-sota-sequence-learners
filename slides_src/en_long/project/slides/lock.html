@@ -1,0 +1,14 @@
+<section id="lock" class="page alt" data-transition="fade">
+<p class="eyebrow">Mechanism</p>
+<h2>Why live mode breaks on continuous data</h2>
+<div class="cards">
+<div class="card" style="--i:0"><p class="tag">Step 1</p><h3>The state collapses</h3><p>No real-valued window ever repeats, so the previous state ends up on one stored window, weight ≈ 1</p></div>
+<div class="card" style="--i:1"><p class="tag">Step 2</p><h3>B2 takes over</h3><p>It replaces the current evidence with that window’s recorded successor</p></div>
+<div class="card" style="--i:2"><p class="tag">Step 3</p><h3>The forecast is locked</h3><p>It follows the nearest training trajectory, which in a chaotic system diverges</p></div>
+</div>
+<div class="card" style="--i:3;flex:none;margin-top:36px;flex-direction:row;align-items:center;gap:48px;background:#15202B;border:none">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#8DB8F2;line-height:1.1;flex:none">0.43 → 0.04</p>
+<p style="color:#DCE4EE">Ablation proof: switch B2 off and the live error on Mackey–Glass drops to the independent level (Lorenz: 0.48 → 0.04)</p>
+</div>
+<aside>The live mode deserves its own slide, because here the machine’s design actively hurts. With symbols, the previous state is the window that really occurred, and B2 gives its real successors: a free extra step of context. With real numbers no window ever repeats. After a few steps the previous state sits on essentially one stored window, and B2 then replaces the current evidence with that window’s recorded successor. The forecast gets locked onto whatever training trajectory was closest a step ago, and in a chaotic system trajectories diverge. I confirmed this with an ablation: switching B2 off brings the live error from 0.43 down to 0.04 on Mackey–Glass, and similarly on Lorenz.</aside>
+</section>

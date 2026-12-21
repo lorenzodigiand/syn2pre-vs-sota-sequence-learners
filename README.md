@@ -13,7 +13,7 @@ laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 | Full report, English (75 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
 | Full report, Italian (78 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
 | All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
-| Slide deck sources (English / Italian) | [`slides_src/en`](slides_src/en) · [`slides_src/it`](slides_src/it) |
+| Slide deck sources: short talk (15–20 min, 13 slides) and full talk (23 slides) | English: [`slides_src/en_short`](slides_src/en_short) · [`slides_src/en_long`](slides_src/en_long) · Italian: [`slides_src/it_short`](slides_src/it_short) · [`slides_src/it_long`](slides_src/it_long) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
 | Figures (report / slides) | [`figures/`](figures/) · [`figures_slides/`](figures_slides/) |
 | Reproduce everything | `bash run_all.sh` (pinned versions in [`requirements.txt`](requirements.txt)) |

@@ -1,9 +1,0 @@
-<section id="inside" hidden class="page alt" data-transition="fade">
-<p class="eyebrow">Experiments 5 &amp; 6 · inside the machine</p>
-<h2>Two claims that didn’t hold up</h2>
-<div class="cards" style="flex:1">
-<div class="card" style="--i:0;justify-content:space-between;padding:48px"><p class="tag">Ablation</p><h3>The learned contrasts ψ do nothing measurable</h3><p class="num">±1.7 points</p><p>Switching ψ off changes hard mode not at all and graded mode by at most 1.7 accuracy points. Only B2 matters: it gives live mode its extra step.</p></div>
-<div class="card" style="--i:1;justify-content:space-between;padding:48px"><p class="tag">Infilling</p><h3>Filling a gap works, but less accurately</h3><p class="num">−1.4 to −3.6 points</p><p>One forward-learned relation fills any gap with no retraining, yet stays below masked models and Kneser–Ney with Bayes rule.</p></div>
-</div>
-<aside>Two of the design’s selling points didn’t survive testing. First, the machine learns a per-coordinate contrast, called psi. I switched it off, in memory only, without touching the distribution: in hard mode nothing changes at all, and in graded mode accuracy moves by at most 1.7 points with no consistent direction. All the results come from the stored rows, their counts and B2. Second, because a relation can be queried in any direction, the same model can fill a gap in the middle of a window with no retraining. That works, but it is significantly less accurate than a small masked model trained for the task, or a forward n-gram used with Bayes’ rule: 1.4 to 3.6 points lower.</aside>
-</section>

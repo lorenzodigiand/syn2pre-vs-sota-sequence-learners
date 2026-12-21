@@ -64,4 +64,4 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
   re-running them reproduces the results up to small numerical differences (discussed in §6.3).
 - Wall-clock times inside §3.1–3.5 were measured under shared load; §3.8 and Part 5 give clean timings.
 - Hardware: AMD Ryzen 7 5825U (8 cores / 16 threads), 16 GB RAM, no GPU. Absolute times will differ elsewhere.
-- Slide decks: their sources are in `../slides_src/en` and `../slides_src/it`.
+- Slide decks: their sources are in `../slides_src/` (`en_short`, `en_long`, `it_short`, `it_long`).

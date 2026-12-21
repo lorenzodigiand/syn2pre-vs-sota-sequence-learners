@@ -1,0 +1,80 @@
+/* Syn²Pre talk — palette: ink #15202B, paper #F6F7F9, mist #ECF1F7, accent blue #1F6FD1 (deep #1B4F9C) */
+body { font-family: 'Inter', Arial, sans-serif; }
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: #F6F7F9;
+  color: #15202B;
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: #ECF1F7; }
+section.dark { background: #15202B; color: #F2F5F9; }
+section.accent { background: #1B4F9C; color: #F2F5F9; }
+section.page::after {
+  content: counter(page);
+  position: absolute; right: 128px; bottom: 64px; width: 120px;
+  text-align: right; font-size: 24px; color: #7A8597;
+}
+
+/* type scale: 160 / 80 / 56 / 34 / 28 / 24 */
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #1F6FD1; margin: 0 0 12px; }
+.dark .eyebrow { color: #8DB8F2; }
+.accent .eyebrow { color: #C9DCF8; }
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 80px; font-weight: 700; line-height: 1.08; margin: 0; color: #15202B; }
+.dark h1, .accent h1 { color: #F2F5F9; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.15; margin: 0 0 40px; color: #15202B; }
+.dark h2, .accent h2 { color: #F2F5F9; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.2; margin: 0; color: #15202B; }
+.dark h3 { color: #F2F5F9; }
+p { font-size: 28px; line-height: 1.45; color: #4A5568; margin: 0; }
+.dark p { color: #C3CEDC; }
+.accent p { color: #DCE7F7; }
+.small { font-size: 24px; color: #6B7686; }
+.dark .small { color: #9AA8BA; }
+.take { color: #15202B; margin-top: 28px; }
+.take b { color: #1F6FD1; }
+
+/* cards */
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1; box-sizing: border-box; background: #FDFDFC; border: 2px solid #DCE3EC; border-radius: 20px;
+  padding: 36px; display: flex; flex-direction: column; gap: 14px;
+}
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1F6FD1; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1.1; color: #1F6FD1; }
+.card .verdict { font-size: 24px; font-weight: 600; color: #15202B; }
+
+/* figures */
+.fig { box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; align-items: center; justify-content: center; border: 2px solid #DCE3EC; }
+.split { display: flex; gap: 48px; flex: 1; align-items: center; }
+.side { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+.point { display: flex; flex-direction: column; gap: 8px; border-left: 6px solid #1F6FD1; padding-left: 24px; }
+
+/* key–value rows */
+.rows { display: flex; flex-direction: column; gap: 0; }
+.kv { display: flex; gap: 48px; padding: 26px 0; border-top: 2px solid #CBD6E4; align-items: baseline; }
+.kv h3 { width: 420px; flex: none; }
+
+/* big numbers */
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 160px; font-weight: 700; line-height: 1; margin: 0 0 16px; }
+.big.win { color: #8DB8F2; }
+.big.rest { color: #9AA8BA; }
+
+/* lists */
+.list { margin: 0; padding-left: 36px; font-size: 28px; line-height: 1.45; color: #4A5568; }
+.list li { margin-bottom: 14px; }
+
+/* motion: content arrives staged, within a second */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.card, .point, .fig, .kv { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* native architecture diagram (slide "machine") */
+.dbox { position: absolute; box-sizing: border-box; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.dbox.obs { background: #ECEFF3; border: 2px solid #C4CDD9; }
+.dbox.core { background: #E8F1FC; border: 2px solid #1F6FD1; }
+.arrow { color: #15202B; border-width: 3px; }
+.dlabel { position: absolute; margin: 0; white-space: nowrap; font-size: 24px; color: #1F6FD1; font-style: italic; }
+.dbox { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 100ms); }
+.list.roomy li { margin-bottom: 30px; }
