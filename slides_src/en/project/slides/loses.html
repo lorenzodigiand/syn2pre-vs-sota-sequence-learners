@@ -1,0 +1,10 @@
+<section id="loses" class="page alt" data-transition="fade">
+<p class="eyebrow">Where it loses</p>
+<h2>It can only reuse what it has seen</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px;gap:18px"><p class="tag">Chaotic signals</p><p class="num">10–1000×</p><h3>larger error</h3><p>than echo state networks and Gaussian processes; its free-running forecasts stay right about 4× less long</p></div>
+<div class="card" style="--i:1;padding:44px;gap:18px"><p class="tag">English text</p><p class="num">67 % vs 70 %</p><h3>next-letter accuracy</h3><p>on the full 391k characters, against the n-gram and the LSTM; fine on small text, behind on large</p></div>
+<div class="card" style="--i:2;padding:44px;gap:18px"><p class="tag">Counting</p><p class="num">0 % vs 83 %</p><h3>on longer strings</h3><p>Syn²Pre against an LSTM on aⁿbⁿ: it cannot count beyond the lengths it has seen</p></div>
+</div>
+<aside>Now the other side. On smooth chaotic signals its error is ten to a thousand times larger than the best methods, because averaging stored points cannot follow a smooth trend. On English text it is good with little data, but on the full corpus it ends about three points behind an n-gram model and an LSTM. And it cannot count: on strings longer than any it has seen, it scores zero, while an LSTM gets eighty-three per cent. The common reason: it can only reuse what it has seen, it does not learn trends or rules beyond its window.</aside>
+</section>

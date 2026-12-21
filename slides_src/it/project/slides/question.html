@@ -1,12 +1,11 @@
 <section id="question" lang="it" class="page" data-transition="fade">
-<p class="eyebrow">La domanda</p>
-<h2>Quattro tipi di sequenza, dal terreno di casa di Syn²Pre al suo punto cieco</h2>
-<div class="cards" style="flex:1">
-<div class="card" style="--i:0"><p class="tag">1 · Stati finiti</p><h3>Regole simboliche, pochi dati</h3><p>Ricorrenza di parità sparsa; automa probabilistico casuale</p><p class="verdict" style="margin-top:auto">Attesa: eccelle</p></div>
-<div class="card" style="--i:1"><p class="tag">2 · Caos</p><h3>Serie reali e lisce</h3><p>Mackey–Glass; Lorenz-63, previsione a un passo e in corsa libera</p><p class="verdict" style="margin-top:auto">Attesa: altalenante</p></div>
-<div class="card" style="--i:2"><p class="tag">3 · Testo</p><h3>Simboli ad alta entropia</h3><p>Inglese a livello di carattere, da 2k a 391k caratteri</p><p class="verdict" style="margin-top:auto">Attesa: solo con pochi dati</p></div>
-<div class="card" style="--i:3"><p class="tag">4 · Lungo raggio</p><h3>Memoria oltre la finestra</h3><p>Richiamo ritardato su 50 passi; conteggio a<sup>n</sup>b<sup>n</sup> su stringhe più lunghe</p><p class="verdict" style="margin-top:auto">Attesa: fallisce</p></div>
+<p class="eyebrow">Cosa ho verificato</p>
+<h2>Tre domande</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px"><p class="tag">1 · Qualità</p><h3>Quanto sono buone le sue previsioni?</h3><p>Contro 6 modelli moderni, su 4 tipi di sequenza: regole semplici, segnali caotici, testo inglese, memoria lunga</p></div>
+<div class="card" style="--i:1;padding:44px"><p class="tag">2 · Attenzione</p><h3>Cosa fa la sua attenzione?</h3><p>Ogni prova ripetuta con l’attenzione accesa e spenta, in 8 versioni</p></div>
+<div class="card" style="--i:2;padding:44px"><p class="tag">3 · Costo</p><h3>È pratica su un portatile?</h3><p>Tempo di addestramento, velocità e memoria su 8 core e 16 GB, senza GPU</p></div>
 </div>
-<p class="take">Su tutti: <b>attenzione accesa / spenta</b> · <b>efficienza su un portatile con sola CPU</b> · più ablazione, riempimento e baseline ottimizzate</p>
-<aside>Invece di scegliere dataset a caso, ho organizzato lo studio per tipo di sequenza. Leggendo il codice mi aspettavo che Syn²Pre dipendesse da tre proprietà: valori simbolici o continui, memoria breve o lunga, pochi o molti dati. I quattro problemi vanno quindi dalla combinazione più favorevole, piccoli dati simbolici a stati finiti, alla meno favorevole, dipendenze più lunghe della finestra. Ognuno ha una scansione sulla quantità di dati o sulla lunghezza della dipendenza, così i risultati mostrano dove vince ciascun metodo e non un solo numero. Su tutti e quattro ho ripetuto ogni esperimento con il meccanismo di attenzione in otto configurazioni, e ho misurato velocità e memoria sul portatile. Completano il quadro un’ablazione, una prova delle query bidirezionali e baseline neurali ottimizzate.</aside>
+<p class="take">Ogni modello ha gli <b>stessi dati</b>, la <b>stessa ottimizzazione</b> e lo <b>stesso punteggio</b>; ogni numero del report è controllato automaticamente.</p>
+<aside>Mi sono posto tre domande. Primo: quanto sono buone le sue previsioni? L’ho confrontata con sei modelli moderni, tra cui LSTM e Transformer, su quattro tipi di sequenza, da semplici regole nascoste al testo inglese. Secondo: cosa fa la sua attenzione? Ho ripetuto ogni prova con l’attenzione accesa e spenta. Terzo: è pratica su un portatile? Ho misurato tempo di addestramento, velocità e memoria sul mio computer, che non ha scheda grafica. Per essere equo, tutti i modelli hanno visto gli stessi dati e sono stati ottimizzati e valutati allo stesso modo.</aside>
 </section>

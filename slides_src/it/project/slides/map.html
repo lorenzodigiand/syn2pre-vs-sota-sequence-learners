@@ -2,21 +2,21 @@
 <p class="eyebrow">Sintesi</p>
 <h2>Quando usare Syn²Pre</h2>
 <div class="cards" style="flex:1">
-<div class="card" style="--i:0;border-color:#1F6FD1;padding:48px;gap:28px"><p class="tag">Usarla per</p>
-<ul class="list">
-<li>Piccoli insiemi di dati simbolici, soprattutto regole deterministiche e non lisce</li>
-<li>Apprendere online, utilizzabile dopo poche centinaia di osservazioni</li>
-<li>Risposte che devono ricondursi ai dati memorizzati</li>
-<li>Domande in qualunque direzione, senza riaddestramento</li>
-<li>Portatili: niente GPU, 15 MB, risposte sotto il ms; morbida, B2 spento</li>
+<div class="card" style="--i:0;border-color:#1F6FD1;padding:48px;gap:28px"><p class="tag">Va bene per</p>
+<ul class="list large">
+<li>Pochi dati simbolici con regole esatte</li>
+<li>Imparare in una passata, subito utilizzabile</li>
+<li>Risposte riconducibili agli esempi</li>
+<li>Macchine piccole: niente GPU, poca memoria</li>
 </ul></div>
-<div class="card" style="--i:1;padding:48px;gap:28px"><p class="tag" style="color:#4A5568">Evitarla per</p>
-<ul class="list">
-<li>Segnali continui: reservoir computing e GP sono molto più accurati</li>
-<li>Dati grandi e ad alta entropia: n-grammi e LSTM restano più accurati</li>
-<li>Dipendenze più lunghe della finestra, o lunghezze mai viste</li>
-<li>Probabilità calibrate così come escono</li>
+<div class="card" style="--i:1;padding:48px;gap:28px"><p class="tag" style="color:#4A5568">Non va bene per</p>
+<ul class="list large">
+<li>Segnali continui o caotici</li>
+<li>Dati grandi e vari, come il testo</li>
+<li>Memoria oltre la finestra, o contare</li>
+<li>Probabilità pronte all’uso</li>
 </ul></div>
 </div>
-<aside>In pratica, quindi. Syn²Pre è lo strumento giusto per piccoli problemi simbolici, soprattutto regole deterministiche, e più di tutto quelle non lisce come la parità, dove si hanno poche centinaia di osservazioni, bisogna usarle subito e ogni risposta deve essere tracciabile. Una sola relazione appresa risponde anche a domande in avanti, all’indietro e di riempimento senza riaddestramento, e gira comodamente su un portatile. Va usata con attenzione morbida e B2 spento. È lo strumento sbagliato per i segnali continui, per dati grandi ad alta entropia come il testo, per tutto ciò che dipende da un contesto oltre la finestra o dalla generalizzazione a lunghezze nuove, e ovunque servano probabilità calibrate senza aggiungere da sé uno smussamento.</aside>
+<p class="take">Consiglio: usare <b>attenzione morbida con B2 spento</b>.</p>
+<aside>Quindi, quando usarla? È una buona scelta per piccoli problemi simbolici con regole esatte, quando bisogna imparare in una passata, quando serve spiegare ogni risposta, e su macchine piccole. Non è lo strumento giusto per segnali continui, per dati grandi e vari come il testo, o per tutto ciò che richiede memoria oltre la sua finestra. E se la usate, spegnete B2 e usate l’attenzione morbida.</aside>
 </section>

@@ -1,0 +1,10 @@
+<section id="loses" lang="it" class="page alt" data-transition="fade">
+<p class="eyebrow">Dove perde</p>
+<h2>Sa solo riusare ciò che ha visto</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px;gap:18px"><p class="tag">Segnali caotici</p><p class="num">10–1000×</p><h3>errore più grande</h3><p>rispetto a echo state network e processi gaussiani; le sue previsioni libere restano giuste circa 4× meno a lungo</p></div>
+<div class="card" style="--i:1;padding:44px;gap:18px"><p class="tag">Testo inglese</p><p class="num">67 % vs 70 %</p><h3>lettera successiva</h3><p>sull’intero corpus di 391k caratteri, contro n-gramma e LSTM; bene con poco testo, indietro con molto</p></div>
+<div class="card" style="--i:2;padding:44px;gap:18px"><p class="tag">Contare</p><p class="num">0 % vs 83 %</p><h3>su stringhe più lunghe</h3><p>Syn²Pre contro un LSTM su aⁿbⁿ: non sa contare oltre le lunghezze che ha visto</p></div>
+</div>
+<aside>Ora l’altro lato. Sui segnali caotici e lisci il suo errore è da dieci a mille volte più grande dei metodi migliori, perché fare la media di punti memorizzati non può seguire un andamento continuo. Sul testo inglese va bene con pochi dati, ma sull’intero corpus finisce circa tre punti dietro un modello a n-grammi e un LSTM. E non sa contare: su stringhe più lunghe di quelle viste ottiene zero, mentre un LSTM arriva all’ottantatré per cento. Il motivo comune: sa solo riusare ciò che ha visto, non impara andamenti o regole oltre la sua finestra.</aside>
+</section>

@@ -1,21 +1,11 @@
 <section id="machine" class="page" data-transition="fade">
 <p class="eyebrow">How it works</p>
-<h2>It stores every distinct observation and averages the closest ones</h2>
-<div style="position:relative;width:1664px;height:582px">
-<div class="dbox obs" style="--i:0;left:0;top:0;width:380px;height:240px"><h3>Complete observation</h3><p>A window x(t−k)…x(t) and its next token</p></div>
-<div class="dbox core" style="--i:1;left:480px;top:0;width:620px;height:240px"><h3>B1 · witness table</h3><p>One row per distinct observation, with its count and learned contrasts ψ</p></div>
-<div class="dbox core" style="--i:2;left:1200px;top:0;width:464px;height:240px"><h3>B2 · transitions</h3><p>Counts of witness-to-witness steps in a sequence</p></div>
-<div class="dbox obs" style="--i:3;left:0;top:330px;width:380px;height:236px"><h3>Partial observation</h3><p>Any coordinates missing: next, past or a gap</p></div>
-<div class="dbox core" style="--i:4;left:480px;top:330px;width:620px;height:236px"><h3>Reflect → realise</h3><p>Softmax over stored rows on the observed coordinates, then their weighted mean</p></div>
-<div class="dbox core" style="--i:5;left:1200px;top:330px;width:464px;height:236px"><h3>Live actuality</h3><p>Previous state × B2 counts × new evidence</p></div>
-<x-connector x1="384" y1="120" x2="476" y2="120" head="end" class="arrow"></x-connector>
-<x-connector x1="1104" y1="120" x2="1196" y2="120" head="end" class="arrow"></x-connector>
-<x-connector x1="384" y1="448" x2="476" y2="448" head="end" class="arrow"></x-connector>
-<x-connector x1="790" y1="244" x2="790" y2="326" head="end" class="arrow"></x-connector>
-<x-connector x1="1432" y1="244" x2="1432" y2="326" head="end" class="arrow"></x-connector>
-<x-connector x1="1196" y1="448" x2="1104" y2="448" head="end" class="arrow"></x-connector>
-<p class="dlabel" style="left:810px;top:264px">reads rows and counts</p>
-<p class="dlabel" style="left:1452px;top:264px">reads counts</p>
+<h2>A memory that votes</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px;gap:20px"><p class="tag">1 · Learn</p><h3>Store every pattern</h3><p>It keeps each short window of the sequence it sees, and counts how often each one appears</p></div>
+<div class="card" style="--i:1;padding:44px;gap:20px"><p class="tag">2 · Answer</p><h3>Let similar patterns vote</h3><p>For a pattern with a missing part, it compares it with all stored ones and takes a weighted vote of the closest</p></div>
+<div class="card" style="--i:2;padding:44px;gap:20px"><p class="tag">3 · B2</p><h3>Remember what came next</h3><p>A second table records which stored pattern followed which, to carry context along a sequence</p></div>
 </div>
-<aside>This is what I reconstructed from the source code, about a thousand lines of Python. Top row, learning: every complete observation becomes a row of the witness table, or increases the count of an identical row. There is no gradient descent, no epochs, no loss function. The second table, B2, counts transitions between consecutive witnesses. Bottom row, inference: a query is an observation with missing coordinates. Each stored row gets a weight from how close it is on the observed coordinates, a softmax with the counts as a prior, and the answer is their weighted mean. In hard mode only exact matches are admitted. In a live sequence, B2 combines the previous state with the current evidence, which adds exactly one step of context. The learned contrasts psi will come back later: they turn out to do nothing measurable.</aside>
+<p class="take">No training loop and no gradients: <b>one pass over the data</b>, and every answer can be traced back to stored examples.</p>
+<aside>Here is how the machine works, in three steps. One: while learning, it stores every short window of the sequence and counts how often it has seen it. Two: to answer, it takes a pattern with a missing part, compares it with everything it has stored, and lets the most similar patterns vote on the answer. Three: a second table, called B2, remembers which pattern came after which. So there is no training loop and no gradient descent: it reads the data once, and you can always see which stored examples produced an answer.</aside>
 </section>

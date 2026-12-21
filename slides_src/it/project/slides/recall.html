@@ -1,13 +1,13 @@
 <section id="recall" lang="it" class="page" data-transition="fade">
-<p class="eyebrow">Attenzione accesa / spenta · richiamo ritardato, finestra che copre l’intervallo</p>
-<h2>Spento B2, il richiamo generalizza</h2>
+<p class="eyebrow">Attenzione accesa e spenta · ricordare oltre un intervallo</p>
+<h2>Spento B2, gestisce combinazioni mai viste</h2>
 <div class="split">
 <div class="fig" style="--i:0;width:1060px;height:560px"><img src="/_blob/fc19bd51a979ad6b81194ccdb1de7bd7" alt="Mappa di calore degli episodi richiamati per intero per otto varianti di Syn²Pre agli intervalli 0, 5, 20 e 50, su combinazioni di simboli viste e mai viste. L’attenzione morbida con B2 spento ottiene 1,00 ovunque, comprese tutte le combinazioni mai viste. Ogni altra variante ottiene 1,00 sulle combinazioni viste e 0,00 su quelle mai viste, tranne nessuna attenzione con B2 spento, che è a 0,00 ovunque." style="width:1012px;height:512px;object-fit:contain"></div>
 <div class="side">
-<div class="point" style="--i:1"><h3>100 % sulle combinazioni escluse</h3><p>Attenzione morbida, B2 spento, agli intervalli 0, 5, 20 e 50; ogni altra variante ≤ 5 %</p></div>
-<div class="point" style="--i:2"><h3>Perché</h3><p>Nessuna finestra coincide; votano le finestre a un simbolo di distanza: 0,50 del peso al simbolo giusto, ≤ 0,22 a ogni sbagliato</p></div>
-<div class="point" style="--i:3"><h3>Verificato sull’originale</h3><p>40 / 40 con B2 spento, 0 / 40 con B2 acceso</p></div>
+<div class="point" style="--i:1"><h3>100 % contro ≤ 5 %</h3><p>Sulle combinazioni mai viste: attenzione morbida con B2 spento, contro ogni altra versione</p></div>
+<div class="point" style="--i:2"><h3>Perché</h3><p>Niente coincide esattamente, quindi votano gli schemi simili, e sono d’accordo sulla risposta giusta</p></div>
+<div class="point" style="--i:3"><h3>Verificato</h3><p>Sul codice originale: 40 / 40 con B2 spento, 0 / 40 con B2 acceso</p></div>
 </div>
 </div>
-<aside>Qui l’ablazione ha ribaltato una delle mie conclusioni precedenti. Prima avevo eseguito il richiamo ritardato solo in modalità live, con B2 acceso, e Syn²Pre richiamava lo zero per cento delle combinazioni di simboli escluse. Con B2 spento e attenzione morbida le richiama tutte, a ogni intervallo fino a cinquanta. Il motivo è che un episodio escluso non corrisponde esattamente a nessuna finestra memorizzata, quindi l’attenzione esatta non ha nulla a cui prestare attenzione; l’attenzione morbida invece distribuisce il peso sulle finestre che differiscono di un simbolo, e ciascuna vota per la risposta giusta. Il simbolo giusto riceve metà dell’attenzione, ogni sbagliato al più un quinto. B2, quando è acceso, sostituisce questo voto con l’episodio memorizzato. Ho verificato il risultato direttamente con il codice originale: quaranta su quaranta con B2 spento, zero con B2 acceso. Il conteggio, invece, resta a zero oltre le lunghezze di addestramento per ogni variante.</aside>
+<aside>Questo risultato ha cambiato una mia conclusione. Il compito: vedere tre simboli, aspettare fino a cinquanta passi, poi ripeterli. Nella modalità predefinita, con B2 acceso, Syn²Pre ripeteva ogni combinazione già vista e nessuna di quelle nuove, quindi all’inizio avevo concluso che memorizza soltanto. Ma con B2 spento e attenzione morbida indovina anche le combinazioni nuove. Niente in memoria coincide esattamente, quindi votano molti schemi simili, e insieme indicano la risposta giusta. L’ho verificato sul codice originale: quaranta su quaranta con B2 spento, zero con B2 acceso.</aside>
 </section>

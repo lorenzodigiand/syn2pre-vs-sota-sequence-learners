@@ -78,3 +78,11 @@ p { font-size: 28px; line-height: 1.45; color: #4A5568; margin: 0; }
 .dlabel { position: absolute; margin: 0; white-space: nowrap; font-size: 24px; color: #1F6FD1; font-style: italic; }
 .dbox { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 100ms); }
 .list.roomy li { margin-bottom: 30px; }
+
+/* larger text for the short talk's card slides */
+.cards.large .card h3 { font-size: 40px; }
+.cards.large .card p { font-size: 32px; line-height: 1.4; }
+.cards.large .card .tag { font-size: 24px; }
+.cards.large .card .num { font-size: 64px; }
+.list.large { font-size: 34px; }
+.list.large li { margin-bottom: 34px; }

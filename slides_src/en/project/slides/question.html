@@ -1,12 +1,11 @@
 <section id="question" class="page" data-transition="fade">
-<p class="eyebrow">The question</p>
-<h2>Four kinds of sequence, from Syn²Pre’s home ground to its blind spot</h2>
-<div class="cards" style="flex:1">
-<div class="card" style="--i:0"><p class="tag">1 · Finite-state</p><h3>Symbolic rules, little data</h3><p>Sparse-parity recurrence; random probabilistic automaton</p><p class="verdict" style="margin-top:auto">Expected: excel</p></div>
-<div class="card" style="--i:1"><p class="tag">2 · Chaos</p><h3>Smooth real-valued series</h3><p>Mackey–Glass; Lorenz-63 one-step and free-run forecasts</p><p class="verdict" style="margin-top:auto">Expected: mixed</p></div>
-<div class="card" style="--i:2"><p class="tag">3 · Text</p><h3>High-entropy symbols</h3><p>Character-level English, 2k to 391k training characters</p><p class="verdict" style="margin-top:auto">Expected: only with little data</p></div>
-<div class="card" style="--i:3"><p class="tag">4 · Long range</p><h3>Memory beyond the window</h3><p>Delayed recall over 50 steps; counting a<sup>n</sup>b<sup>n</sup> on longer strings</p><p class="verdict" style="margin-top:auto">Expected: fail</p></div>
+<p class="eyebrow">What I tested</p>
+<h2>Three questions</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px"><p class="tag">1 · Quality</p><h3>How good are its predictions?</h3><p>Against 6 modern models, on 4 kinds of sequence: simple rules, chaotic signals, English text, long memory</p></div>
+<div class="card" style="--i:1;padding:44px"><p class="tag">2 · Attention</p><h3>What does its attention do?</h3><p>Every test repeated with attention switched on and off, in 8 versions</p></div>
+<div class="card" style="--i:2;padding:44px"><p class="tag">3 · Cost</p><h3>Is it practical on a laptop?</h3><p>Training time, speed and memory on 8 cores and 16 GB, with no GPU</p></div>
 </div>
-<p class="take">Across all of them: <b>attention on / off</b> · <b>efficiency on a CPU-only laptop</b> · plus ablation, infilling and tuned baselines</p>
-<aside>Instead of picking datasets at random, I organised the study by the kind of sequence. Reading the code, I expected Syn²Pre to depend on three properties: symbolic or continuous values, short or long memory, little or much data. So the four problems go from the most favourable combination, small symbolic finite-state data, to the least favourable, dependencies longer than the window. Each one has a sweep over data size or dependency length, so the results show where each method wins, not one number. Across all four, I re-ran everything with the attention mechanism in eight configurations, and measured speed and memory on the laptop. Further checks complete it: an ablation, a test of bidirectional queries, and tuned neural baselines.</aside>
+<p class="take">Every model gets the <b>same data</b>, the <b>same tuning</b> and the <b>same scoring</b>; every number in the report is checked automatically.</p>
+<aside>I asked three questions. First, how good are its predictions? I compared it with six modern models, including LSTMs and Transformers, on four kinds of sequence, from simple hidden rules to English text. Second, what does its attention do? I repeated every test with the attention switched on and off. Third, is it practical on a laptop? I measured training time, speed and memory on my own machine, which has no graphics card. To keep it fair, all models saw the same data and were tuned and scored in the same way.</aside>
 </section>
