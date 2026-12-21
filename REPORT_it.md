@@ -20,6 +20,7 @@ Quanto all’efficienza, gran parte del costo dell’implementazione di riferime
 - Tutti i modelli hanno visto gli stessi dati, sono stati ottimizzati sugli stessi insiemi di validazione e hanno avuto le probabilità calibrate nello stesso modo.
 - Le differenze sono verificate con intervalli di confidenza al 95 %; i numeri sono controllati automaticamente contro i file dei risultati.
 - Syn²Pre è stato pilotato esattamente come lo pilota la sua console (verificato: differenza nulla su 960 previsioni). Il motore ottimizzato dà le stesse risposte dell’originale in ogni condizione.
+- **La distribuzione di Syn²Pre non è mai stata modificata** (checksum verificati). Le ablazioni, il motore più veloce e la correzione di B2 sono codice nostro, tenuto fuori da essa (§2.11).
 
 | # | domanda | Syn²Pre | miglior concorrente | esito |
 |---|---|---|---|---|
@@ -315,6 +316,20 @@ I tempi citati nei §3.1–3.5 sono stati misurati mentre molti job condividevan
 ## 2.10 Condizioni di attenzione e motore ottimizzato
 
 La Parte 4 ripete ogni esperimento nelle otto varianti di attenzione del §1.7: attenzione morbida, a corrispondenza esatta, top-1 o nessuna, ciascuna con B2 acceso o spento (la corrispondenza esatta è omessa sui dati reali, dove una finestra mai vista non corrisponde mai esattamente). Ogni variante sceglie il proprio ordine di finestra sulla validazione; dati, suddivisioni, semi e posizioni valutate sono quelli della Parte 3, e si riusano le previsioni salvate delle baseline. Queste esecuzioni usano il motore ottimizzato (§5.1), che dà le stesse risposte dell’originale, così che tutti i 144 job, compreso il corpus completo di 391k caratteri, stiano in 2,1 ore.
+
+## 2.11 Cosa è stato modificato in Syn²Pre e cosa no
+
+**La distribuzione di Syn²Pre non è mai stata modificata.** Nessun file di `Syn2Pre_Core3_LF3/` è stato cambiato in nessun momento: `sha256sum -c CORE3_LF3_SHA256SUMS` passa dopo tutte le esecuzioni, e la cartella è invariata dal primo commit del repository di questo progetto. (Il `verify_lf3.py` degli autori rigenera `lf3_evidence/actuality_verification.json` con lo stesso contenuto.) Tutto il resto è codice nostro, tenuto fuori dalla distribuzione:
+
+| cosa abbiamo fatto | dove | come tocca Syn²Pre |
+|---|---|---|
+| Pilotare la macchina | `experiments/syn2pre_wrapper.py` | importa il pacchetto non modificato e lo chiama esattamente come fa la sua console (risposte identiche, §2.8) |
+| Spegnere ψ o B2 (Esperimento 5) | `experiments/exp5_ablation.py` | sostituisce tre funzioni **solo in memoria**, dentro il processo di quell’esperimento; nessun file cambia |
+| Farla girare più veloce (Parti 4–5) | `experiments/fastsyn.py` | una **reimplementazione separata** degli stessi calcoli, verificata: dà le stesse risposte dell’originale (§2.8, §5.1) |
+| Addestrare senza ψ (§5.2) | opzione di `fastsyn.py` | salta l’aggiornamento di ψ nel nostro motore; le risposte esatte restano identiche |
+| Mescolare B2 invece di sostituire (Esperimento 10, §4.6) | una riga in `fastsyn.py` | una **modifica proposta al metodo**, provata solo nel nostro motore; con l’opzione non impostata il motore riproduce il riferimento |
+
+Quindi ogni risultato indicato come implementazione di riferimento o originale viene dal codice degli autori così come è distribuito. Ogni risultato del motore ottimizzato è verificato equivalente a esso, oppure è presentato esplicitamente come una modifica (addestramento senza ψ, B2 mescolato).
 
 # Parte 3 — Risultati
 

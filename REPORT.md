@@ -20,6 +20,7 @@ On efficiency, most of the reference implementation's cost turns out to be overh
 - All models saw the same data, were tuned on the same validation sets and had their probabilities calibrated in the same way.
 - Differences are tested with 95 % confidence intervals; numbers are checked automatically against the result files.
 - Syn²Pre was driven exactly as its own console drives it (verified: zero difference on 960 predictions). The optimized engine gives the same answers as the original in every condition.
+- **The Syn²Pre distribution was never modified** (checksums verified). The ablations, the faster engine and the B2 fix are our own code, kept outside it (§2.11).
 
 | # | question | Syn²Pre | best competitor | outcome |
 |---|---|---|---|---|
@@ -315,6 +316,20 @@ Run times quoted in §3.1–3.5 were measured while many jobs shared the CPU; cl
 ## 2.10 Attention conditions and the optimized engine
 
 Part 4 re-runs every experiment in the eight attention variants of §1.7: soft, exact-match, top-1 or no attention, each with B2 on or off (exact-match is omitted for real-valued data, where an unseen window never matches exactly). Each variant chooses its own window order on validation; data, splits, seeds and scored positions are those of Part 3, and the baselines' saved predictions are reused. These runs use the optimized engine (§5.1), which gives the same answers as the original, so that all 144 jobs, including the full 391k-character corpus, fit in 2.1 hours.
+
+## 2.11 What was and was not modified in Syn²Pre
+
+**The Syn²Pre distribution itself was never modified.** No file in `Syn2Pre_Core3_LF3/` was edited at any point: `sha256sum -c CORE3_LF3_SHA256SUMS` passes after all runs, and the folder is unchanged since the first commit of this project's repository. (The authors' own `verify_lf3.py` regenerates `lf3_evidence/actuality_verification.json` with the same content.) Everything else is our own code, kept outside the distribution:
+
+| what we did | where | how it touches Syn²Pre |
+|---|---|---|
+| Drive the machine | `experiments/syn2pre_wrapper.py` | imports the unmodified package and calls it exactly as its console does (identical answers, §2.8) |
+| Switch off ψ or B2 (Experiment 5) | `experiments/exp5_ablation.py` | replaces three functions **in memory only**, inside that experiment's own process; no file changes |
+| Run it faster (Parts 4–5) | `experiments/fastsyn.py` | a **separate re-implementation** of the same computations, verified to give the same answers as the original (§2.8, §5.1) |
+| Train without ψ (§5.2) | option of `fastsyn.py` | skips the ψ update in our engine; exact-match answers stay identical |
+| Mix B2 instead of replacing (Experiment 10, §4.6) | one line in `fastsyn.py` | a proposed **change to the method**, tested only in our engine; with the option unset the engine reproduces the reference |
+
+So every result described as the reference or original implementation comes from the authors' code as distributed. Every result from the optimized engine is either verified to be equivalent to it or explicitly presented as a change (training without ψ, B2 mixing).
 
 # Part 3 — Results
 
