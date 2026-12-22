@@ -12,11 +12,13 @@ La confrontiamo poi con modelli di sequenze dello stato dell’arte e classici (
 
 Quanto all’efficienza, gran parte del costo dell’implementazione di riferimento si rivela dovuta all’implementazione. Una reimplementazione che dà le stesse risposte (identiche bit per bit o entro 10⁻¹³) è 3–80× più veloce e addestra Syn²Pre sull’intero corpus di 391k caratteri in 2,1 ore su un solo core del portatile, contro circa 40 ore stimate. Senza la plasticità dei contrasti, che non ha effetto, l’addestramento esatto richiede meno di un secondo. La sua latenza è allora paragonabile a quella di un LSTM, e le bastano 15 MB di memoria contro i 290–590 MB dei modelli neurali.
 
+Infine, seguendo il riscontro sul progetto, un esperimento mirato chiede cosa aggiunge il secondo lato di un buco. Sulla domanda elettrica oraria di un’abitazione, vedere due ore dopo l’obiettivo oltre a due ore prima abbassa l’errore di LF3 di circa un quarto o un terzo rispetto a due ore passate, e un unico stato congelato di LF3 risponde sia alle interrogazioni in avanti sia a quelle sui due lati. LF3 batte una ricerca del vicino più prossimo tra le stesse finestre di addestramento, ma l’ultimo valore o l’interpolazione lineare, i k vicini più prossimi e la regressione ridge sono più accurati.
+
 # Sintesi
 
 **La macchina.** Syn²Pre memorizza ogni osservazione distinta che vede (un “testimone”) con un conteggio. Risponde a una query, cioè a un’osservazione con parti mancanti, con una media dei testimoni memorizzati pesata da una softmax: un’attenzione sulla propria memoria. Una seconda tabella (B2) conta le transizioni tra testimoni consecutivi, un’attenzione temporale che dà a una sequenza live un passo di contesto in più. In termini standard è una **memoria a nucleo basata su conteggi, online e a passata singola, su finestre di ordine fisso**.
 
-**Lo studio.** L’abbiamo confrontata con n-grammi Kneser–Ney, LSTM, Transformer, echo state network, NVAR e processi gaussiani su dieci esperimenti. Abbiamo ripetuto ogni esperimento in otto varianti di attenzione e misurato latenza, memoria e fattibilità sul portatile assegnato: 8 core, 16 GB, nessuna GPU.
+**Lo studio.** L’abbiamo confrontata con n-grammi Kneser–Ney, LSTM, Transformer, echo state network, NVAR e processi gaussiani su undici esperimenti. Abbiamo ripetuto ogni esperimento in otto varianti di attenzione e misurato latenza, memoria e fattibilità sul portatile assegnato: 8 core, 16 GB, nessuna GPU.
 - Tutti i modelli hanno visto gli stessi dati, sono stati ottimizzati sugli stessi insiemi di validazione e hanno avuto le probabilità calibrate nello stesso modo.
 - Le differenze sono verificate con intervalli di confidenza al 95 %; i numeri sono controllati automaticamente contro i file dei risultati.
 - Syn²Pre è stato pilotato esattamente come lo pilota la sua console (verificato: differenza nulla su 960 previsioni). Il motore ottimizzato dà le stesse risposte dell’originale in ogni condizione.
@@ -33,6 +35,7 @@ Quanto all’efficienza, gran parte del costo dell’implementazione di riferime
 | 5 | ablazione dei contrasti appresi ψ | nessun effetto misurabile | — | ψ si può togliere |
 | 6 | riempire un buco in qualunque punto di una finestra | 82–86 %, senza riaddestramento | modelli mascherati / KN + regola di Bayes: 85–88 % | comodità, non un vantaggio |
 | E | efficienza sulla CPU del portatile | stesse risposte 3–80× più veloce; intero corpus in 2,1 h; 0,03–0,8 ms per previsione; 15 MB | Kneser–Ney 0,09 ms, LSTM 0,4 ms / 290 MB, Transformer 3,9 ms / 590 MB | **fattibile e leggera** |
+| 11 | cosa aggiunge il secondo lato (esperimento del riscontro): maschere A (passato), B (entrambi i lati), C (passato breve) sullo stesso obiettivo | bit: 100 % su B quando l’allineamento delle coppie non è ambiguo; elettricità: B abbassa l’errore di LF3 del 26–30 % con N = 1000; un unico stato congelato risponde a tutte le maschere | ultimo valore / interpolazione lineare, k-NN, ridge: 0,300 kW su B contro 0,346 di LF3 | **il secondo lato aiuta ogni metodo; LF3 batte l’1-NN, non le regole semplici** |
 | F | correggere B2: mescolarlo con B1 invece di sostituire B1 (Esp. 10) | parità: da 15 a 26 punti sopra il B2 originale, di nuovo al livello di B2 spento; Mackey–Glass rumoroso: errore dal 10 al 22 % più basso che con B2 spento | — | **B2 si corregge con una riga** |
 
 **Quando usare Syn²Pre.** Piccoli insiemi di dati simbolici, in particolare regole deterministiche e non lisce come la parità, dove poche centinaia di osservazioni vanno usate subito e ogni risposta deve essere tracciabile. Va usata con attenzione morbida e B2 spento. Non richiede ciclo di addestramento né ottimizzazione, gira comodamente sulla CPU di un portatile, e una sola relazione appresa risponde a domande in qualunque direzione.
@@ -61,7 +64,10 @@ Abbiamo quindi scelto quattro problemi che vanno dalla combinazione più favorev
 - un controllo di robustezza contro **baseline neurali ottimizzate e deterministiche** (Esperimento 8);
 - le baseline neurali sul testo riaddestrate **senza limite di tempo** (Esperimento 9);
 - la ripetizione di ogni esperimento **con e senza attenzione** (Parte 4), e una **correzione di B2** messa alla prova (Esperimento 10, §4.6);
-- uno **studio di efficienza** sulla CPU del portatile, con un motore ottimizzato che dà le stesse risposte (Parte 5).
+- uno **studio di efficienza** sulla CPU del portatile, con un motore ottimizzato che dà le stesse risposte (Parte 5);
+- un esperimento mirato chiesto nel riscontro sul progetto: **cosa aggiunge il secondo lato di un buco**, su una sequenza di bit controllata e sulla domanda elettrica oraria reale, con acquisizione e uso cronometrati separatamente (Esperimento 11, §3.11).
+
+La §2.12 precisa la portata del confronto: le baseline sono metodi di riferimento solidi a parità di budget, non riproduzioni di risultati pubblicati dello stato dell’arte.
 
 | # | tipo di sequenza | problema | ci si aspetta che Syn²Pre… |
 |---|---|---|---|
@@ -330,6 +336,18 @@ La Parte 4 ripete ogni esperimento nelle otto varianti di attenzione del §1.7: 
 | Mescolare B2 invece di sostituire (Esperimento 10, §4.6) | una riga in `fastsyn.py` | una **modifica proposta al metodo**, provata solo nel nostro motore; con l’opzione non impostata il motore riproduce il riferimento |
 
 Quindi ogni risultato indicato come implementazione di riferimento o originale viene dal codice degli autori così come è distribuito. Ogni risultato del motore ottimizzato è verificato equivalente a esso, oppure è presentato esplicitamente come una modifica (addestramento senza ψ, B2 mescolato).
+
+## 2.12 Portata dell’affermazione
+
+Il riscontro sul progetto ha osservato che dichiarare un confronto con lo stato dell’arte richiede, per ogni compito, un metodo pubblicato riprodotto con le sue impostazioni pubblicate. Questo studio non fa questa affermazione in senso stretto. Le sue baseline sono **metodi di riferimento solidi e standard** delle famiglie principali, cioè quelli che chi lavora sul campo proverebbe per primi su ciascun tipo di sequenza:
+
+- l’n-gramma Kneser–Ney interpolato;
+- reti LSTM e Transformer;
+- echo state network;
+- NVAR, il reservoir computing di nuova generazione di Gauthier et al. (2021), con la struttura di ritardi pubblicata;
+- processi gaussiani.
+
+Li abbiamo implementati tutti noi, ottimizzati in validazione con lo stesso budget di CPU e calibrati nello stesso modo (§2.2–2.3). Non sono riproduzioni dei risultati di un articolo specifico sugli stessi dati. Dove questo rapporto dice “stato dell’arte”, intende queste famiglie e questo protocollo. Ciò che i dati sostengono è un confronto più ristretto, con metodi di riferimento a parità di budget. L’Esperimento 11 (§3.11) segue esattamente il disegno più ristretto proposto nel riscontro.
 
 # Parte 3 — Risultati
 
@@ -658,6 +676,98 @@ Tutti i modelli ricevono la stessa calibrazione λ.
 - **Cosa cambia per Syn²Pre.** Sull’intero corpus la sua variante migliore (67,1 %, §4.3) è 3,0 punti sotto il modello migliore invece di 2,6, e a 128k è circa 2 punti sotto tutte e tre le baseline. I risultati con pochi dati, dove Syn²Pre vince, non sono mai dipesi dal limite di tempo.
 - **Costo.** Il Transformer sull’intero corpus ha richiesto circa 40 minuti (7 000 passi) con 8 thread, mentre giravano altri job.
 
+## 3.11 Esperimento 11 — cosa aggiunge il secondo lato?
+
+**Perché.** Il riscontro sul progetto chiedeva, prima di qualsiasi confronto ampio, un esperimento piccolo, in cui si possano spiegare sia la qualità di una risposta sia il lavoro necessario per produrla. Poneva due domande. A parità di CPU e di memoria, quanto migliora l’accuratezza di completamento di LF3 se vede osservazioni su **entrambi i lati** di un buco? E lo **stesso stato acquisito** può rispondere sia a interrogazioni in avanti sia a interrogazioni sui due lati? Il piano, con maschere, dati, baseline, metrica e budget, è stato scritto prima di qualsiasi prova (`EXP11_PLAN.md`), insieme a una riga pilota misurata prima della prova completa. Lo script è `experiments/exp11_two_sided.py`, e le tabelle seguenti vengono da `analysis_exp11.py` (`results_exp11_it.md`).
+
+**Disegno.** LF3 impara finestre complete di 7 posizioni (scostamenti −4 … +2 attorno a un obiettivo t). Poi riceve tre domande sullo stesso obiettivo:
+
+| domanda | scostamenti visibili | scopo |
+|---|---|---|
+| A, previsione | −4, −3, −2, −1 | solo passato |
+| B, riempire un buco | −2, −1, +1, +2 | stesso numero di osservazioni di A |
+| C, previsione breve | −2, −1 | stesso passato di B |
+
+- **B − C** misura cosa aggiungono due osservazioni future.
+- **B − A** chiede se valgono più di due osservazioni più vecchie.
+- Solo A e C sono possibili in una previsione dal vivo.
+
+In ogni confronto tutti i metodi vedono esattamente le stesse posizioni. LF3 è sempre il **codice originale, non modificato** (`observations.acquire` e `observations.query`). Le interrogazioni sono **congelate**: B2 è spento, e dopo una risposta non viene registrato nulla. LF3 originale viene educata una volta per ogni dimensione dell’addestramento, e quell’**unico checkpoint risponde a tutte e tre le maschere**. Ogni combinazione di compito, dimensione e metodo gira in un processo nuovo, con un solo thread, entro limiti dichiarati prima: 30 minuti e 4 GB per prova. Nessuna prova li ha raggiunti.
+
+**Parte 1: una verifica controllata, con risposta nota.** I bit sono indipendenti ed equiprobabili, ciascuno ripetuto due volte, e si valuta solo il primo bit di ogni coppia. Il passato non dice nulla su quel bit, quindi A e C dovrebbero stare al 50 %. L’osservazione successiva lo rivela, quindi una regola che copia il bit successivo fa 100 % su B. Questo controlla mascheramento, indici e lettura della risposta. L’impostazione è N = 250, 500 e 1000 finestre di addestramento, 2000 obiettivi di test da una sequenza separata, 3 semi.
+
+Costruendo questa verifica è emersa una sottigliezza, che è la lezione principale della Parte 1. Se le finestre di addestramento si prendono a ogni scostamento, come le vedrebbe chi impara da un flusso, contengono entrambi gli allineamenti delle coppie. Lo schema visibile (a, a, b, b) con a ≠ b è allora ugualmente probabile quando l’obiettivo è il primo bit di una coppia (risposta b) e quando è il secondo (risposta a). Capita in un quarto delle interrogazioni di test, quindi **nessun metodo può superare l’87,5 % su B se non conosce l’allineamento**. La regola “copia il successivo” arriva al 100 % solo perché il disegno del test le dice quale bit è il primo. Abbiamo quindi eseguito la verifica in due modi:
+
+- **(i) tutti gli scostamenti:** finestre di addestramento a ogni scostamento;
+- **(ii) allineate:** finestre allineate come il test, così l’indizio non è ambiguo.
+
+| metodo (N = 1000, media di 3 semi) | (i) A | (i) B | (i) C | (ii) A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, attenzione morbida | 50,8 % | 87,6 % | 50,5 % | 50,7 % | **100 %** | 49,2 % |
+| LF3, corrispondenza esatta | 51,0 % | 87,7 % | 50,5 % | 49,3 % | **100 %** | 49,7 % |
+| LF3, top-1 | 51,1 % | 91,6 % (87,2–100 %) | 50,5 % | 50,4 % | **100 %** | 49,6 % |
+| LF3, nessuna attenzione | 49,6 % | 49,6 % | 49,6 % | 49,6 % | 49,6 % | 49,6 % |
+| 1-vicino più prossimo | 50,9 % | 87,7 % | 50,5 % | 49,3 % | **100 %** | 49,5 % |
+| copia il bit successivo (solo B) | – | 100 % | – | – | 100 % | – |
+
+- **La verifica è superata.** Con finestre allineate, ogni variante di LF3 con attenzione e l’1-NN fanno 100 % su B, a ogni dimensione e con ogni seme. A e C restano tra il 48 e il 53 % in ogni prova, quindi non c’è traccia di informazione che trapeli dalle posizioni future. Senza attenzione LF3 tira a caso ovunque, come previsto.
+- **Al tetto dell’87,5 % o vicino.** Con finestre a ogni scostamento, LF3 a corrispondenza esatta e l’1-NN fanno tra l’87,2 e l’88,1 %, esattamente il tetto.
+- **Esame dei completamenti.** L’attenzione morbida e il top-1 a volte fanno di più, per esempio 100 % per l’attenzione morbida con N = 250 e seme 0. Esaminare i singoli completamenti, come suggerisce il riscontro, mostra il perché. Sui due schemi ambigui, i pesi dell’attenzione morbida per le due risposte sono 0,500 contro 0,500 e 0,479 contro 0,521: quasi pareggi che i contrasti appresi rompono dalla parte giusta in alcuni semi. Tra semi e dimensioni l’attenzione morbida fa in media dall’87,6 al 95,8 %, e con N = 1000 fa il 49 % sulle interrogazioni ambigue. È un caso, non conoscenza.
+- **Stato congelato.** Tutti i 18 checkpoint di LF3 della Parte 1 sono rimasti invariati dopo aver risposto ad A, B e C (436 320 interrogazioni). L’intero stato della macchina viene confrontato foglia per foglia, e cambiano solo due contatori di lavoro (`core.ticks`, `core.audit.execute`). Avanzano esattamente di uno per interrogazione, e nessun codice di inferenza li legge.
+
+**Parte 2: una sequenza reale.** Abbiamo usato la domanda elettrica oraria di una sola abitazione: il data set UCI “Individual household electric power consumption” (CC BY 4.0), con letture al minuto mediate in potenza attiva media oraria, in kW. Un’ora con anche un solo minuto mancante è considerata mancante, e nessuna finestra può contenerne.
+
+- **Periodi, fissati prima di costruire le finestre:** addestramento fino al 31 dicembre 2009, validazione a gennaio–febbraio 2010, test a marzo–aprile 2010 (1410 obiettivi di test). Ogni finestra sta tutta dentro un periodo.
+- **Dimensioni dell’addestramento:** N = 250, 500, 1000, 2000, 4000 e 8000 finestre, tutte terminanti alla stessa ora, quindi annidate. La prova pilota ha usato lo 0,3 % del limite di tempo, perciò è stata eseguita l’estensione oltre 1000 prevista dal piano.
+- **Scala:** stimata solo sulle finestre di addestramento; gli errori sono riportati in kW.
+- **Metodi:**
+  - **ultimo valore osservato** per A e C, e **interpolazione lineare** tra t−1 e t+1 per B;
+  - **1-vicino più prossimo** sulle stesse coordinate visibili;
+  - **k vicini più prossimi** e **regressione ridge**, con k e la penalità scelti in validazione;
+  - **LF3**, con la lettura (morbida o top-1) scelta in validazione; la validazione ha scelto l’attenzione morbida in tutti i 18 casi.
+- **Incertezza:** intervalli al 95 % da un bootstrap a blocchi mobili appaiato, con blocchi di 24 ore.
+
+| MAE sul test in kW, N = 1000 | A previsione | B buco | C previsione breve |
+|---|---|---|---|
+| ultimo valore (A, C) / interpolazione lineare (B) | **0,389** | **0,300** | **0,389** |
+| 1-vicino più prossimo | 0,564 | 0,408 | 0,552 |
+| k vicini più prossimi (k scelto in validazione) | 0,418 | 0,302 | 0,403 |
+| regressione ridge (penalità scelta in validazione) | 0,419 | 0,302 | 0,413 |
+| LF3, attenzione morbida (scelta in validazione) | 0,493 | 0,346 | 0,470 |
+| LF3, top-1 | 0,570 | 0,409 | 0,552 |
+| LF3, nessuna attenzione | 0,668 | 0,668 | 0,668 |
+
+![Esperimento 11: errore e latenza mediana per interrogazione, per ciascuna maschera, N = 1000, un thread. Cerchi vuoti e frecce: le stesse risposte di LF3 dal nostro motore più veloce.](figures/exp11_tradeoff_it.png)
+
+- **Il secondo lato aiuta molto, e aiuta tutti i metodi.** Per LF3, con N = 1000 l’errore di B è più basso del 26 % rispetto a C e del 30 % rispetto ad A. In kW, B − C vale −0,124 [−0,149, −0,101] e B − A vale −0,147 [−0,169, −0,121]. A ogni dimensione dell’addestramento B − C sta tra −0,12 e −0,16 kW e B − A tra −0,12 e −0,17 kW, sempre con intervalli che escludono lo zero. Due ore future valgono chiaramente più di due ore più vecchie: le ore t+1 e t+2 vincolano l’obiettivo dai due lati. Lo stesso vale per l’1-NN (da −0,14 a −0,20 kW) e per la ridge (da −0,09 a −0,12 kW).
+- **Un solo stato risponde a ogni tipo di domanda.** Lo stesso checkpoint educato risponde a interrogazioni in avanti e sui due lati, senza riaddestramento. Il suo stato è invariato dopo 24 768 interrogazioni a ogni N, e gli unici cambiamenti sono ancora i due contatori di lavoro. La regressione ridge, invece, richiede un modello separato per ogni maschera.
+- **LF3 batte una semplice ricerca tra le finestre di addestramento, ma non i metodi di riferimento semplici.** A ogni N e per ogni maschera LF3 è migliore dell’1-NN di 0,035–0,091 kW. È peggiore di 0,018–0,116 kW rispetto all’ultimo valore o all’interpolazione, ai k vicini e alla ridge, e ognuno di questi intervalli esclude lo zero. Il divario si riduce con più dati: con N = 8000 LF3 arriva a 0,442 / 0,324 / 0,463 kW su A / B / C, contro 0,389 / 0,300 / 0,389 delle regole semplici. L’attenzione morbida di LF3 si concentra su pochi testimoni, quindi si comporta come un voto tra pochi vicini, mentre la validazione sceglie k = 10–50 per i k vicini. Su un carico domestico rumoroso, una media più ampia (k vicini), un modello lineare (ridge) e la semplice persistenza fanno tutti meglio. I mesi di test cadono inoltre in una stagione diversa da quella delle finestre di addestramento, il che favorisce i metodi che copiano il livello attuale invece di richiamare finestre passate.
+
+![Esperimento 11: MAE sul test al crescere del numero di finestre di addestramento, per ciascuna maschera.](figures/exp11_scaling_it.png)
+
+**Costo sul portatile (un thread).**
+
+| N = 1000, maschera B | preparazione dati | adattamento / educazione | interrogazione mediana / p95 | RAM di picco | modello salvato |
+|---|---|---|---|---|---|
+| ultimo valore / interpolazione | 0,09 s | – | 0,0004 / 0,0004 ms | 50 MB | – |
+| 1-vicino più prossimo | 0,09 s | < 0,001 s | 0,018 / 0,025 ms | 50 MB | 55 KB |
+| regressione ridge | 0,09 s | < 0,001 s | 0,002 / 0,003 ms | 49 MB | 0,1 KB |
+| LF3, codice originale | 0,09 s | 1,6 s | 0,73 / 0,77 ms | 49 MB | 159 KB |
+| LF3, il nostro motore più veloce | 0,09 s | 0,32 s | 0,14 / 0,16 ms | 49 MB | 159 KB |
+
+La memoria di picco è circa 50 MB per ogni metodo, di cui 31 MB sono l’interprete Python e numpy dopo il caricamento. L’educazione di LF3 cresce all’incirca con N²: 76 s con N = 8000, con 5,0 ms per interrogazione e uno stato salvato di 1,3 MB. La tabella completa per ogni N è in `results_exp11_it.md`.
+
+**Un dettaglio dell’implementazione cambiato, stesse interrogazioni.** Abbiamo ricronometrato le stesse interrogazioni con il nostro motore separato (§5.1), controllando prima le risposte. Sono **identiche** a ogni N (differenza massima 0,0 kW, stesse interrogazioni senza risposta). L’educazione è 3,8–8,4× più veloce e le interrogazioni 4–10× più veloci; solo dopo questo controllo il cambiamento si può chiamare un’accelerazione.
+
+**Un’interrogazione in cui LF3 e 1-NN non sono d’accordo** (N = 1000, maschera B, 14 marzo 2010 alle 12:00). LF3 vede solo i valori a t−2, t−1, t+1 e t+2: 1,15, 1,03, 1,76 e 1,03 kW. Il valore vero è 1,78 kW.
+
+- **L’1-NN** trova l’unica finestra di addestramento più vicina su quei quattro valori (0,91, 1,05, 1,86, 0,65 kW). Quella finestra aveva un picco di 3,81 kW in t, quindi l’1-NN risponde 3,81 kW.
+- **LF3** dà a quella stessa finestra il peso di attenzione più alto, 0,36. Pesa anche una finestra con 2,08 kW in t (0,25) e altre. La sua risposta, la media pesata dall’attenzione delle finestre memorizzate in t, è 2,48 kW. I tre testimoni più pesanti portano il 69 % dell’attenzione.
+
+Mediare su più vicini protegge LF3 da una sola finestra insolita. La stessa media, fatta su più finestre, è ciò che rende k vicini e ridge ancora migliori.
+
+**Risposta alle domande del riscontro.** A parità di budget sul portatile (un thread, circa 50 MB, meno di 1 ms per interrogazione), vedere entrambi i lati del buco abbassa l’errore di LF3 di circa un quarto o un terzo, molto più di due osservazioni passate in più. Un unico stato congelato di LF3 risponde allo stesso modo a interrogazioni in avanti e sui due lati, verificato foglia per foglia. Su questa sequenza reale, però, metodi di riferimento semplici sono più accurati di LF3 a ogni dimensione provata. Il vantaggio del secondo lato è una proprietà dei dati che ogni metodo sfrutta, non un vantaggio specifico di LF3.
+
 # Parte 4 — Syn²Pre con e senza attenzione
 
 Ogni esperimento della Parte 3 è stato rieseguito nelle otto varianti del §1.7: attenzione morbida, esatta, top-1 o nessuna, ciascuna con l’attenzione temporale B2 accesa o spenta. Il motore verificato come equivalente del §5.1 ha reso possibile questo lavoro. Ogni variante sceglie il proprio ordine di finestra sull’insieme di validazione, e dati, suddivisioni, semi e posizioni valutate sono quelli della Parte 3, così che le previsioni salvate delle baseline siano confrontate posizione per posizione. Dove le due esecuzioni si sovrappongono, la nuova riproduce esattamente i numeri della Parte 3 (ad esempio sulla parità a N = 100: 0,764 per l’attenzione morbida con B2 spento, 0,690 per l’attenzione esatta con B2 acceso).
@@ -896,6 +1006,7 @@ I metodi concorrenti hanno tutti qualcosa che a Syn²Pre manca:
 - **Corpus.** Il corpus inglese è prosa tecnica, più ripetitiva di un testo letterario; ciò favorisce i metodi che memorizzano.
 - **Riempimento.** La larghezza della finestra di Syn²Pre è una nostra scelta, non ottimizzata sulla validazione; sono riportate entrambe le larghezze, e nessuna delle due raggiunge le baseline.
 - **Compiti a finestra lunga.** Nell’Esperimento 4 i modelli neurali ricevono la loss solo sulle posizioni valutate, e gli episodi di Syn²Pre sono riempiti con simboli di inizio (una scelta del nostro adattatore).
+- **Esperimento 11.** La sequenza reale è una sola abitazione con una sola suddivisione cronologica, quindi i suoi intervalli riflettono solo il campionamento sulle ore di test. Le finestre di addestramento finiscono in inverno e il test è in primavera, il che favorisce i metodi che copiano il livello attuale. Le maschere e la finestra di 7 posizioni sono fissate dal disegno, non ottimizzate. La verifica controllata ha mostrato che il 100 % atteso su B vale solo se le finestre di addestramento hanno lo stesso allineamento delle coppie del test (§3.11).
 
 ## 6.4 Possibili miglioramenti suggeriti dagli esperimenti
 
@@ -913,12 +1024,15 @@ I metodi standard vincono non appena i dati sono continui, grandi e ad alta entr
 
 Su un portatile con sola CPU il quadro è migliore di quanto suggerisca l’implementazione di riferimento. Un motore che dà le stesse risposte è fino a 80× più veloce e addestra Syn²Pre sull’intero corpus di testo in due ore su un solo core. Senza ψ l’addestramento esatto è di fatto gratuito. La sua latenza è allora paragonabile a quella di un LSTM e il suo ingombro di memoria è il più piccolo tra i modelli appresi. Syn²Pre è praticabile su hardware modesto; dove non è accurata, la causa è il suo bias induttivo, non il suo costo.
 
+L’esperimento chiesto nel riscontro conferma questo quadro su una sequenza reale. Vedere entrambi i lati di un buco vale molto più di altro passato (errore più basso di un quarto o un terzo). Un unico stato congelato di LF3 risponde a ogni tipo di domanda, una comodità pratica reale. Ma sulla domanda elettrica oraria di un’abitazione i metodi di riferimento semplici sono più accurati a ogni dimensione provata.
+
 # Bibliografia
 
 - Barak, B., Edelman, B., Goel, S., Kakade, S., Malach, E., Zhang, C. (2022). Hidden progress in deep learning: SGD learns parities near the computational limit. *NeurIPS*.
 - Chen, S. F., Goodman, J. (1999). An empirical study of smoothing techniques for language modeling. *Computer Speech & Language* 13(4).
 - Delétang, G. et al. (2023). Neural networks and the Chomsky hierarchy. *ICLR*.
 - Gauthier, D. J., Bollt, E., Griffith, A., Barbosa, W. A. S. (2021). Next generation reservoir computing. *Nature Communications* 12, 5564.
+- Hebrail, G., Berard, A. (2006). Individual household electric power consumption [data set]. UCI Machine Learning Repository, doi:10.24432/C58K54. Licenza CC BY 4.0; usato nell’Esperimento 11, mediato in valori orari (`experiments/prep_household.py`).
 - Gers, F. A., Schmidhuber, J. (2001). LSTM recurrent networks learn simple context-free and context-sensitive languages. *IEEE Trans. Neural Networks* 12(6).
 - Hochreiter, S., Schmidhuber, J. (1997). Long short-term memory. *Neural Computation* 9(8).
 - Jaeger, H. (2001). The "echo state" approach to analysing and training recurrent neural networks. GMD Report 148.
@@ -936,7 +1050,7 @@ Su un portatile con sola CPU il quadro è migliore di quanto suggerisca l’impl
 
 # Appendice A — Riproducibilità
 
-Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5, e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (366 controlli, 0 incongruenze). I singoli passi sono:
+Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5 e dell’Esperimento 11 (§3.11), e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (501 controlli, 0 incongruenze). I singoli passi sono:
 
 ```
 cd experiments
@@ -961,6 +1075,9 @@ $PY exp_latency.py                                  # latenza / memoria / throug
 $PY exp10_b2mix.py                                  # Esp. 10: B2 mescolato con B1 invece di sostituirla (~1 h su 6 worker)
 $PY exp9_neural_text.py                             # Esp. 9: baseline neurali sul testo senza limite di tempo (8 thread, ~3 h)
 LANG_REPORT=it $PY analysis_b2mix.py                # tabelle degli Esp. 9-10 (results_extra_it.md)
+$PY -I prep_household.py household.zip             # dati dell’Esp. 11: consumi domestici UCI (zip da 20,6 MB, sha256 verificato) -> data/household_hourly.csv
+$PY exp11_two_sided.py all                         # Esp. 11: verifica sui bit + elettricità, un processo nuovo a 1 thread per prova (~10 min)
+LANG_REPORT=it $PY analysis_exp11.py               # tabelle e figure dell’Esp. 11 (results_exp11_it.md)
 EXTRA=1 $PY analysis_attn.py                        # figure e tabelle delle Parti 4-5 (inglese)
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # le stesse in italiano (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
@@ -1314,6 +1431,7 @@ Una prima versione di questo report è stata rivista dopo un esame critico del p
 | Dopo varie revisioni i numeri nel testo potevano non coincidere con i risultati rigenerati | `audit_report.py` (tutte le tabelle del testo principale) e un controllo manuale della prosa | tabelle: 0 numeri incongruenti su 237; prosa: corrette 15 affermazioni superate o troppo generali |
 | Il meccanismo di attenzione non era individuato né provato, e l’efficienza era misurata solo sull’implementazione di riferimento | §1.7 (dov’è l’attenzione), Parte 4 (ogni esperimento in otto varianti di attenzione), Parte 5 (motore ottimizzato equivalente, latenza e memoria sulla CPU del portatile) | il richiamo ritardato generalizza con B2 spento (lo 0 % precedente valeva solo con B2 acceso); l’intero corpus di testo è ora praticabile (2,1 h) |
 | Le baseline neurali sul testo si fermavano su un limite di tempo; il danno di B2 era diagnosticato ma nessuna correzione era provata | Esperimento 9 (esecuzioni limitate riaddestrate fino a convergenza, 8 thread) ed Esperimento 10 (B2 mescolato con B1, §4.6) | il Transformer diventa il miglior modello sul testo sull’intero corpus (70,1 %); mescolare elimina il danno di B2 e aiuta un po’ sui dati rumorosi |
+| Il riscontro sul progetto chiedeva un esperimento mirato su cosa aggiunge il secondo lato di un buco, con acquisizione e uso cronometrati separatamente, interrogazioni congelate verificate e la portata dell’affermazione sullo stato dell’arte precisata | Esperimento 11 (§3.11), pianificato in anticipo con una riga pilota (`EXP11_PLAN.md`); §2.12 (portata dell’affermazione) | il secondo lato abbassa l’errore di un quarto o un terzo per ogni metodo; un unico stato congelato di LF3 risponde a tutte le maschere; sulla domanda reale LF3 batte l’1-NN ma non i metodi di riferimento semplici; il 100 % della verifica sui bit richiede l’allineamento delle coppie del test |
 | Nessuna quantificazione dell’incertezza | IC bootstrap a blocchi appaiati (Esp. 1, 3), intervalli t (Esp. 2), intervalli di Wilson (Esp. 4) | confronti del tipo “Syn²Pre 53,9 % contro Transformer 53,4 %” sono ora verificati invece che solo ordinati |
 
 Il quadro qualitativo (eccellente su piccoli dati simbolici a stati finiti, debole sui flussi, limitata sul testo) è invariato, con una correzione venuta dallo studio dell’attenzione: entro la sua finestra, Syn²Pre con attenzione morbida e B2 spento generalizza a combinazioni mai viste; restano fuori portata solo le dipendenze oltre la finestra e la generalizzazione in lunghezza. Le revisioni hanno rafforzato il primo punto, corretto diverse affermazioni secondarie e aggiunto nuovi risultati: il riempimento nativo è meno accurato dei modelli dedicati; la plasticità dei contrasti ψ non ha effetto misurabile; e sull’automa stocastico un LSTM ottimizzato è di poco migliore di Syn²Pre da 300 token, mentre le vittorie sulla parità resistono all’ottimizzazione.
@@ -1735,3 +1853,163 @@ Generate da `experiments/analysis_b2mix.py` a partire da `experiments/results/b2
 | Transformer | 32000 | 0,534 | 2,62 | 1100 | 0,534 | 2,62 | 1700 | arresto anticipato |
 | Transformer | 8000 | 0,345 | 3,54 | 1100 | 0,345 | 3,54 | 1300 | arresto anticipato |
 | Transformer | 2000 | 0,222 | 4,11 | 1100 | 0,222 | 4,11 | 1100 | arresto anticipato |
+
+## Esperimento 11
+
+Generato da `experiments/analysis_exp11.py` a partire da `experiments/results/exp11/`.
+
+Macchina: AMD Ryzen 7 5825U with Radeon Graphics, 16 CPU logiche, 15.0 GB di RAM visibili; Python 3.12.3, numpy 2.5.4; Linux-7.0.0-44-generic-x86_64-with-glibc2.39; 1 thread per ogni metodo; limiti 30 min e 4 GB per prova; checksum di Syn2Pre corretti: sì.
+
+### Esp. 11 — Parte 1: verifica controllata (bit ripetuti; accuratezza sul primo bit di ogni coppia)
+**N = 250 finestre di addestramento** (media di 3 semi, intervallo tra parentesi se i semi differiscono)
+
+| metodo | (i) tutti gli scostamenti: A | (i) B | (i) C | (ii) allineate: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, attenzione morbida | 50,3 % (49,6 %–51,2 %) | 95,8 % (87,3 %–100,0 %) | 50,1 % (50,0 %–50,1 %) | 49,5 % (48,8 %–50,1 %) | 100,0 % | 49,4 % (48,8 %–49,7 %) |
+| LF3, corrispondenza esatta | 50,3 % (49,6 %–51,2 %) | 87,7 % (87,3 %–88,1 %) | 50,1 % (50,0 %–50,1 %) | 49,0 % (48,2 %–50,1 %) | 100,0 % | 49,4 % (48,8 %–49,7 %) |
+| LF3, top-1 | 49,8 % (48,9 %–50,8 %) | 87,5 % (75,3 %–100,0 %) | 49,6 % (48,9 %–50,0 %) | 49,4 % (48,2 %–50,9 %) | 100,0 % | 50,0 % (49,6 %–50,2 %) |
+| LF3, nessuna attenzione | 49,7 % (48,9 %–50,2 %) | 49,7 % (48,9 %–50,2 %) | 49,7 % (48,9 %–50,2 %) | 49,8 % (48,8 %–50,3 %) | 49,8 % (48,8 %–50,3 %) | 49,8 % (48,8 %–50,3 %) |
+| 1-vicino più prossimo | 50,3 % (49,6 %–51,2 %) | 87,7 % (87,3 %–88,1 %) | 50,1 % (50,0 %–50,1 %) | 49,3 % (48,8 %–50,1 %) | 100,0 % | 49,4 % (48,8 %–49,7 %) |
+| copia il bit successivo (solo B) | – | 100,0 % | – | – | 100,0 % | – |
+
+**N = 500 finestre di addestramento** (media di 3 semi, intervallo tra parentesi se i semi differiscono)
+
+| metodo | (i) tutti gli scostamenti: A | (i) B | (i) C | (ii) allineate: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, attenzione morbida | 50,3 % (49,7 %–51,3 %) | 87,6 % (87,4 %–88,0 %) | 50,0 % (49,7 %–50,2 %) | 49,3 % (48,6 %–50,4 %) | 100,0 % | 49,5 % (49,1 %–50,0 %) |
+| LF3, corrispondenza esatta | 50,3 % (49,8 %–50,9 %) | 87,6 % (87,4 %–88,0 %) | 50,0 % (49,7 %–50,2 %) | 49,3 % (48,6 %–50,4 %) | 100,0 % | 49,5 % (49,1 %–50,0 %) |
+| LF3, top-1 | 50,1 % (48,8 %–51,7 %) | 87,6 % (75,4 %–100,0 %) | 49,6 % (48,8 %–50,2 %) | 50,0 % (49,6 %–50,8 %) | 100,0 % | 49,5 % (49,1 %–50,0 %) |
+| LF3, nessuna attenzione | 49,8 % (48,8 %–50,3 %) | 49,8 % (48,8 %–50,3 %) | 49,8 % (48,8 %–50,3 %) | 49,6 % (49,4 %–50,0 %) | 49,6 % (49,4 %–50,0 %) | 49,6 % (49,4 %–50,0 %) |
+| 1-vicino più prossimo | 50,5 % (50,0 %–50,9 %) | 87,6 % (87,4 %–88,0 %) | 50,0 % (49,7 %–50,2 %) | 49,2 % (48,6 %–50,0 %) | 100,0 % | 49,5 % (49,1 %–50,0 %) |
+| copia il bit successivo (solo B) | – | 100,0 % | – | – | 100,0 % | – |
+
+**N = 1000 finestre di addestramento** (media di 3 semi, intervallo tra parentesi se i semi differiscono)
+
+| metodo | (i) tutti gli scostamenti: A | (i) B | (i) C | (ii) allineate: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, attenzione morbida | 50,8 % (50,0 %–51,4 %) | 87,6 % (87,2 %–88,0 %) | 50,5 % (50,0 %–50,9 %) | 50,7 % (48,4 %–52,8 %) | 100,0 % | 49,2 % (48,4 %–50,2 %) |
+| LF3, corrispondenza esatta | 51,0 % (50,0 %–52,2 %) | 87,7 % (87,2 %–88,0 %) | 50,5 % (50,0 %–50,9 %) | 49,3 % (48,4 %–51,0 %) | 100,0 % | 49,7 % (48,4 %–50,7 %) |
+| LF3, top-1 | 51,1 % (50,8 %–51,4 %) | 91,6 % (87,2 %–100,0 %) | 50,5 % (50,0 %–50,9 %) | 50,4 % (49,1 %–51,6 %) | 100,0 % | 49,6 % (48,4 %–50,3 %) |
+| LF3, nessuna attenzione | 49,6 % (49,5 %–50,0 %) | 49,6 % (49,5 %–50,0 %) | 49,6 % (49,5 %–50,0 %) | 49,6 % (48,4 %–50,3 %) | 49,6 % (48,4 %–50,3 %) | 49,6 % (48,4 %–50,3 %) |
+| 1-vicino più prossimo | 50,9 % (50,0 %–51,8 %) | 87,7 % (87,2 %–88,0 %) | 50,5 % (50,0 %–50,9 %) | 49,3 % (48,4 %–51,0 %) | 100,0 % | 49,5 % (48,4 %–50,2 %) |
+| copia il bit successivo (solo B) | – | 100,0 % | – | – | 100,0 % | – |
+
+Stato congelato: 18 checkpoint LF3 su 18 invariati dopo aver risposto ad A, B e C (436 320 interrogazioni; avanzano solo i due contatori di lavoro, esattamente di uno per interrogazione). Motore veloce sulle stesse interrogazioni: differenza massima dall’originale 2,8e-16.
+### Esp. 11 — Parte 2: domanda elettrica oraria di un’abitazione
+**MAE sul test in kW con N = 1000 finestre di addestramento** (1410 obiettivi di test, marzo–aprile 2010; più basso è meglio; tra parentesi l’impostazione scelta in validazione)
+
+| metodo | A previsione (−4…−1) | B buco (−2,−1,+1,+2) | C previsione breve (−2,−1) |
+|---|---|---|---|
+| ultimo valore / interp. lineare | 0,389 | 0,300 | 0,389 |
+| 1-vicino più prossimo | 0,564 | 0,408 | 0,552 |
+| k vicini più prossimi | 0,418 (k = 20) | 0,302 (k = 20) | 0,403 (k = 50) |
+| regressione ridge | 0,419 (α = 0.001) | 0,302 (α = 10) | 0,413 (α = 0.001) |
+| LF3, attenzione morbida | 0,493 | 0,346 | 0,470 |
+| LF3, top-1 | 0,570 | 0,409 | 0,552 |
+| LF3, nessuna attenzione | 0,668 | 0,668 | 0,668 |
+| LF3 (lettura scelta in validazione) | 0,493 (morbida) | 0,346 (morbida) | 0,470 (morbida) |
+
+**MAE sul test (kW) al crescere dell’addestramento: LF3 / 1-NN / miglior metodo di riferimento**
+
+| N | A | B | C |
+|---|---|---|---|
+| 250 | 0,500 / 0,566 / 0,389 (regola) | 0,333 / 0,368 / 0,300 (regola) | 0,487 / 0,548 / 0,389 (regola) |
+| 500 | 0,489 / 0,558 / 0,389 (regola) | 0,346 / 0,405 / 0,300 (regola) | 0,484 / 0,573 / 0,389 (regola) |
+| 1 000 | 0,493 / 0,564 / 0,389 (regola) | 0,346 / 0,408 / 0,300 (regola) | 0,470 / 0,552 / 0,389 (regola) |
+| 2 000 | 0,489 / 0,574 / 0,389 (regola) | 0,341 / 0,400 / 0,295 (k-NN) | 0,505 / 0,596 / 0,389 (regola) |
+| 4 000 | 0,453 / 0,540 / 0,389 (ridge) | 0,334 / 0,392 / 0,287 (k-NN) | 0,469 / 0,559 / 0,387 (k-NN) |
+| 8 000 | 0,442 / 0,521 / 0,389 (regola) | 0,324 / 0,378 / 0,288 (k-NN) | 0,463 / 0,547 / 0,386 (k-NN) |
+
+**Cosa aggiunge il secondo lato: differenza di MAE in kW (negativa = B migliore), IC 95 % bootstrap a blocchi**
+
+| N | LF3: B − C | LF3: B − A | 1-NN: B − C | 1-NN: B − A | ridge: B − C | ridge: B − A |
+|---|---|---|---|---|---|---|
+| 250 | **-0,154 [-0,175, -0,134]** | **-0,167 [-0,186, -0,145]** | **-0,180 [-0,207, -0,154]** | **-0,198 [-0,226, -0,171]** | **-0,114 [-0,123, -0,104]** | **-0,122 [-0,133, -0,110]** |
+| 500 | **-0,138 [-0,168, -0,116]** | **-0,143 [-0,165, -0,123]** | **-0,168 [-0,202, -0,139]** | **-0,153 [-0,180, -0,126]** | **-0,109 [-0,120, -0,098]** | **-0,114 [-0,126, -0,102]** |
+| 1 000 | **-0,124 [-0,149, -0,101]** | **-0,147 [-0,169, -0,121]** | **-0,144 [-0,175, -0,115]** | **-0,156 [-0,182, -0,124]** | **-0,111 [-0,122, -0,100]** | **-0,118 [-0,130, -0,106]** |
+| 2 000 | **-0,164 [-0,190, -0,141]** | **-0,148 [-0,173, -0,124]** | **-0,196 [-0,228, -0,169]** | **-0,174 [-0,204, -0,144]** | **-0,107 [-0,118, -0,097]** | **-0,111 [-0,123, -0,099]** |
+| 4 000 | **-0,135 [-0,160, -0,115]** | **-0,119 [-0,140, -0,101]** | **-0,167 [-0,202, -0,139]** | **-0,148 [-0,175, -0,124]** | **-0,091 [-0,102, -0,083]** | **-0,091 [-0,100, -0,082]** |
+| 8 000 | **-0,138 [-0,161, -0,119]** | **-0,118 [-0,139, -0,096]** | **-0,168 [-0,200, -0,140]** | **-0,143 [-0,176, -0,111]** | **-0,095 [-0,105, -0,085]** | **-0,094 [-0,104, -0,084]** |
+
+**LF3 (lettura scelta in validazione) meno ciascun metodo di riferimento: differenza di MAE in kW (negativa = LF3 migliore)**
+
+| N | maschera | − ultimo valore / interp. | − 1-NN | − k-NN | − ridge |
+|---|---|---|---|---|---|
+| 250 | A | **+0,110 [+0,087, +0,130]** | **-0,066 [-0,080, -0,055]** | **+0,054 [+0,035, +0,072]** | **+0,076 [+0,054, +0,095]** |
+| 250 | B | **+0,033 [+0,020, +0,046]** | **-0,035 [-0,046, -0,025]** | **+0,018 [+0,005, +0,030]** | **+0,031 [+0,017, +0,043]** |
+| 250 | C | **+0,097 [+0,075, +0,118]** | **-0,062 [-0,075, -0,048]** | **+0,076 [+0,058, +0,094]** | **+0,071 [+0,050, +0,092]** |
+| 500 | A | **+0,100 [+0,077, +0,121]** | **-0,069 [-0,081, -0,057]** | **+0,063 [+0,042, +0,083]** | **+0,074 [+0,052, +0,096]** |
+| 500 | B | **+0,046 [+0,032, +0,059]** | **-0,060 [-0,072, -0,049]** | **+0,035 [+0,023, +0,046]** | **+0,045 [+0,031, +0,058]** |
+| 500 | C | **+0,095 [+0,069, +0,123]** | **-0,089 [-0,106, -0,073]** | **+0,085 [+0,064, +0,107]** | **+0,074 [+0,053, +0,099]** |
+| 1 000 | A | **+0,104 [+0,076, +0,127]** | **-0,072 [-0,086, -0,056]** | **+0,075 [+0,055, +0,091]** | **+0,073 [+0,050, +0,092]** |
+| 1 000 | B | **+0,046 [+0,030, +0,062]** | **-0,062 [-0,073, -0,052]** | **+0,043 [+0,030, +0,059]** | **+0,044 [+0,028, +0,061]** |
+| 1 000 | C | **+0,080 [+0,060, +0,103]** | **-0,082 [-0,097, -0,068]** | **+0,067 [+0,051, +0,086]** | **+0,057 [+0,039, +0,078]** |
+| 2 000 | A | **+0,100 [+0,074, +0,126]** | **-0,084 [-0,101, -0,069]** | **+0,078 [+0,058, +0,098]** | **+0,078 [+0,058, +0,098]** |
+| 2 000 | B | **+0,042 [+0,024, +0,059]** | **-0,059 [-0,070, -0,048]** | **+0,046 [+0,032, +0,060]** | **+0,041 [+0,023, +0,058]** |
+| 2 000 | C | **+0,116 [+0,095, +0,140]** | **-0,091 [-0,104, -0,079]** | **+0,103 [+0,088, +0,120]** | **+0,097 [+0,078, +0,118]** |
+| 4 000 | A | **+0,063 [+0,045, +0,083]** | **-0,087 [-0,102, -0,072]** | **+0,057 [+0,043, +0,073]** | **+0,064 [+0,048, +0,080]** |
+| 4 000 | B | **+0,034 [+0,017, +0,049]** | **-0,058 [-0,072, -0,046]** | **+0,047 [+0,033, +0,061]** | **+0,035 [+0,018, +0,050]** |
+| 4 000 | C | **+0,080 [+0,062, +0,100]** | **-0,090 [-0,108, -0,076]** | **+0,082 [+0,068, +0,100]** | **+0,079 [+0,063, +0,097]** |
+| 8 000 | A | **+0,053 [+0,033, +0,073]** | **-0,079 [-0,094, -0,064]** | **+0,048 [+0,032, +0,063]** | **+0,049 [+0,032, +0,067]** |
+| 8 000 | B | **+0,024 [+0,010, +0,039]** | **-0,054 [-0,065, -0,043]** | **+0,037 [+0,023, +0,051]** | **+0,025 [+0,010, +0,040]** |
+| 8 000 | C | **+0,073 [+0,056, +0,092]** | **-0,084 [-0,100, -0,071]** | **+0,076 [+0,062, +0,093]** | **+0,069 [+0,054, +0,086]** |
+
+**Costo sul portatile (1 thread, processo nuovo per ogni prova; tempi di interrogazione per la maschera B)**
+
+| N | metodo | preparazione dati (s) | adattamento / educazione (s) | interrogazione mediana / p95 (ms) | RAM di picco (MB) | modello salvato (KB) |
+|---|---|---|---|---|---|---|
+| 250 | ultimo valore / interp. lineare | 0,09 | 0 | 0,0003 / 0,0004 | 49 | 0,0 |
+| 250 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0128 / 0,0168 | 50 | 13,7 |
+| 250 | regressione ridge | 0,09 | 0,000 | 0,0025 / 0,0025 | 49 | 0,1 |
+| 250 | LF3, attenzione morbida | 0,09 | 0,213 | 0,3571 / 0,3965 | 49 | 40,3 |
+| 250 | LF3, attenzione morbida, motore veloce | 0,09 | 0,056 | 0,0902 / 0,1075 | 49 | 40,3 |
+| 500 | ultimo valore / interp. lineare | 0,09 | 0 | 0,0004 / 0,0004 | 50 | 0,0 |
+| 500 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0148 / 0,0199 | 49 | 27,3 |
+| 500 | regressione ridge | 0,09 | 0,000 | 0,0025 / 0,0026 | 49 | 0,1 |
+| 500 | LF3, attenzione morbida | 0,09 | 0,548 | 0,4765 / 0,5318 | 50 | 79,8 |
+| 500 | LF3, attenzione morbida, motore veloce | 0,09 | 0,127 | 0,1067 / 0,1318 | 50 | 79,8 |
+| 1 000 | ultimo valore / interp. lineare | 0,09 | 0 | 0,0004 / 0,0004 | 50 | 0,0 |
+| 1 000 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0181 / 0,0246 | 50 | 54,7 |
+| 1 000 | regressione ridge | 0,09 | 0,000 | 0,0025 / 0,0026 | 49 | 0,1 |
+| 1 000 | LF3, attenzione morbida | 0,09 | 1,607 | 0,7300 / 0,7730 | 49 | 158,9 |
+| 1 000 | LF3, attenzione morbida, motore veloce | 0,09 | 0,316 | 0,1415 / 0,1608 | 49 | 158,9 |
+| 2 000 | ultimo valore / interp. lineare | 0,09 | 0 | 0,0004 / 0,0004 | 50 | 0,0 |
+| 2 000 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0249 / 0,0315 | 49 | 109,4 |
+| 2 000 | regressione ridge | 0,09 | 0,000 | 0,0025 / 0,0025 | 49 | 0,1 |
+| 2 000 | LF3, attenzione morbida | 0,09 | 5,191 | 1,2017 / 1,2896 | 49 | 320,0 |
+| 2 000 | LF3, attenzione morbida, motore veloce | 0,09 | 0,881 | 0,2103 / 0,2381 | 49 | 320,0 |
+| 4 000 | ultimo valore / interp. lineare | 0,09 | 0 | 0,0003 / 0,0004 | 50 | 0,0 |
+| 4 000 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0381 / 0,0475 | 49 | 218,8 |
+| 4 000 | regressione ridge | 0,09 | 0,000 | 0,0024 / 0,0025 | 49 | 0,1 |
+| 4 000 | LF3, attenzione morbida | 0,09 | 18,614 | 5,3077 / 5,5512 | 49 | 642,3 |
+| 4 000 | LF3, attenzione morbida, motore veloce | 0,09 | 2,669 | 0,3390 / 0,3718 | 49 | 642,3 |
+| 8 000 | ultimo valore / interp. lineare | 0,10 | 0 | 0,0003 / 0,0004 | 49 | 0,0 |
+| 8 000 | 1-vicino più prossimo | 0,09 | 0,000 | 0,0578 / 0,0736 | 50 | 437,5 |
+| 8 000 | regressione ridge | 0,09 | 0,000 | 0,0024 / 0,0025 | 49 | 0,1 |
+| 8 000 | LF3, attenzione morbida | 0,09 | 75,778 | 4,9554 / 5,2265 | 52 | 1286,6 |
+| 8 000 | LF3, attenzione morbida, motore veloce | 0,09 | 9,021 | 0,5832 / 0,6423 | 52 | 1286,6 |
+
+**Stesse interrogazioni, implementazione cambiata: LF3 originale → nostro motore veloce; e verifica dello stato congelato**
+
+| N | educazione s | interrogazione ms (mediana, morbida, media di A/B/C) | max |differenza nelle risposte| (kW) | stesse mancate risposte | stato invariato | interrogazioni |
+|---|---|---|---|---|---|---|
+| 250 | 0,21 → 0,056 (×3,8) | 0,353 → 0,088 (×4,0) | 0.0e+00 | sì | sì | 24 768 |
+| 500 | 0,55 → 0,127 (×4,3) | 0,472 → 0,104 (×4,5) | 0.0e+00 | sì | sì | 24 768 |
+| 1 000 | 1,61 → 0,316 (×5,1) | 0,715 → 0,136 (×5,2) | 0.0e+00 | sì | sì | 24 768 |
+| 2 000 | 5,19 → 0,881 (×5,9) | 1,182 → 0,199 (×5,9) | 0.0e+00 | sì | sì | 24 768 |
+| 4 000 | 18,61 → 2,669 (×7,0) | 3,150 → 0,315 (×10,0) | 0.0e+00 | sì | sì | 24 768 |
+| 8 000 | 75,78 → 9,021 (×8,4) | 4,227 → 0,586 (×7,2) | 0.0e+00 | sì | sì | 24 768 |
+
+Nessuna prova ha raggiunto i limiti dichiarati (30 min, 4 GB).
+### Esp. 11 — Un’interrogazione in cui LF3 e 1-NN non sono d’accordo (N = 1000, maschera B)
+Ora obiettivo 2010-03-14 12:00 (maschera B: LF3 vede solo i valori agli scostamenti −2, −1, +1, +2). Valore vero 1,78 kW; LF3 dice 2,48 kW, 1-NN dice 3,81 kW.
+
+| finestra (scostamenti −4 … +2, kW; grassetto = visibile) | ruolo |
+|---|---|
+| 0,33 · 0,87 · **1,15** · **1,03** · 1,78 · **1,76** · **1,03** | interrogazione di test (finestra vera) |
+| 0,54 · 0,83 · **0,91** · **1,05** · 3,81 · **1,86** · **0,65** | 1-NN: la finestra di addestramento più vicina; risponde il suo valore in t |
+| 0,54 · 0,83 · **0,91** · **1,05** · 3,81 · **1,86** · **0,65** | testimone LF3, peso di attenzione 0,36 |
+| 1,58 · 1,37 · **0,81** · **0,82** · 2,08 · **1,65** · **0,75** | testimone LF3, peso di attenzione 0,25 |
+| 0,31 · 0,33 · **0,91** · **1,05** · 1,22 · **1,44** · **1,45** | testimone LF3, peso di attenzione 0,08 |
+
+I tre testimoni più pesanti portano il 69,2 % dell’attenzione di LF3; la sua risposta è la media pesata dall’attenzione di tutte le finestre memorizzate in t, quindi un solo vicino insolito non può decidere da solo.

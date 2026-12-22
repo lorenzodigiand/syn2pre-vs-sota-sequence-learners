@@ -1,0 +1,11 @@
+<section id="sides" class="page" data-transition="fade">
+<p class="eyebrow">Filling a gap · the experiment asked for in the feedback</p>
+<h2>Seeing both sides of a gap helps a lot</h2>
+<div class="cards large" style="flex:1">
+<div class="card" style="--i:0;padding:44px;gap:18px"><p class="tag">Three questions, same hour</p><h3>A: the 4 hours before<br>B: 2 before and 2 after<br>C: the 2 hours before</h3><p>Real data: one home’s hourly electricity use. Every method sees exactly the same hours.</p></div>
+<div class="card" style="--i:1;padding:44px;gap:18px"><p class="tag">Both sides</p><p class="num">−26 to −30 %</p><h3>error with B</h3><p>against C and A, for Syn²Pre; every method gains about as much. Two hours after are worth far more than two more before.</p></div>
+<div class="card" style="--i:2;padding:44px;gap:18px"><p class="tag">One memory</p><p class="num">1 state</p><h3>answers all three</h3><p>learned once, unchanged after 24 768 questions (checked piece by piece); a quick test on repeated bits came out exactly as expected</p></div>
+</div>
+<p class="take"><b>But on this real data</b> Syn²Pre beats a plain nearest-neighbour search, not the simple methods: “copy the last value” or “draw a straight line across the gap” is more accurate.</p>
+<aside>The feedback on my proposal asked for a small, clear experiment: what does it add to see the other side of a gap? I ask three questions about the same hour of one home's electricity use. A: predict it from the four hours before. B: fill it in from two hours before and two after. C: predict it from just the two hours before. Seeing both sides cuts Syn²Pre's error by a quarter to almost a third, and every method gains about as much: two hours after are worth much more than two extra hours before. A nice property: one learned memory answers all three kinds of question, and I checked that answering never changes it. A quick test on bits that come in pairs gave exactly the expected scores. But the honest result is that on this real data simple methods, like copying the last value or drawing a straight line across the gap, are more accurate than Syn²Pre; it only beats a plain nearest-neighbour search.</aside>
+</section>

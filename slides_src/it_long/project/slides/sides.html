@@ -1,0 +1,15 @@
+<section id="sides" class="page" data-transition="fade">
+<p class="eyebrow">Esperimento 11 · cosa aggiunge il secondo lato? (dal riscontro)</p>
+<h2>Stesso obiettivo, tre maschere, un solo stato congelato</h2>
+<div class="split" style="flex:1;gap:48px">
+<div class="rows" style="flex:1.1">
+<div class="kv" style="--i:0;padding:16px 0"><h3>A · previsione</h3><p>visibili −4, −3, −2, −1: solo passato</p></div>
+<div class="kv" style="--i:1;padding:16px 0"><h3>B · riempire un buco</h3><p>visibili −2, −1, +1, +2: stesso numero di A</p></div>
+<div class="kv" style="--i:2;padding:16px 0"><h3>C · previsione breve</h3><p>visibili −2, −1: stesso passato di B</p></div>
+<div class="kv" style="--i:3;padding:16px 0;border-bottom:2px solid #CBD6E4"><h3>Protocollo</h3><p>LF3 originale, educata una volta per ogni N; piano e riga pilota scritti prima della prova; 1 thread, limiti 30 min / 4 GB, mai raggiunti</p></div>
+</div>
+<div class="card" style="--i:4;flex:1;padding:40px;gap:16px"><p class="tag">Verifica controllata: bit ripetuti</p><p class="num">100 % su B</p><p>con ogni variante di attenzione e con l’1-NN, quando le finestre di addestramento hanno lo stesso allineamento delle coppie del test; A e C restano tra 48 e 53 %, quindi non trapela nulla</p><p><b>Lezione:</b> con finestre a ogni scostamento lo schema (a, a, b, b) è ambiguo e nessuno può superare l’87,5 %; corrispondenza esatta e 1-NN stanno proprio lì</p></div>
+</div>
+<p class="take"><b>Congelato:</b> ogni checkpoint identico dopo le risposte (oltre 580 000 interrogazioni); si muovono solo due contatori di lavoro, uno per interrogazione.</p>
+<aside>Questo esperimento risponde al riscontro sulla mia proposta. Una finestra di sette posizioni attorno a un’ora obiettivo, e tre modi di chiedere: A vede solo i quattro valori passati, B ne vede due prima e due dopo, C solo i due prima. B contro C misura cosa aggiunge il lato futuro; B contro A chiede se vale più di due osservazioni più vecchie. LF3 originale viene educata una volta, e quell’unico checkpoint risponde a tutte e tre. Prima una verifica controllata con risposta nota: bit che arrivano a coppie. Se le finestre di addestramento hanno l’allineamento del test, ogni variante con attenzione fa il cento per cento su B e resta al caso su A e C, quindi non trapela nulla. Se le finestre vengono da ogni scostamento, uno schema come a a b b è davvero ambiguo e l’ottantasette e mezzo per cento è il massimo possibile per chiunque; corrispondenza esatta e vicino più prossimo stanno proprio lì. E lo stato della macchina resta identico dopo le risposte, a parte due contatori che contano solo il lavoro svolto.</aside>
+</section>

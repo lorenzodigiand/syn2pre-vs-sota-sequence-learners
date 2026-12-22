@@ -12,11 +12,13 @@ Attention is what learns: without it Syn²Pre only reproduces symbol frequencies
 
 On efficiency, most of the reference implementation's cost turns out to be overhead. A re-implementation that gives the same answers (bit-identical or within 10⁻¹³) is 3–80× faster and trains Syn²Pre on the full 391k-character corpus in 2.1 hours on one laptop core, against an estimated 40 hours. Without the inert contrast plasticity, exact-match training takes under a second. Its latency is then comparable to an LSTM's, and it needs 15 MB of memory against 290–590 MB for the neural models.
 
+Finally, following the project feedback, a focused experiment asks what the second side of a gap adds. On hourly household electricity demand, seeing two hours after the target as well as two before lowers LF3's error by about a quarter to a third against two past hours, and one frozen LF3 state answers forward and two-sided queries alike. It beats a nearest-neighbour search through the same training windows, but last-value or linear-interpolation rules, k-nearest neighbours and ridge regression are more accurate.
+
 # Executive summary
 
 **The machine.** Syn²Pre stores every distinct observation it sees (a "witness") with a count. It answers a query, i.e. an observation with missing parts, by a softmax-weighted average of the stored witnesses: attention over its own memory. A second table (B2) counts transitions between consecutive witnesses, a temporal attention that gives a live sequence one extra step of context. In standard terms it is an **online, single-pass, count-based kernel memory over fixed-order windows**.
 
-**The study.** We compared it with Kneser–Ney n-grams, LSTMs, Transformers, echo state networks, NVAR and Gaussian processes on ten experiments. We re-ran every experiment in eight attention variants and measured latency, memory and feasibility on the laptop it was given: 8 cores, 16 GB, no GPU.
+**The study.** We compared it with Kneser–Ney n-grams, LSTMs, Transformers, echo state networks, NVAR and Gaussian processes on eleven experiments. We re-ran every experiment in eight attention variants and measured latency, memory and feasibility on the laptop it was given: 8 cores, 16 GB, no GPU.
 - All models saw the same data, were tuned on the same validation sets and had their probabilities calibrated in the same way.
 - Differences are tested with 95 % confidence intervals; numbers are checked automatically against the result files.
 - Syn²Pre was driven exactly as its own console drives it (verified: zero difference on 960 predictions). The optimized engine gives the same answers as the original in every condition.
@@ -33,6 +35,7 @@ On efficiency, most of the reference implementation's cost turns out to be overh
 | 5 | ablation of the learned contrasts ψ | no measurable effect | — | ψ can be removed |
 | 6 | filling a gap anywhere in a window | 82–86 %, with no retraining | masked models / KN + Bayes rule: 85–88 % | convenience, not an advantage |
 | E | efficiency on the laptop CPU | same answers 3–80× faster; full corpus in 2.1 h; 0.03–0.8 ms per prediction; 15 MB | Kneser–Ney 0.09 ms, LSTM 0.4 ms / 290 MB, Transformer 3.9 ms / 590 MB | **feasible and light** |
+| 11 | what the second side adds (feedback experiment): masks A (past), B (both sides), C (short past) on the same target | bits: 100 % on B once the pair alignment is unambiguous; electricity: B lowers LF3's error by 26–30 % at N = 1000; one frozen state answers all masks | last value / linear interpolation, k-NN, ridge: 0.300 kW on B against LF3's 0.346 | **the second side helps every method; LF3 beats 1-NN, not the simple rules** |
 | F | fixing B2: mixing it with B1 instead of replacing B1 (Exp. 10) | parity: 15–26 points above the original B2, back to the B2-off level; noisy Mackey–Glass: 10–22 % lower error than B2 off | — | **B2 can be fixed with one line** |
 
 **When to use Syn²Pre.** Small symbolic data sets, especially deterministic rules and non-smooth ones such as parity, where a few hundred observations must be used immediately and every answer must be traceable. Use soft attention with B2 off. It needs no training loop and no tuning, runs comfortably on a laptop CPU, and one learned relation answers questions in any direction.
@@ -61,7 +64,10 @@ We therefore chose four problems that move from the most to the least favourable
 - a robustness check against **tuned, deterministic neural baselines** (Experiment 8);
 - the neural text baselines retrained **without a time cap** (Experiment 9);
 - a re-run of every experiment **with and without attention** (Part 4), and a tested **fix for B2** (Experiment 10, §4.6);
-- an **efficiency study** on the laptop CPU, with an optimized engine that gives the same answers (Part 5).
+- an **efficiency study** on the laptop CPU, with an optimized engine that gives the same answers (Part 5);
+- a focused experiment requested in the project feedback: **what does the second side of a gap add**, on a controlled bit sequence and on real hourly electricity demand, with acquisition and use timed separately (Experiment 11, §3.11).
+
+§2.12 states the scope of the comparison: the baselines are strong reference methods under the same budget, not reproductions of published state-of-the-art results.
 
 | # | sequence type | problem | Syn²Pre expected to… |
 |---|---|---|---|
@@ -330,6 +336,18 @@ Part 4 re-runs every experiment in the eight attention variants of §1.7: soft, 
 | Mix B2 instead of replacing (Experiment 10, §4.6) | one line in `fastsyn.py` | a proposed **change to the method**, tested only in our engine; with the option unset the engine reproduces the reference |
 
 So every result described as the reference or original implementation comes from the authors' code as distributed. Every result from the optimized engine is either verified to be equivalent to it or explicitly presented as a change (training without ψ, B2 mixing).
+
+## 2.12 Scope of the claim
+
+The project feedback pointed out that a claim of a state-of-the-art comparison needs, for each task, a published method reproduced with its published settings. This study does not make that claim in its strict sense. Its baselines are **strong, standard reference methods** of the main families, which are the methods a practitioner would try first on each kind of sequence:
+
+- the interpolated Kneser–Ney n-gram;
+- LSTM and Transformer networks;
+- echo state networks;
+- NVAR, the next-generation reservoir computing of Gauthier et al. (2021), with its published delay structure;
+- Gaussian processes.
+
+All of them were implemented by us, tuned on validation within the same CPU budget, and calibrated in the same way (§2.2–2.3). They were not reproductions of a specific paper's results on the same data. Where this report says "state of the art", it means these families and this protocol. A narrower benchmark, against reference methods under the same budget, is what the evidence supports. Experiment 11 (§3.11) follows the feedback's narrower design exactly.
 
 # Part 3 — Results
 
@@ -658,6 +676,98 @@ All models get the same λ calibration.
 - **What changes for Syn²Pre.** On the full corpus its best variant (67.1 %, §4.3) is 3.0 points below the best model instead of 2.6, and at 128k it is about 2 points below all three baselines. The small-data results, where Syn²Pre wins, never depended on the time cap.
 - **Cost.** The full-corpus Transformer needed about 40 minutes (7 000 steps) with 8 threads, while other jobs were running.
 
+## 3.11 Experiment 11 — what does the second side add?
+
+**Why.** The project feedback asked for a small experiment in which both the quality of an answer and the work needed to produce it can be explained, before any broad comparison. It posed two questions. At a fixed CPU and memory budget, how much does seeing observations on **both sides** of a gap improve LF3's completion accuracy? And can the **same acquired state** answer forward and two-sided queries? The plan, including masks, data, baselines, metric and budget, was written down before any run (`EXP11_PLAN.md`), together with one pilot row measured before the full run. The script is `experiments/exp11_two_sided.py`, and the tables below come from `analysis_exp11.py` (`results_exp11.md`).
+
+**Design.** LF3 learns complete 7-position windows (offsets −4 … +2 around a target t). It is then asked about the same target in three ways:
+
+| query | visible offsets | purpose |
+|---|---|---|
+| A, forecast | −4, −3, −2, −1 | past only |
+| B, fill a gap | −2, −1, +1, +2 | same number of observations as A |
+| C, short forecast | −2, −1 | same past as B |
+
+- **B − C** measures what two future observations add.
+- **B − A** asks whether they are worth more than two older ones.
+- Only A and C are possible in live forecasting.
+
+Every method sees exactly the same visible positions in each comparison. LF3 is always the **original, unmodified code** (`observations.acquire` and `observations.query`). Queries are **frozen**: B2 is off, and nothing is committed after an answer. The original LF3 is educated once per training size, and that **single checkpoint answers all three masks**. Each (task, size, method) runs in its own fresh process with one thread, under limits declared in advance: 30 minutes and 4 GB per run. No run reached them.
+
+**Part 1: a controlled check with a known answer.** The bits are independent and fair, each repeated twice, and only the first bit of a pair is tested. The past says nothing about that bit, so A and C should be at 50 %. The next observation reveals it, so a rule that copies the next bit scores 100 % on B. This checks masking, indexing and the readout. The setup is N = 250, 500 and 1000 training windows, 2,000 test targets from a separate stream, and 3 seeds.
+
+Building this check exposed a subtlety, which is the main lesson of Part 1. If the training windows are taken at every offset, as a learner would see them in a stream, they contain both pair alignments. The visible pattern (a, a, b, b) with a ≠ b is then equally likely when the target is the first bit of a pair (answer b) as when it is the second (answer a). It occurs in a quarter of the test queries, so **no learner can exceed 87.5 % on B without being told the alignment**. The copy-next rule reaches 100 % only because the test design tells it which bit is first. We therefore ran the check twice:
+
+- **(i) all offsets:** training windows at every offset;
+- **(ii) aligned:** training windows aligned like the test, which makes the cue unambiguous.
+
+| method (N = 1000, mean of 3 seeds) | (i) A | (i) B | (i) C | (ii) A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, soft attention | 50.8 % | 87.6 % | 50.5 % | 50.7 % | **100 %** | 49.2 % |
+| LF3, exact-match | 51.0 % | 87.7 % | 50.5 % | 49.3 % | **100 %** | 49.7 % |
+| LF3, top-1 | 51.1 % | 91.6 % (87.2–100 %) | 50.5 % | 50.4 % | **100 %** | 49.6 % |
+| LF3, no attention | 49.6 % | 49.6 % | 49.6 % | 49.6 % | 49.6 % | 49.6 % |
+| 1-nearest neighbour | 50.9 % | 87.7 % | 50.5 % | 49.3 % | **100 %** | 49.5 % |
+| copy the next bit (B only) | – | 100 % | – | – | 100 % | – |
+
+- **The check passes.** With aligned windows, every attentive LF3 variant and 1-NN score 100 % on B at every size and seed. A and C stay at 48–53 % in every run, so there is no sign of leakage from the future positions. Without attention LF3 is at chance everywhere, as expected.
+- **At or near the 87.5 % ceiling.** With windows at every offset, exact-match LF3 and 1-NN score 87.2–88.1 %, exactly the ceiling.
+- **Inspecting completions.** Soft and top-1 attention sometimes score higher, for example 100 % for soft attention at N = 250 with seed 0. Inspecting individual completions, as the feedback recommends, shows why. On the two ambiguous patterns, soft attention's weights for the two answers are 0.500 against 0.500 and 0.479 against 0.521: near-ties that the learned contrasts happen to break the right way in some seeds. Across seeds and sizes soft attention averages 87.6–95.8 %, and at N = 1000 it scores 49 % on the ambiguous queries. This is chance, not knowledge.
+- **Frozen state.** All 18 LF3 checkpoints of Part 1 were unchanged after answering A, B and C (436,320 queries). The whole machine state is compared leaf by leaf, and the only fields that change are two work counters (`core.ticks`, `core.audit.execute`). They advance by exactly one per query, and no inference code reads them.
+
+**Part 2: one real sequence.** We used hourly electricity demand from a single household: the UCI "Individual household electric power consumption" data set (CC BY 4.0), with one-minute readings averaged to hourly mean active power in kW. An hour with any missing minute is treated as missing, and no window may contain one.
+
+- **Periods, fixed before making windows:** training up to 31 December 2009, validation in January–February 2010, test in March–April 2010 (1,410 test targets). Every window lies inside one period.
+- **Training sizes:** N = 250, 500, 1000, 2000, 4000 and 8000 windows, all ending at the same hour, so the sizes are nested. The pilot used 0.3 % of the time limit, so the planned extension beyond 1000 was run.
+- **Scaling:** estimated on the training windows only; errors are reported in kW.
+- **Methods:**
+  - **last observed value** for A and C, and **linear interpolation** between t−1 and t+1 for B;
+  - **1-nearest neighbour** over the same visible coordinates;
+  - **k-nearest neighbours** and **ridge regression**, with k and the penalty chosen on validation;
+  - **LF3**, whose readout (soft or top-1) is chosen on validation; validation chose soft attention in all 18 cases.
+- **Uncertainty:** 95 % intervals from a paired moving-block bootstrap with 24-hour blocks.
+
+| test MAE in kW, N = 1000 | A forecast | B gap | C short forecast |
+|---|---|---|---|
+| last value (A, C) / linear interpolation (B) | **0.389** | **0.300** | **0.389** |
+| 1-nearest neighbour | 0.564 | 0.408 | 0.552 |
+| k-nearest neighbours (k chosen on validation) | 0.418 | 0.302 | 0.403 |
+| ridge regression (penalty chosen on validation) | 0.419 | 0.302 | 0.413 |
+| LF3, soft attention (chosen on validation) | 0.493 | 0.346 | 0.470 |
+| LF3, top-1 | 0.570 | 0.409 | 0.552 |
+| LF3, no attention | 0.668 | 0.668 | 0.668 |
+
+![Experiment 11: error against median latency per query for each mask, N = 1000, one thread. Hollow circles and arrows: the same LF3 answers from our faster engine.](figures/exp11_tradeoff.png)
+
+- **The second side helps a lot, and helps every method.** For LF3, B has 26 % lower error than C and 30 % lower than A at N = 1000. In kW, B − C is −0.124 [−0.149, −0.101] and B − A is −0.147 [−0.169, −0.121]. At every training size, B − C lies between −0.12 and −0.16 kW, and B − A between −0.12 and −0.17 kW, all with intervals excluding zero. Two future hours are worth clearly more than two older ones: the hours at t+1 and t+2 constrain the target from both sides. The same holds for 1-NN (−0.14 to −0.20 kW) and ridge (−0.09 to −0.12 kW).
+- **One state answers every query type.** The same educated checkpoint answers forward and two-sided queries without retraining. Its state is unchanged after 24,768 queries at every N, with the same two work counters as the only changes. In contrast, ridge regression needs a separate model per mask.
+- **LF3 beats a plain search through the training windows, but not the simple reference methods.** At every N and every mask, LF3 is 0.035–0.091 kW better than 1-NN. It is 0.018–0.116 kW worse than last value or interpolation, k-NN and ridge, and every one of these intervals excludes zero. The gap narrows as data grow: at N = 8000 LF3 reaches 0.442 / 0.324 / 0.463 kW on A / B / C, against 0.389 / 0.300 / 0.389 for the simple rules. LF3's soft attention concentrates on a handful of witnesses, so it behaves like a nearest-neighbour vote over a few windows, while validation picks k = 10–50 for k-NN. On a noisy household load, wider averaging (k-NN), a linear fit (ridge) and plain persistence all do better. The test months are also in a different season from the training windows, which favours methods that copy the current level rather than recall past windows.
+
+![Experiment 11: test MAE as the number of training windows grows, for each mask.](figures/exp11_scaling.png)
+
+**Cost on the laptop (one thread).**
+
+| N = 1000, mask B | data prep | fitting / education | query median / p95 | peak RAM | stored model |
+|---|---|---|---|---|---|
+| last value / interpolation | 0.09 s | – | 0.0004 / 0.0004 ms | 50 MB | – |
+| 1-nearest neighbour | 0.09 s | < 0.001 s | 0.018 / 0.025 ms | 50 MB | 55 KB |
+| ridge regression | 0.09 s | < 0.001 s | 0.002 / 0.003 ms | 49 MB | 0.1 KB |
+| LF3, original code | 0.09 s | 1.6 s | 0.73 / 0.77 ms | 49 MB | 159 KB |
+| LF3, our faster engine | 0.09 s | 0.32 s | 0.14 / 0.16 ms | 49 MB | 159 KB |
+
+Peak memory is about 50 MB for every method, of which 31 MB is the Python interpreter and numpy after loading. LF3's education grows roughly with N²: 76 s at N = 8000, with 5.0 ms per query and a 1.3 MB stored state. The full table for every N is in `results_exp11.md`.
+
+**One implementation detail changed, same queries.** We timed the same queries again with our separate engine (§5.1) and checked the answers first. They are **identical** at every N (largest difference 0.0 kW, the same unanswered queries). Education is 3.8–8.4× faster and queries 4–10× faster, so here, and only after that check, the change is a speed-up.
+
+**A query where LF3 and 1-NN disagree** (N = 1000, mask B, 14 March 2010 at 12:00). LF3 sees only the values at t−2, t−1, t+1 and t+2: 1.15, 1.03, 1.76 and 1.03 kW. The true value is 1.78 kW.
+
+- **1-NN** finds the single training window closest on those four values (0.91, 1.05, 1.86, 0.65 kW). That window had a 3.81 kW spike at t, so 1-NN answers 3.81 kW.
+- **LF3** gives that same window the largest attention weight, 0.36. It also weights a window with 2.08 kW at t (0.25) and others. Its answer, the attention-weighted mean of the stored windows at t, is 2.48 kW. The three heaviest witnesses carry 69 % of the attention.
+
+Averaging over several near neighbours protects LF3 against one unusual window. The same averaging, done more widely, is what makes k-NN and ridge better still.
+
+**Answer to the feedback's questions.** At a fixed laptop budget (one thread, about 50 MB, under 1 ms per query), access to both sides of the gap lowers LF3's error by about a quarter to a third, much more than two extra past observations. A single frozen LF3 state answers forward and two-sided queries alike, verified leaf by leaf. On this real sequence, however, simple reference methods are more accurate than LF3 at every size we tried. The second side's benefit is a property of the data that every method exploits, not an advantage specific to LF3.
+
 # Part 4 — Syn²Pre with and without attention
 
 Every experiment of Part 3 was re-run in the eight variants of §1.7: soft, exact-match, top-1 or no attention, each with B2 temporal attention on or off. The verified-equivalent engine of §5.1 made this affordable. Each variant picks its own window order on the validation set, and data, splits, seeds and scored positions are those of Part 3, so the baselines' saved predictions are compared position by position. Where the two overlap, the re-run reproduces the Part 3 numbers exactly (e.g. parity at N = 100: 0.764 for soft attention with B2 off, 0.690 for exact-match with B2 on).
@@ -896,6 +1006,7 @@ The competing methods all have something Syn²Pre lacks:
 - **Corpus.** The English corpus is technical prose, more repetitive than literary text; this favours memorising methods.
 - **Infilling.** Syn²Pre's window width is our choice, not tuned on validation; both widths are reported, and neither reaches the baselines.
 - **Long-window tasks.** In Experiment 4 the neural models get the loss only on the scored positions, and Syn²Pre episodes are padded with start symbols (our adapter choice).
+- **Experiment 11.** The real sequence is one household and one chronological split, so its intervals reflect sampling over test hours only. The training windows end in winter and the test is in spring, which favours methods that copy the current level. The masks and the 7-position window are fixed by design, not tuned. The controlled check showed that its expected 100 % on B holds only when the training windows share the test's pair alignment (§3.11).
 
 ## 6.4 Possible improvements suggested by the experiments
 
@@ -913,12 +1024,15 @@ Standard methods win as soon as the data are continuous, large and high-entropy,
 
 On a CPU-only laptop the picture is better than the reference implementation suggests. An engine that gives the same answers is up to 80× faster and trains Syn²Pre on the full text corpus in two hours on one core. Without ψ, exact-match training is effectively free. Its latency is then comparable to an LSTM's and its memory footprint the smallest of the learned models. Syn²Pre is feasible on modest hardware; where it is not accurate, the cause is its inductive bias, not its cost.
 
+The experiment requested in the feedback gives the same picture on a real sequence. Seeing both sides of a gap is worth much more than extra past (a quarter to a third lower error). One frozen LF3 state answers every kind of query, which is a genuine practical convenience. But on hourly household demand simple reference methods are more accurate at every size we tried.
+
 # References
 
 - Barak, B., Edelman, B., Goel, S., Kakade, S., Malach, E., Zhang, C. (2022). Hidden progress in deep learning: SGD learns parities near the computational limit. *NeurIPS*.
 - Chen, S. F., Goodman, J. (1999). An empirical study of smoothing techniques for language modeling. *Computer Speech & Language* 13(4).
 - Delétang, G. et al. (2023). Neural networks and the Chomsky hierarchy. *ICLR*.
 - Gauthier, D. J., Bollt, E., Griffith, A., Barbosa, W. A. S. (2021). Next generation reservoir computing. *Nature Communications* 12, 5564.
+- Hebrail, G., Berard, A. (2006). Individual household electric power consumption [data set]. UCI Machine Learning Repository, doi:10.24432/C58K54. License CC BY 4.0; used in Experiment 11, averaged to hourly values (`experiments/prep_household.py`).
 - Gers, F. A., Schmidhuber, J. (2001). LSTM recurrent networks learn simple context-free and context-sensitive languages. *IEEE Trans. Neural Networks* 12(6).
 - Hochreiter, S., Schmidhuber, J. (1997). Long short-term memory. *Neural Computation* 9(8).
 - Jaeger, H. (2001). The "echo state" approach to analysing and training recurrent neural networks. GMD Report 148.
@@ -936,7 +1050,7 @@ On a CPU-only laptop the picture is better than the reference implementation sug
 
 # Appendix A — Reproducibility
 
-Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5, and compares every table and every section’s numbers of the Italian report with this one (366 checks, 0 inconsistencies). The individual stages are:
+Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5 and of Experiment 11 (§3.11), and compares every table and every section’s numbers of the Italian report with this one (501 checks, 0 inconsistencies). The individual stages are:
 
 ```
 cd experiments
@@ -961,6 +1075,9 @@ $PY exp_latency.py                                  # latency / memory / through
 $PY exp10_b2mix.py                                  # Exp. 10: B2 mixed with B1 instead of replacing it (~1 h on 6 workers)
 $PY exp9_neural_text.py                             # Exp. 9: neural text baselines without the time cap (8 threads, ~3 h)
 $PY analysis_b2mix.py                               # Exp. 9-10 tables (results_extra.md)
+$PY -I prep_household.py household.zip             # Exp. 11 data: UCI household power (20.6 MB zip, sha256-checked) -> data/household_hourly.csv
+$PY exp11_two_sided.py all                         # Exp. 11: bits check + electricity, one fresh 1-thread process per run (~10 min)
+$PY analysis_exp11.py                              # Exp. 11 tables and figures (results_exp11.md)
 EXTRA=1 $PY analysis_attn.py                        # Part 4-5 figures and results_attention.md
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # the same in Italian (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
@@ -1312,6 +1429,7 @@ A first version of this report was revised after a critical review of its own wo
 | After several revisions, numbers in the text could disagree with the regenerated results | `audit_report.py` (all main-text tables) and a manual check of the prose | tables: 0 of 237 numbers inconsistent; prose: 15 stale or over-general statements corrected |
 | The attention mechanism was not identified or tested, and efficiency was measured only on the reference implementation | §1.7 (where the attention is), Part 4 (every experiment in eight attention variants), Part 5 (equivalent optimized engine, latency and memory on the laptop CPU) | delayed recall generalises with B2 off (the earlier 0 % held only with B2 on); full text corpus now feasible (2.1 h) |
 | The neural text baselines stopped on a time cap; B2's harm was diagnosed but no fix was tested | Experiment 9 (capped runs retrained to convergence, 8 threads) and Experiment 10 (B2 mixed with B1, §4.6) | the Transformer becomes the best text model on the full corpus (70.1 %); mixing removes B2's harm and helps a little on noisy data |
+| The project feedback asked for a focused experiment on what the second side of a gap adds, with acquisition and use timed separately, frozen queries verified, and the scope of the SOTA claim stated | Experiment 11 (§3.11), planned in advance with a pilot row (`EXP11_PLAN.md`); §2.12 (scope of the claim) | the second side lowers error by a quarter to a third for every method; one frozen LF3 state answers all masks; on real demand LF3 beats 1-NN but not simple reference methods; the bit check's 100 % needs the test's pair alignment |
 | No uncertainty quantification | paired block-bootstrap CIs (Exp. 1, 3), t-intervals (Exp. 2), Wilson intervals (Exp. 4) | "Syn²Pre 53.9 % vs Transformer 53.4 %" type comparisons are now tested rather than ranked |
 
 The qualitative picture (excellent on small finite-state symbolic data, weak on flows, limited on text) is unchanged, with one correction from the attention study: within its window, Syn²Pre with soft attention and B2 off does generalise to unseen combinations; only dependencies beyond the window and length generalisation remain out of reach. The revisions strengthened the first point, corrected several secondary claims, and added three new findings: native infilling is less accurate than dedicated models; the contrast plasticity ψ has no measurable effect; and on the stochastic automaton a tuned LSTM is marginally better than Syn²Pre from 300 tokens, while the parity wins survive tuning.
@@ -1733,3 +1851,163 @@ Generated by `experiments/analysis_b2mix.py` from `experiments/results/b2mix/` a
 | Transformer | 32000 | 0.534 | 2.62 | 1100 | 0.534 | 2.62 | 1700 | early stopping |
 | Transformer | 8000 | 0.345 | 3.54 | 1100 | 0.345 | 3.54 | 1300 | early stopping |
 | Transformer | 2000 | 0.222 | 4.11 | 1100 | 0.222 | 4.11 | 1100 | early stopping |
+
+## Experiment 11
+
+Generated by `experiments/analysis_exp11.py` from `experiments/results/exp11/`.
+
+Machine: AMD Ryzen 7 5825U with Radeon Graphics, 16 logical CPUs, 15.0 GB visible RAM; Python 3.12.3, numpy 2.5.4; Linux-7.0.0-44-generic-x86_64-with-glibc2.39; 1 thread for every method; limits 30 min and 4 GB per run; Syn2Pre checksums ok: True.
+
+### Exp. 11 — Part 1: controlled check (repeated bits; accuracy on the first bit of each pair)
+**N = 250 training windows** (mean of 3 seeds, range in brackets when the seeds differ)
+
+| method | (i) all offsets: A | (i) B | (i) C | (ii) aligned: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, soft attention | 50.3 % (49.6 %–51.2 %) | 95.8 % (87.3 %–100.0 %) | 50.1 % (50.0 %–50.1 %) | 49.5 % (48.8 %–50.1 %) | 100.0 % | 49.4 % (48.8 %–49.7 %) |
+| LF3, exact-match | 50.3 % (49.6 %–51.2 %) | 87.7 % (87.3 %–88.1 %) | 50.1 % (50.0 %–50.1 %) | 49.0 % (48.2 %–50.1 %) | 100.0 % | 49.4 % (48.8 %–49.7 %) |
+| LF3, top-1 | 49.8 % (48.9 %–50.8 %) | 87.5 % (75.3 %–100.0 %) | 49.6 % (48.9 %–50.0 %) | 49.4 % (48.2 %–50.9 %) | 100.0 % | 50.0 % (49.6 %–50.2 %) |
+| LF3, no attention | 49.7 % (48.9 %–50.2 %) | 49.7 % (48.9 %–50.2 %) | 49.7 % (48.9 %–50.2 %) | 49.8 % (48.8 %–50.3 %) | 49.8 % (48.8 %–50.3 %) | 49.8 % (48.8 %–50.3 %) |
+| 1-nearest neighbour | 50.3 % (49.6 %–51.2 %) | 87.7 % (87.3 %–88.1 %) | 50.1 % (50.0 %–50.1 %) | 49.3 % (48.8 %–50.1 %) | 100.0 % | 49.4 % (48.8 %–49.7 %) |
+| copy the next bit (B only) | – | 100.0 % | – | – | 100.0 % | – |
+
+**N = 500 training windows** (mean of 3 seeds, range in brackets when the seeds differ)
+
+| method | (i) all offsets: A | (i) B | (i) C | (ii) aligned: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, soft attention | 50.3 % (49.7 %–51.3 %) | 87.6 % (87.4 %–88.0 %) | 50.0 % (49.7 %–50.2 %) | 49.3 % (48.6 %–50.4 %) | 100.0 % | 49.5 % (49.1 %–50.0 %) |
+| LF3, exact-match | 50.3 % (49.8 %–50.9 %) | 87.6 % (87.4 %–88.0 %) | 50.0 % (49.7 %–50.2 %) | 49.3 % (48.6 %–50.4 %) | 100.0 % | 49.5 % (49.1 %–50.0 %) |
+| LF3, top-1 | 50.1 % (48.8 %–51.7 %) | 87.6 % (75.4 %–100.0 %) | 49.6 % (48.8 %–50.2 %) | 50.0 % (49.6 %–50.8 %) | 100.0 % | 49.5 % (49.1 %–50.0 %) |
+| LF3, no attention | 49.8 % (48.8 %–50.3 %) | 49.8 % (48.8 %–50.3 %) | 49.8 % (48.8 %–50.3 %) | 49.6 % (49.4 %–50.0 %) | 49.6 % (49.4 %–50.0 %) | 49.6 % (49.4 %–50.0 %) |
+| 1-nearest neighbour | 50.5 % (50.0 %–50.9 %) | 87.6 % (87.4 %–88.0 %) | 50.0 % (49.7 %–50.2 %) | 49.2 % (48.6 %–50.0 %) | 100.0 % | 49.5 % (49.1 %–50.0 %) |
+| copy the next bit (B only) | – | 100.0 % | – | – | 100.0 % | – |
+
+**N = 1000 training windows** (mean of 3 seeds, range in brackets when the seeds differ)
+
+| method | (i) all offsets: A | (i) B | (i) C | (ii) aligned: A | (ii) B | (ii) C |
+|---|---|---|---|---|---|---|
+| LF3, soft attention | 50.8 % (50.0 %–51.4 %) | 87.6 % (87.2 %–88.0 %) | 50.5 % (50.0 %–50.9 %) | 50.7 % (48.4 %–52.8 %) | 100.0 % | 49.2 % (48.4 %–50.2 %) |
+| LF3, exact-match | 51.0 % (50.0 %–52.2 %) | 87.7 % (87.2 %–88.0 %) | 50.5 % (50.0 %–50.9 %) | 49.3 % (48.4 %–51.0 %) | 100.0 % | 49.7 % (48.4 %–50.7 %) |
+| LF3, top-1 | 51.1 % (50.8 %–51.4 %) | 91.6 % (87.2 %–100.0 %) | 50.5 % (50.0 %–50.9 %) | 50.4 % (49.1 %–51.6 %) | 100.0 % | 49.6 % (48.4 %–50.3 %) |
+| LF3, no attention | 49.6 % (49.5 %–50.0 %) | 49.6 % (49.5 %–50.0 %) | 49.6 % (49.5 %–50.0 %) | 49.6 % (48.4 %–50.3 %) | 49.6 % (48.4 %–50.3 %) | 49.6 % (48.4 %–50.3 %) |
+| 1-nearest neighbour | 50.9 % (50.0 %–51.8 %) | 87.7 % (87.2 %–88.0 %) | 50.5 % (50.0 %–50.9 %) | 49.3 % (48.4 %–51.0 %) | 100.0 % | 49.5 % (48.4 %–50.2 %) |
+| copy the next bit (B only) | – | 100.0 % | – | – | 100.0 % | – |
+
+Frozen state: 18 of 18 LF3 checkpoints unchanged after answering A, B and C (436,320 queries; only the two work counters advanced, by exactly one per query). Fast engine on the same queries: largest difference from the original 2.8e-16.
+### Exp. 11 — Part 2: hourly household electricity demand
+**Test MAE in kW at N = 1000 training windows** (1410 test targets, March–April 2010; lower is better; in brackets the setting chosen on validation)
+
+| method | A forecast (−4…−1) | B gap (−2,−1,+1,+2) | C short forecast (−2,−1) |
+|---|---|---|---|
+| last value / linear interp. | 0.389 | 0.300 | 0.389 |
+| 1-nearest neighbour | 0.564 | 0.408 | 0.552 |
+| k-nearest neighbours | 0.418 (k = 20) | 0.302 (k = 20) | 0.403 (k = 50) |
+| ridge regression | 0.419 (α = 0.001) | 0.302 (α = 10) | 0.413 (α = 0.001) |
+| LF3, soft attention | 0.493 | 0.346 | 0.470 |
+| LF3, top-1 | 0.570 | 0.409 | 0.552 |
+| LF3, no attention | 0.668 | 0.668 | 0.668 |
+| LF3 (readout chosen on validation) | 0.493 (soft) | 0.346 (soft) | 0.470 (soft) |
+
+**Test MAE (kW) as the training set grows: LF3 / 1-NN / best reference method**
+
+| N | A | B | C |
+|---|---|---|---|
+| 250 | 0.500 / 0.566 / 0.389 (rule) | 0.333 / 0.368 / 0.300 (rule) | 0.487 / 0.548 / 0.389 (rule) |
+| 500 | 0.489 / 0.558 / 0.389 (rule) | 0.346 / 0.405 / 0.300 (rule) | 0.484 / 0.573 / 0.389 (rule) |
+| 1,000 | 0.493 / 0.564 / 0.389 (rule) | 0.346 / 0.408 / 0.300 (rule) | 0.470 / 0.552 / 0.389 (rule) |
+| 2,000 | 0.489 / 0.574 / 0.389 (rule) | 0.341 / 0.400 / 0.295 (k-NN) | 0.505 / 0.596 / 0.389 (rule) |
+| 4,000 | 0.453 / 0.540 / 0.389 (ridge) | 0.334 / 0.392 / 0.287 (k-NN) | 0.469 / 0.559 / 0.387 (k-NN) |
+| 8,000 | 0.442 / 0.521 / 0.389 (rule) | 0.324 / 0.378 / 0.288 (k-NN) | 0.463 / 0.547 / 0.386 (k-NN) |
+
+**What the second side adds: MAE difference in kW (negative = B better), 95 % block-bootstrap CI**
+
+| N | LF3: B − C | LF3: B − A | 1-NN: B − C | 1-NN: B − A | ridge: B − C | ridge: B − A |
+|---|---|---|---|---|---|---|
+| 250 | **-0.154 [-0.175, -0.134]** | **-0.167 [-0.186, -0.145]** | **-0.180 [-0.207, -0.154]** | **-0.198 [-0.226, -0.171]** | **-0.114 [-0.123, -0.104]** | **-0.122 [-0.133, -0.110]** |
+| 500 | **-0.138 [-0.168, -0.116]** | **-0.143 [-0.165, -0.123]** | **-0.168 [-0.202, -0.139]** | **-0.153 [-0.180, -0.126]** | **-0.109 [-0.120, -0.098]** | **-0.114 [-0.126, -0.102]** |
+| 1,000 | **-0.124 [-0.149, -0.101]** | **-0.147 [-0.169, -0.121]** | **-0.144 [-0.175, -0.115]** | **-0.156 [-0.182, -0.124]** | **-0.111 [-0.122, -0.100]** | **-0.118 [-0.130, -0.106]** |
+| 2,000 | **-0.164 [-0.190, -0.141]** | **-0.148 [-0.173, -0.124]** | **-0.196 [-0.228, -0.169]** | **-0.174 [-0.204, -0.144]** | **-0.107 [-0.118, -0.097]** | **-0.111 [-0.123, -0.099]** |
+| 4,000 | **-0.135 [-0.160, -0.115]** | **-0.119 [-0.140, -0.101]** | **-0.167 [-0.202, -0.139]** | **-0.148 [-0.175, -0.124]** | **-0.091 [-0.102, -0.083]** | **-0.091 [-0.100, -0.082]** |
+| 8,000 | **-0.138 [-0.161, -0.119]** | **-0.118 [-0.139, -0.096]** | **-0.168 [-0.200, -0.140]** | **-0.143 [-0.176, -0.111]** | **-0.095 [-0.105, -0.085]** | **-0.094 [-0.104, -0.084]** |
+
+**LF3 (readout chosen on validation) minus each reference method: MAE difference in kW (negative = LF3 better)**
+
+| N | mask | − last value / interp. | − 1-NN | − k-NN | − ridge |
+|---|---|---|---|---|---|
+| 250 | A | **+0.110 [+0.087, +0.130]** | **-0.066 [-0.080, -0.055]** | **+0.054 [+0.035, +0.072]** | **+0.076 [+0.054, +0.095]** |
+| 250 | B | **+0.033 [+0.020, +0.046]** | **-0.035 [-0.046, -0.025]** | **+0.018 [+0.005, +0.030]** | **+0.031 [+0.017, +0.043]** |
+| 250 | C | **+0.097 [+0.075, +0.118]** | **-0.062 [-0.075, -0.048]** | **+0.076 [+0.058, +0.094]** | **+0.071 [+0.050, +0.092]** |
+| 500 | A | **+0.100 [+0.077, +0.121]** | **-0.069 [-0.081, -0.057]** | **+0.063 [+0.042, +0.083]** | **+0.074 [+0.052, +0.096]** |
+| 500 | B | **+0.046 [+0.032, +0.059]** | **-0.060 [-0.072, -0.049]** | **+0.035 [+0.023, +0.046]** | **+0.045 [+0.031, +0.058]** |
+| 500 | C | **+0.095 [+0.069, +0.123]** | **-0.089 [-0.106, -0.073]** | **+0.085 [+0.064, +0.107]** | **+0.074 [+0.053, +0.099]** |
+| 1,000 | A | **+0.104 [+0.076, +0.127]** | **-0.072 [-0.086, -0.056]** | **+0.075 [+0.055, +0.091]** | **+0.073 [+0.050, +0.092]** |
+| 1,000 | B | **+0.046 [+0.030, +0.062]** | **-0.062 [-0.073, -0.052]** | **+0.043 [+0.030, +0.059]** | **+0.044 [+0.028, +0.061]** |
+| 1,000 | C | **+0.080 [+0.060, +0.103]** | **-0.082 [-0.097, -0.068]** | **+0.067 [+0.051, +0.086]** | **+0.057 [+0.039, +0.078]** |
+| 2,000 | A | **+0.100 [+0.074, +0.126]** | **-0.084 [-0.101, -0.069]** | **+0.078 [+0.058, +0.098]** | **+0.078 [+0.058, +0.098]** |
+| 2,000 | B | **+0.042 [+0.024, +0.059]** | **-0.059 [-0.070, -0.048]** | **+0.046 [+0.032, +0.060]** | **+0.041 [+0.023, +0.058]** |
+| 2,000 | C | **+0.116 [+0.095, +0.140]** | **-0.091 [-0.104, -0.079]** | **+0.103 [+0.088, +0.120]** | **+0.097 [+0.078, +0.118]** |
+| 4,000 | A | **+0.063 [+0.045, +0.083]** | **-0.087 [-0.102, -0.072]** | **+0.057 [+0.043, +0.073]** | **+0.064 [+0.048, +0.080]** |
+| 4,000 | B | **+0.034 [+0.017, +0.049]** | **-0.058 [-0.072, -0.046]** | **+0.047 [+0.033, +0.061]** | **+0.035 [+0.018, +0.050]** |
+| 4,000 | C | **+0.080 [+0.062, +0.100]** | **-0.090 [-0.108, -0.076]** | **+0.082 [+0.068, +0.100]** | **+0.079 [+0.063, +0.097]** |
+| 8,000 | A | **+0.053 [+0.033, +0.073]** | **-0.079 [-0.094, -0.064]** | **+0.048 [+0.032, +0.063]** | **+0.049 [+0.032, +0.067]** |
+| 8,000 | B | **+0.024 [+0.010, +0.039]** | **-0.054 [-0.065, -0.043]** | **+0.037 [+0.023, +0.051]** | **+0.025 [+0.010, +0.040]** |
+| 8,000 | C | **+0.073 [+0.056, +0.092]** | **-0.084 [-0.100, -0.071]** | **+0.076 [+0.062, +0.093]** | **+0.069 [+0.054, +0.086]** |
+
+**Cost on the laptop (1 thread, fresh process per run; query times for mask B)**
+
+| N | method | data prep (s) | fitting / education (s) | query median / p95 (ms) | peak RAM (MB) | stored model (KB) |
+|---|---|---|---|---|---|---|
+| 250 | last value / linear interp. | 0.09 | 0 | 0.0003 / 0.0004 | 49 | 0.0 |
+| 250 | 1-nearest neighbour | 0.09 | 0.000 | 0.0128 / 0.0168 | 50 | 13.7 |
+| 250 | ridge regression | 0.09 | 0.000 | 0.0025 / 0.0025 | 49 | 0.1 |
+| 250 | LF3, soft attention | 0.09 | 0.213 | 0.3571 / 0.3965 | 49 | 40.3 |
+| 250 | LF3, soft attention, fast engine | 0.09 | 0.056 | 0.0902 / 0.1075 | 49 | 40.3 |
+| 500 | last value / linear interp. | 0.09 | 0 | 0.0004 / 0.0004 | 50 | 0.0 |
+| 500 | 1-nearest neighbour | 0.09 | 0.000 | 0.0148 / 0.0199 | 49 | 27.3 |
+| 500 | ridge regression | 0.09 | 0.000 | 0.0025 / 0.0026 | 49 | 0.1 |
+| 500 | LF3, soft attention | 0.09 | 0.548 | 0.4765 / 0.5318 | 50 | 79.8 |
+| 500 | LF3, soft attention, fast engine | 0.09 | 0.127 | 0.1067 / 0.1318 | 50 | 79.8 |
+| 1,000 | last value / linear interp. | 0.09 | 0 | 0.0004 / 0.0004 | 50 | 0.0 |
+| 1,000 | 1-nearest neighbour | 0.09 | 0.000 | 0.0181 / 0.0246 | 50 | 54.7 |
+| 1,000 | ridge regression | 0.09 | 0.000 | 0.0025 / 0.0026 | 49 | 0.1 |
+| 1,000 | LF3, soft attention | 0.09 | 1.607 | 0.7300 / 0.7730 | 49 | 158.9 |
+| 1,000 | LF3, soft attention, fast engine | 0.09 | 0.316 | 0.1415 / 0.1608 | 49 | 158.9 |
+| 2,000 | last value / linear interp. | 0.09 | 0 | 0.0004 / 0.0004 | 50 | 0.0 |
+| 2,000 | 1-nearest neighbour | 0.09 | 0.000 | 0.0249 / 0.0315 | 49 | 109.4 |
+| 2,000 | ridge regression | 0.09 | 0.000 | 0.0025 / 0.0025 | 49 | 0.1 |
+| 2,000 | LF3, soft attention | 0.09 | 5.191 | 1.2017 / 1.2896 | 49 | 320.0 |
+| 2,000 | LF3, soft attention, fast engine | 0.09 | 0.881 | 0.2103 / 0.2381 | 49 | 320.0 |
+| 4,000 | last value / linear interp. | 0.09 | 0 | 0.0003 / 0.0004 | 50 | 0.0 |
+| 4,000 | 1-nearest neighbour | 0.09 | 0.000 | 0.0381 / 0.0475 | 49 | 218.8 |
+| 4,000 | ridge regression | 0.09 | 0.000 | 0.0024 / 0.0025 | 49 | 0.1 |
+| 4,000 | LF3, soft attention | 0.09 | 18.614 | 5.3077 / 5.5512 | 49 | 642.3 |
+| 4,000 | LF3, soft attention, fast engine | 0.09 | 2.669 | 0.3390 / 0.3718 | 49 | 642.3 |
+| 8,000 | last value / linear interp. | 0.10 | 0 | 0.0003 / 0.0004 | 49 | 0.0 |
+| 8,000 | 1-nearest neighbour | 0.09 | 0.000 | 0.0578 / 0.0736 | 50 | 437.5 |
+| 8,000 | ridge regression | 0.09 | 0.000 | 0.0024 / 0.0025 | 49 | 0.1 |
+| 8,000 | LF3, soft attention | 0.09 | 75.778 | 4.9554 / 5.2265 | 52 | 1286.6 |
+| 8,000 | LF3, soft attention, fast engine | 0.09 | 9.021 | 0.5832 / 0.6423 | 52 | 1286.6 |
+
+**Same queries, implementation changed: original LF3 → our fast engine; and the frozen-state check**
+
+| N | education s | query ms (median, soft, mean of A/B/C) | max |answer difference| (kW) | same unanswered | state unchanged | queries answered |
+|---|---|---|---|---|---|---|
+| 250 | 0.21 → 0.056 (×3.8) | 0.353 → 0.088 (×4.0) | 0.0e+00 | yes | yes | 24,768 |
+| 500 | 0.55 → 0.127 (×4.3) | 0.472 → 0.104 (×4.5) | 0.0e+00 | yes | yes | 24,768 |
+| 1,000 | 1.61 → 0.316 (×5.1) | 0.715 → 0.136 (×5.2) | 0.0e+00 | yes | yes | 24,768 |
+| 2,000 | 5.19 → 0.881 (×5.9) | 1.182 → 0.199 (×5.9) | 0.0e+00 | yes | yes | 24,768 |
+| 4,000 | 18.61 → 2.669 (×7.0) | 3.150 → 0.315 (×10.0) | 0.0e+00 | yes | yes | 24,768 |
+| 8,000 | 75.78 → 9.021 (×8.4) | 4.227 → 0.586 (×7.2) | 0.0e+00 | yes | yes | 24,768 |
+
+No run reached the declared limits (30 min, 4 GB).
+### Exp. 11 — A query where LF3 and 1-NN disagree (N = 1000, mask B)
+Target hour 2010-03-14 12:00 (mask B: LF3 sees only the values at offsets −2, −1, +1, +2). True value 1.78 kW; LF3 says 2.48 kW, 1-NN says 3.81 kW.
+
+| window (offsets −4 … +2, kW; bold = visible) | role |
+|---|---|
+| 0.33 · 0.87 · **1.15** · **1.03** · 1.78 · **1.76** · **1.03** | test query (true window) |
+| 0.54 · 0.83 · **0.91** · **1.05** · 3.81 · **1.86** · **0.65** | 1-NN: the single closest training window; it answers its own value at t |
+| 0.54 · 0.83 · **0.91** · **1.05** · 3.81 · **1.86** · **0.65** | LF3 witness, attention weight 0.36 |
+| 1.58 · 1.37 · **0.81** · **0.82** · 2.08 · **1.65** · **0.75** | LF3 witness, attention weight 0.25 |
+| 0.31 · 0.33 · **0.91** · **1.05** · 1.22 · **1.44** · **1.45** | LF3 witness, attention weight 0.08 |
+
+The three heaviest witnesses carry 69.2 % of LF3’s attention; its answer is the attention-weighted mean of all stored windows at t, so one unusual neighbour cannot decide it alone.

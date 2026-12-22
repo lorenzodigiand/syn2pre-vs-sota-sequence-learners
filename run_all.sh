@@ -47,6 +47,7 @@ run attention       exp_attention.py      # 144 jobs on 15 worker processes (~2.
 run latency         exp_latency.py        # run on an otherwise idle machine (~30 min)
 run b2mix           exp10_b2mix.py        # Exp. 10: B2 mixed with B1 (~1 h)
 run neural_text     exp9_neural_text.py   # Exp. 9: neural text baselines without the time cap (~3 h)
+run exp11           exp11_two_sided.py all # Exp. 11 (feedback): what the second side adds; data/household_hourly.csv (~10 min, run on an idle machine)
 
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py
@@ -57,7 +58,12 @@ run plots           plots.py
   FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
 run audit           audit_report.py
 (cd experiments && "$PY" -W ignore analysis_b2mix.py > logs/analysis_b2mix.log 2>&1 && LANG_REPORT=it "$PY" -W ignore analysis_b2mix.py >> logs/analysis_b2mix.log 2>&1) && echo "results_extra[_it].md"
-run audit_attention audit_attention.py   # Parts 4-5 tables and claims, and the Italian report against the English one
+(cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py > logs/analysis_exp11_$L.log 2>&1;
+  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py >> logs/analysis_exp11_$L.log 2>&1; done) && echo "Exp. 11 figures and results_exp11[_it].md"
+run audit_attention audit_attention.py   # Parts 4-5 and Exp. 11 tables and claims, and the Italian report against the English one
 bash report_build/build.sh
 bash report_build/build.sh it
+# 3. offline PDFs of the four slide decks (headless Firefox)
+for D in "en_short Presentation_short_en.pdf" "it_short Presentazione_breve_it.pdf" "en_long Presentation_full_en.pdf" "it_long Presentazione_completa_it.pdf"; do
+  python3 slides_src/export_pdf.py $D > /dev/null; done && echo "slide PDFs rebuilt"
 echo "done: REPORT.pdf, REPORT_it.pdf"

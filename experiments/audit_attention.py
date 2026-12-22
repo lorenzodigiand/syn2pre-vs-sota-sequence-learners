@@ -218,7 +218,67 @@ def extra():
         check('claim ' + name, shown, val)
 
 
+def exp11():
+    """Section 3.11 (Experiment 11): every table and prose number against results/exp11 via analysis_exp11."""
+    import analysis_exp11 as A
+    sec = EN.split('## 3.11 Experiment 11')[1].split('# Part 4 —')[0]
+    M = {N: A.methods(N)[0] for N in A.NS}; y, _ = A.truth()
+    # bits table, N = 1000
+    lab = {'LF3, soft attention': ('lf3', 'soft'), 'LF3, exact-match': ('lf3', 'hard'), 'LF3, top-1': ('lf3', 'top1'),
+           'LF3, no attention': ('lf3', 'none'), '1-nearest neighbour': ('knn', None), 'copy the next bit (B only)': ('rules', 'copy')}
+    for r in table_after(sec, 'method (N = 1000'):
+        m, c = lab[r[0]]
+        for cell, (task, mk) in zip(r[1:], [(t, k) for t in ('bits', 'bits_al') for k in 'ABC']):
+            if cell == '–': continue
+            a = A.bits_acc(task, 1000, m, c, mk); check(f'3.11 bits {r[0]} {task} {mk}', shown_nums(cell)[0], 100 * np.mean(a))
+    # MAE table, N = 1000
+    key = {'last value (A, C) / linear interpolation (B)': 'rule', '1-nearest neighbour': 'nn1', 'k-nearest neighbours (k chosen on validation)': 'knn',
+           'ridge regression (penalty chosen on validation)': 'ridge', 'LF3, soft attention (chosen on validation)': 'lf3', 'LF3, top-1': 'lf3_top1', 'LF3, no attention': 'lf3_none'}
+    for r in table_after(sec, 'test MAE in kW, N = 1000'):
+        for cell, mk in zip(r[1:], 'ABC'): check(f'3.11 MAE {r[0]} {mk}', shown_nums(cell)[0], M[1000][(key[r[0]], mk)]['test'])
+    # cost table, N = 1000, mask B
+    ck = {'last value / interpolation': 'rule', '1-nearest neighbour': 'nn1', 'ridge regression': 'ridge', 'LF3, original code': 'lf3_soft', 'LF3, our faster engine': 'fast_soft'}
+    for r in table_after(sec, 'N = 1000, mask B'):
+        v = M[1000][(ck[r[0]], 'B')]
+        check(f'3.11 cost {r[0]} prep', shown_nums(r[1])[0], v['prep'])
+        if not r[2].startswith(('–', '<')): check(f'3.11 cost {r[0]} fit', shown_nums(r[2])[0], v['fit'])
+        q = shown_nums(r[3]); check(f'3.11 cost {r[0]} med', q[0], v['med']); check(f'3.11 cost {r[0]} p95', q[1], v['p95'])
+        check(f'3.11 cost {r[0]} ram', shown_nums(r[4])[0], v['rss'])
+        if r[5] != '–': check(f'3.11 cost {r[0]} size', shown_nums(r[5])[0], v['size'] / 1024)
+    # prose claims
+    d = lambda N, n, a, b: A.boot(M[N][(n, a)]['pred'], M[N][(n, b)]['pred'], y)
+    bc, ba = d(1000, 'lf3', 'B', 'C'), d(1000, 'lf3', 'B', 'A')
+    rng = lambda vals: (min(vals), max(vals))
+    lf3_bc = rng([d(N, 'lf3', 'B', 'C')[0] for N in A.NS]); lf3_ba = rng([d(N, 'lf3', 'B', 'A')[0] for N in A.NS])
+    nn = rng([d(N, 'nn1', 'B', o)[0] for N in A.NS for o in 'AC']); rd = rng([d(N, 'ridge', 'B', o)[0] for N in A.NS for o in 'AC'])
+    vs_nn = rng([-A.boot(M[N][('lf3', mk)]['pred'], M[N][('nn1', mk)]['pred'], y)[0] for N in A.NS for mk in 'ABC'])
+    vs_ref = rng([A.boot(M[N][('lf3', mk)]['pred'], M[N][(n, mk)]['pred'], y)[0] for N in A.NS for mk in 'ABC' for n in ('rule', 'knn', 'ridge')])
+    L = {N: A.load('elec', N, 0, 'lf3') for N in A.NS}
+    fit_x = rng([L[N]['fit_s'] / L[N]['fast_fit_s'] for N in A.NS])
+    q_x = rng([np.mean([L[N]['res'][f'lf3|{m}|soft']['lat_med_ms'] for m in 'ABC']) / np.mean([L[N]['res'][f'fast|{m}|soft']['lat_med_ms'] for m in 'ABC']) for N in A.NS])
+    fz = [A.load(t, N, s, 'lf3') for t in ('bits', 'bits_al') for N in A.E.SIZES for s in range(3)]
+    claims11 = [('B−C', '−0.124', bc[0]), ('B−C lo', '−0.149', bc[1]), ('B−C hi', '−0.101', bc[2]), ('B−A', '−0.147', ba[0]), ('B−A lo', '−0.169', ba[1]),
+                ('B−A hi', '−0.121', ba[2]), ('B vs C %', '26', 100 * (1 - M[1000][('lf3', 'B')]['test'] / M[1000][('lf3', 'C')]['test'])),
+                ('B vs A %', '30', 100 * (1 - M[1000][('lf3', 'B')]['test'] / M[1000][('lf3', 'A')]['test'])),
+                ('LF3 B−C range lo', '-0.16', lf3_bc[0]), ('LF3 B−C range hi', '-0.12', lf3_bc[1]), ('LF3 B−A range lo', '-0.17', lf3_ba[0]), ('LF3 B−A range hi', '-0.12', lf3_ba[1]),
+                ('1-NN range lo', '-0.20', nn[0]), ('1-NN range hi', '-0.14', nn[1]), ('ridge range lo', '-0.12', rd[0]), ('ridge range hi', '-0.09', rd[1]),
+                ('LF3 better than 1-NN lo', '0.035', vs_nn[0]), ('LF3 better than 1-NN hi', '0.091', vs_nn[1]),
+                ('LF3 worse than refs lo', '0.018', vs_ref[0]), ('LF3 worse than refs hi', '0.116', vs_ref[1]),
+                ('N=8000 LF3 A', '0.442', M[8000][('lf3', 'A')]['test']), ('N=8000 LF3 B', '0.324', M[8000][('lf3', 'B')]['test']), ('N=8000 LF3 C', '0.463', M[8000][('lf3', 'C')]['test']),
+                ('N=8000 rule C', '0.389', M[8000][('rule', 'C')]['test']), ('N=8000 education s', '76', L[8000]['fit_s']), ('N=8000 query ms', '5.0', M[8000][('lf3_soft', 'B')]['med']),
+                ('N=8000 state MB', '1.3', L[8000]['model_bytes'] / 2 ** 20), ('fit speed-up lo', '3.8', fit_x[0]), ('fit speed-up hi', '8.4', fit_x[1]),
+                ('query speed-up lo', '4', q_x[0]), ('query speed-up hi', '10', q_x[1]), ('bits queries', '436320', sum(r['queries_answered'] for r in fz)),
+                ('elec queries', '24768', L[1000]['queries_answered']), ('test targets', '1410', len(y)),
+                ('frozen bits', '18', sum(r['frozen_ok'] for r in fz)), ('frozen elec', '6', sum(L[N]['frozen_ok'] for N in A.NS))]
+    for name, shown, val in claims11: check('3.11 ' + name, shown.replace('−', '-'), val)
+    for token in ('436,320 queries', '24,768 queries', '−0.124 [−0.149, −0.101]', '−0.147 [−0.169, −0.121]', '0.035–0.091 kW', '0.018–0.116 kW',
+                  '0.442 / 0.324 / 0.463', '3.8–8.4×', '1.78 kW', '2.48 kW', '3.81 kW', '69 %'):
+        CHECKED[0] += 1
+        if token not in sec: ISSUES.append(f'3.11 prose: "{token}" not found')
+    if not all(L[N]['fast_maxdiff'] == 0 for N in A.NS): ISSUES.append('3.11: fast engine answers not identical')
+
+
 if __name__ == '__main__':
-    part4_5(); claims(); extra(); italian()
+    part4_5(); claims(); extra(); exp11(); italian()
     print(f'{CHECKED[0]} numbers / tables / sections checked, {len(ISSUES)} to review')
     for i in ISSUES: print(' -', i)

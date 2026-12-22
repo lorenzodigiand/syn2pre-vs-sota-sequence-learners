@@ -313,6 +313,16 @@ class FastReal:
         if cond == 'top1': return self.Y[int(a.argmax()), self.m:].copy()
         return (a @ self.Y[:self.n])[self.m:]
 
+    def query_row(self, row, cond='soft'):
+        """Exp. 11: any partial observation of the whole window (None = missing), frozen (no B2).
+        Returns the completed window, as the reference's obs.query(...)['completed']."""
+        x = np.array([0. if v is None else float(v) for v in row]); mask = np.array([v is not None for v in row])
+        if cond == 'none': mask[:] = False
+        a = self._execute(x, mask, cond == 'hard', False)
+        if not a.sum(): return None
+        if cond == 'top1': return self.Y[int(a.argmax())].copy()
+        return a @ self.Y[:self.n]
+
     def commit(self, w, y, hard=False):
         x = np.r_[np.ravel(w), np.ravel(y)]; a = self._execute(x, np.ones(self.d, bool), hard, True)
         if not a.sum(): self.reset(); return
