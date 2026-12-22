@@ -1,4 +1,4 @@
-# Experiments — Syn²Pre vs state-of-the-art sequence learners
+# Experiments — Syn²Pre against strong reference sequence learners
 
 Code behind every number, figure and table of [`../REPORT.md`](../REPORT.md) / `REPORT.pdf` (Italian: [`../REPORT_it.md`](../REPORT_it.md) / `REPORT_it.pdf`).
 The Syn²Pre distribution in `../Syn2Pre_Core3_LF3/` is **never modified**: it is imported from its folder,

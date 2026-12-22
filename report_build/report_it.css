@@ -1,2 +1,2 @@
-@page { @top-right { content: "Syn²Pre e lo stato dell’arte nelle sequenze"; } }
+@page { @top-right { content: "Syn²Pre e i metodi di riferimento per le sequenze"; } }
 nav#TOC::before { content: "Indice"; }

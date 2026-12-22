@@ -1,4 +1,4 @@
-# Syn²Pre vs state-of-the-art sequence learners
+# Syn²Pre against strong reference sequence learners
 
 Advanced Machine Learning — course project, Lorenzo Di Giandomenico, December 2026.
 
