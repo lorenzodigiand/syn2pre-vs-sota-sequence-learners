@@ -7,12 +7,12 @@
 <li>Small symbolic data sets, especially deterministic and non-smooth rules</li>
 <li>Learning online, usable after a few hundred observations</li>
 <li>Answers that must trace back to the stored data</li>
-<li>Questions in any direction, with no retraining</li>
+<li>Questions in any direction, with no retraining: one frozen state answers past-only and two-sided queries</li>
 <li>Laptops: no GPU, 15 MB, sub-millisecond answers; soft attention, B2 off or mixed in</li>
 </ul></div>
 <div class="card" style="--i:1;padding:48px;gap:28px"><p class="tag" style="color:#4A5568">Avoid it for</p>
 <ul class="list roomy">
-<li>Continuous signals: reservoir computing and GPs are far more accurate</li>
+<li>Continuous signals: reservoir computing and GPs are far more accurate; on real electricity demand, last value, k-NN and ridge</li>
 <li>Large, high-entropy data: n-grams and LSTMs stay more accurate</li>
 <li>Dependencies longer than its window, or unseen lengths</li>
 <li>Calibrated probabilities out of the box</li>

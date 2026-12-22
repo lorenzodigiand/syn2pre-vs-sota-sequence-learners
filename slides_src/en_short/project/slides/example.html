@@ -1,0 +1,7 @@
+<section id="example" class="page alt" data-transition="fade">
+<p class="eyebrow">Filling a gap · one hour up close</p>
+<h2>Copy one window, or average a few?</h2>
+<div class="fig" style="--i:0;height:600px;position:relative"><img src="/_blob/2ae747ee96a9e78d75c17f513e4a36aa" alt="Line chart of one test window, 14 March 2010 at noon. Black dots: the four visible hours t−2, t−1, t+1, t+2, between 1.0 and 1.8 kW. Orange dashed line: the closest training window, which had a 3.81 kW spike at the hidden hour. At the hidden hour: true value 1.78 kW (star), 1-NN 3.81 kW (orange diamond), LF3 2.48 kW (blue dot)." style="width:1616px;height:600px;object-fit:contain"></div>
+<p class="take"><b>1-NN</b> copies the single closest window, which happened to have a spike: 3.81 kW. <b>LF3</b> weights that window most (0.36) but also averages others: 2.48 kW. True value: 1.78 kW.</p>
+<aside>Here is one hour up close, so you can see what the methods actually do. Both can see only the four black dots: two hours before and two after. The nearest-neighbour method finds the single most similar day in its memory, and simply copies what happened then; by bad luck, that day had a spike, so it answers almost four kilowatts. Syn²Pre gives that same window the largest weight, but it also averages in several other similar windows, so one unusual day cannot decide alone: it answers two and a half, much closer to the true one point eight. And that also explains why simple averaging methods do even better: they average more widely still.</aside>
+</section>
