@@ -35,7 +35,7 @@ Finally, following the project feedback, a focused experiment asks what the seco
 | 5 | ablation of the learned contrasts ψ | no measurable effect | — | ψ can be removed |
 | 6 | filling a gap anywhere in a window | 82–86 %, with no retraining | masked models / KN + Bayes rule: 85–88 % | convenience, not an advantage |
 | E | efficiency on the laptop CPU | same answers 3–80× faster; full corpus in 2.1 h; 0.03–0.8 ms per prediction; 15 MB | Kneser–Ney 0.09 ms, LSTM 0.4 ms / 290 MB, Transformer 3.9 ms / 590 MB | **feasible and light** |
-| 11 | what the second side adds (feedback experiment): masks A (past), B (both sides), C (short past) on the same target | bits: 100 % on B once the pair alignment is unambiguous; electricity: B lowers LF3's error by 26–30 % at N = 1000; one frozen state answers all masks | last value / linear interpolation, k-NN, ridge: 0.300 kW on B against LF3's 0.346 | **the second side helps every method; LF3 beats 1-NN, not the simple rules** |
+| 11 | what the second side adds (feedback experiment): masks A (past), B (both sides), C (short past) on the same target | bits: 100 % on B once the pair alignment is unambiguous; electricity: B lowers LF3's error by 26–30 % at N = 1000; one frozen state answers all masks; unchanged when validation chooses the window | last value / linear interpolation, k-NN, ridge: 0.300 kW on B against LF3's 0.346 | **the second side helps every method; LF3 beats 1-NN, not the simple rules** |
 | F | fixing B2: mixing it with B1 instead of replacing B1 (Exp. 10) | parity: 15–26 points above the original B2, back to the B2-off level; noisy Mackey–Glass: 10–22 % lower error than B2 off | — | **B2 can be fixed with one line** |
 
 **When to use Syn²Pre.** Small symbolic data sets, especially deterministic rules and non-smooth ones such as parity, where a few hundred observations must be used immediately and every answer must be traceable. Use soft attention with B2 off. It needs no training loop and no tuning, runs comfortably on a laptop CPU, and one learned relation answers questions in any direction.
@@ -766,7 +766,28 @@ Peak memory is about 50 MB for every method, of which 31 MB is the Python interp
 
 Averaging over several near neighbours protects LF3 against one unusual window. The same averaging, done more widely, is what makes k-NN and ridge better still.
 
-**Answer to the feedback's questions.** At a fixed laptop budget (one thread, about 50 MB, under 1 ms per query), access to both sides of the gap lowers LF3's error by about a quarter to a third, much more than two extra past observations. A single frozen LF3 state answers forward and two-sided queries alike, verified leaf by leaf. On this real sequence, however, simple reference methods are more accurate than LF3 at every size we tried. The second side's benefit is a property of the data that every method exploits, not an advantage specific to LF3.
+**Choosing the window on validation (amendment).** The feedback asks that validation alone choose the window size, and the run above fixed it at 7 positions. An amendment to the plan, written before it was run, adds one window parameter h, the number of visible hours, and keeps the three comparisons intact:
+
+- A sees the h hours before t;
+- B sees h/2 hours before and h/2 after (the same count as A);
+- C sees the h/2 hours before (the same past as B).
+
+h = 4 is the design above. The grid is h ∈ {2, 4, 6, 8, 12, 24}, with the same 1,320 test targets for every h: the test hours that have complete data from t−24 to t+12. At h = 4 the new code reproduces the first run's answers exactly. Every method, and every LF3 readout, is re-run at every h and N (108 runs, none reaching a limit). Validation then makes two choices:
+
+- **Each method's own window** shows how much tuning helps it. It changes test errors by −0.047 to +0.040 kW against h = 4, and the validation choice is sometimes slightly worse on test. Two reference methods gain the most:
+  - ridge regression with a full day of past on A (h = 24) reaches 0.364–0.365 kW for N ≥ 4000. It is the only method that beats "copy the last value" (0.386 kW).
+  - k-NN with h = 2 on B reaches 0.281–0.284 kW, below linear interpolation's 0.294.
+  - LF3's own windows (h = 2–12) change its test error by only −0.028 to +0.014 kW.
+- **One shared window per N** is the one with the lowest validation error averaged over the four methods and three masks: h = 2, 2, 4, 6, 6 and 6 for N = 250 to 8000. All methods then see identical positions, so this is the fair comparison. At this window every conclusion above holds, and every interval excludes zero:
+  - B lowers LF3's error by 0.117–0.172 kW against C and 0.127–0.154 kW against A.
+  - LF3 is 0.049–0.088 kW better than 1-NN.
+  - LF3 is 0.029–0.122 kW worse than last value / interpolation, k-NN and ridge.
+
+![Experiment 11 amendment: validation MAE against the number of visible hours h, N = 1000, each method with its other settings chosen on validation at each h. Dotted line: the shared window.](figures/exp11_window.png)
+
+Longer windows cost LF3 little: at N = 8000, going from h = 2 to h = 24 raises education from 75 to 122 s and the median query from 4.1 to 8.4 ms, with at most 71 MB of memory. The full tables are in `results_exp11b.md` and Appendix D.
+
+**Answer to the feedback's questions.** At a fixed laptop budget (one thread, about 50 MB, under 1 ms per query), access to both sides of the gap lowers LF3's error by about a quarter to a third, much more than two extra past observations. A single frozen LF3 state answers forward and two-sided queries alike, verified leaf by leaf. On this real sequence, however, simple reference methods are more accurate than LF3 at every size we tried, also when validation chooses the window size. The second side's benefit is a property of the data that every method exploits, not an advantage specific to LF3.
 
 # Part 4 — Syn²Pre with and without attention
 
@@ -1006,7 +1027,7 @@ The competing methods all have something Syn²Pre lacks:
 - **Corpus.** The English corpus is technical prose, more repetitive than literary text; this favours memorising methods.
 - **Infilling.** Syn²Pre's window width is our choice, not tuned on validation; both widths are reported, and neither reaches the baselines.
 - **Long-window tasks.** In Experiment 4 the neural models get the loss only on the scored positions, and Syn²Pre episodes are padded with start symbols (our adapter choice).
-- **Experiment 11.** The real sequence is one household and one chronological split, so its intervals reflect sampling over test hours only. The training windows end in winter and the test is in spring, which favours methods that copy the current level. The masks and the 7-position window are fixed by design, not tuned. The controlled check showed that its expected 100 % on B holds only when the training windows share the test's pair alignment (§3.11).
+- **Experiment 11.** The real sequence is one household and one chronological split, so its intervals reflect sampling over test hours only. The training windows end in winter and the test is in spring, which favours methods that copy the current level. The masks follow the feedback's design. The window was first fixed at 7 positions, then chosen on validation in an amendment (h = 2–24 visible hours), which left every conclusion unchanged. The controlled check showed that its expected 100 % on B holds only when the training windows share the test's pair alignment (§3.11).
 
 ## 6.4 Possible improvements suggested by the experiments
 
@@ -1050,7 +1071,7 @@ The experiment requested in the feedback gives the same picture on a real sequen
 
 # Appendix A — Reproducibility
 
-Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5 and of Experiment 11 (§3.11), and compares every table and every section’s numbers of the Italian report with this one (501 checks, 0 inconsistencies). The individual stages are:
+Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5 and of Experiment 11 with its amendment (§3.11), and compares every table and every section’s numbers of the Italian report with this one (528 checks, 0 inconsistencies). The individual stages are:
 
 ```
 cd experiments
@@ -1078,6 +1099,8 @@ $PY analysis_b2mix.py                               # Exp. 9-10 tables (results_
 $PY -I prep_household.py household.zip             # Exp. 11 data: UCI household power (20.6 MB zip, sha256-checked) -> data/household_hourly.csv
 $PY exp11_two_sided.py all                         # Exp. 11: bits check + electricity, one fresh 1-thread process per run (~10 min)
 $PY analysis_exp11.py                              # Exp. 11 tables and figures (results_exp11.md)
+$PY exp11b_window.py all                           # Exp. 11 amendment: window size chosen on validation, h = 2..24 (~50 min)
+$PY analysis_exp11b.py                             # its tables and figure (results_exp11b.md)
 EXTRA=1 $PY analysis_attn.py                        # Part 4-5 figures and results_attention.md
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # the same in Italian (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
@@ -1429,7 +1452,7 @@ A first version of this report was revised after a critical review of its own wo
 | After several revisions, numbers in the text could disagree with the regenerated results | `audit_report.py` (all main-text tables) and a manual check of the prose | tables: 0 of 237 numbers inconsistent; prose: 15 stale or over-general statements corrected |
 | The attention mechanism was not identified or tested, and efficiency was measured only on the reference implementation | §1.7 (where the attention is), Part 4 (every experiment in eight attention variants), Part 5 (equivalent optimized engine, latency and memory on the laptop CPU) | delayed recall generalises with B2 off (the earlier 0 % held only with B2 on); full text corpus now feasible (2.1 h) |
 | The neural text baselines stopped on a time cap; B2's harm was diagnosed but no fix was tested | Experiment 9 (capped runs retrained to convergence, 8 threads) and Experiment 10 (B2 mixed with B1, §4.6) | the Transformer becomes the best text model on the full corpus (70.1 %); mixing removes B2's harm and helps a little on noisy data |
-| The project feedback asked for a focused experiment on what the second side of a gap adds, with acquisition and use timed separately, frozen queries verified, and the scope of the SOTA claim stated | Experiment 11 (§3.11), planned in advance with a pilot row (`EXP11_PLAN.md`); §2.12 (scope of the claim) | the second side lowers error by a quarter to a third for every method; one frozen LF3 state answers all masks; on real demand LF3 beats 1-NN but not simple reference methods; the bit check's 100 % needs the test's pair alignment |
+| The project feedback asked for a focused experiment on what the second side of a gap adds, with acquisition and use timed separately, frozen queries verified, and the scope of the SOTA claim stated | Experiment 11 (§3.11), planned in advance with a pilot row (`EXP11_PLAN.md`); §2.12 (scope of the claim) | the second side lowers error by a quarter to a third for every method; one frozen LF3 state answers all masks; on real demand LF3 beats 1-NN but not simple reference methods; the bit check's 100 % needs the test's pair alignment; choosing the window on validation (amendment) changes no conclusion |
 | No uncertainty quantification | paired block-bootstrap CIs (Exp. 1, 3), t-intervals (Exp. 2), Wilson intervals (Exp. 4) | "Syn²Pre 53.9 % vs Transformer 53.4 %" type comparisons are now tested rather than ranked |
 
 The qualitative picture (excellent on small finite-state symbolic data, weak on flows, limited on text) is unchanged, with one correction from the attention study: within its window, Syn²Pre with soft attention and B2 off does generalise to unseen combinations; only dependencies beyond the window and length generalisation remain out of reach. The revisions strengthened the first point, corrected several secondary claims, and added three new findings: native infilling is less accurate than dedicated models; the contrast plasticity ψ has no measurable effect; and on the stochastic automaton a tuned LSTM is marginally better than Syn²Pre from 300 tokens, while the parity wins survive tuning.
@@ -2011,3 +2034,128 @@ Target hour 2010-03-14 12:00 (mask B: LF3 sees only the values at offsets −2, 
 | 0.31 · 0.33 · **0.91** · **1.05** · 1.22 · **1.44** · **1.45** | LF3 witness, attention weight 0.08 |
 
 The three heaviest witnesses carry 69.2 % of LF3’s attention; its answer is the attention-weighted mean of all stored windows at t, so one unusual neighbour cannot decide it alone.
+
+### Exp. 11 — amendment: the window chosen on validation (`analysis_exp11b.py`)
+
+**Each method with its own window, chosen on validation: test MAE in kW (in brackets: the chosen h and setting, and the same method at the original h = 4)** (1320 test targets, the same for every h)
+
+| N | method | A | B | C |
+|---|---|---|---|---|
+| 250 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 250 | 1-nearest neighbour | 0.539 (h = 2; h = 4: 0.559) | 0.358 (h = 4; h = 4: 0.358) | 0.541 (h = 4; h = 4: 0.541) |
+| 250 | k-nearest neighbours | 0.404 (h = 2, k = 20; h = 4: 0.441) | 0.300 (h = 2, k = 10; h = 4: 0.307) | 0.405 (h = 4, k = 20; h = 4: 0.405) |
+| 250 | ridge regression | 0.434 (h = 6, α = 10; h = 4: 0.421) | 0.294 (h = 2, α = 0.001; h = 4: 0.297) | 0.427 (h = 12, α = 10; h = 4: 0.413) |
+| 250 | LF3 (original code) | 0.483 (h = 2, soft; h = 4: 0.488) | 0.335 (h = 2, soft; h = 4: 0.324) | 0.467 (h = 6, soft; h = 4: 0.481) |
+| 500 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 500 | 1-nearest neighbour | 0.573 (h = 2; h = 4: 0.551) | 0.439 (h = 8; h = 4: 0.399) | 0.573 (h = 4; h = 4: 0.573) |
+| 500 | k-nearest neighbours | 0.396 (h = 2, k = 50; h = 4: 0.422) | 0.295 (h = 2, k = 20; h = 4: 0.304) | 0.397 (h = 2, k = 50; h = 4: 0.395) |
+| 500 | ridge regression | 0.402 (h = 24, α = 10; h = 4: 0.412) | 0.295 (h = 4, α = 1; h = 4: 0.295) | 0.414 (h = 12, α = 0.001; h = 4: 0.407) |
+| 500 | LF3 (original code) | 0.484 (h = 2, soft; h = 4: 0.483) | 0.337 (h = 2, soft; h = 4: 0.338) | 0.483 (h = 4, soft; h = 4: 0.483) |
+| 1,000 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 1,000 | 1-nearest neighbour | 0.555 (h = 2; h = 4: 0.556) | 0.400 (h = 4; h = 4: 0.400) | 0.551 (h = 4; h = 4: 0.551) |
+| 1,000 | k-nearest neighbours | 0.399 (h = 2, k = 50; h = 4: 0.414) | 0.290 (h = 2, k = 20; h = 4: 0.296) | 0.399 (h = 4, k = 50; h = 4: 0.399) |
+| 1,000 | ridge regression | 0.399 (h = 24, α = 10; h = 4: 0.417) | 0.295 (h = 2, α = 0.001; h = 4: 0.296) | 0.420 (h = 24, α = 10; h = 4: 0.410) |
+| 1,000 | LF3 (original code) | 0.469 (h = 2, soft; h = 4: 0.486) | 0.337 (h = 4, soft; h = 4: 0.337) | 0.466 (h = 4, soft; h = 4: 0.466) |
+| 2,000 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 2,000 | 1-nearest neighbour | 0.558 (h = 6; h = 4: 0.566) | 0.391 (h = 4; h = 4: 0.391) | 0.551 (h = 12; h = 4: 0.598) |
+| 2,000 | k-nearest neighbours | 0.408 (h = 4, k = 50; h = 4: 0.408) | 0.282 (h = 2, k = 50; h = 4: 0.288) | 0.408 (h = 6, k = 20; h = 4: 0.399) |
+| 2,000 | ridge regression | 0.384 (h = 24, α = 1; h = 4: 0.409) | 0.295 (h = 4, α = 0.001; h = 4: 0.295) | 0.407 (h = 24, α = 0.001; h = 4: 0.406) |
+| 2,000 | LF3 (original code) | 0.479 (h = 6, soft; h = 4: 0.484) | 0.332 (h = 4, soft; h = 4: 0.332) | 0.475 (h = 12, soft; h = 4: 0.504) |
+| 4,000 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 4,000 | 1-nearest neighbour | 0.535 (h = 6; h = 4: 0.532) | 0.382 (h = 6; h = 4: 0.384) | 0.531 (h = 12; h = 4: 0.561) |
+| 4,000 | k-nearest neighbours | 0.384 (h = 2, k = 50; h = 4: 0.389) | 0.284 (h = 2, k = 50; h = 4: 0.279) | 0.383 (h = 4, k = 50; h = 4: 0.383) |
+| 4,000 | ridge regression | 0.364 (h = 24, α = 1; h = 4: 0.387) | 0.294 (h = 12, α = 10; h = 4: 0.293) | 0.386 (h = 12, α = 0.001; h = 4: 0.387) |
+| 4,000 | LF3 (original code) | 0.458 (h = 6, soft; h = 4: 0.448) | 0.323 (h = 6, soft; h = 4: 0.325) | 0.454 (h = 12, soft; h = 4: 0.467) |
+| 8,000 | last value / linear interp. | 0.386 | 0.294 | 0.386 |
+| 8,000 | 1-nearest neighbour | 0.526 (h = 6; h = 4: 0.521) | 0.373 (h = 4; h = 4: 0.373) | 0.530 (h = 12; h = 4: 0.546) |
+| 8,000 | k-nearest neighbours | 0.384 (h = 2, k = 50; h = 4: 0.392) | 0.281 (h = 4, k = 50; h = 4: 0.281) | 0.383 (h = 4, k = 50; h = 4: 0.383) |
+| 8,000 | ridge regression | 0.365 (h = 24, α = 0.001; h = 4: 0.391) | 0.295 (h = 12, α = 100; h = 4: 0.294) | 0.391 (h = 12, α = 0.001; h = 4: 0.392) |
+| 8,000 | LF3 (original code) | 0.454 (h = 6, soft; h = 4: 0.440) | 0.327 (h = 6, soft; h = 4: 0.318) | 0.454 (h = 12, soft; h = 4: 0.461) |
+
+**One shared window per N (lowest validation MAE averaged over the four methods and three masks): test MAE in kW, LF3 / 1-NN / best reference method**
+
+| N | shared h | A | B | C |
+|---|---|---|---|---|
+| 250 | 2 | 0.483 / 0.539 / 0.386 | 0.335 / 0.384 / 0.294 | 0.507 / 0.572 / 0.386 |
+| 500 | 2 | 0.484 / 0.573 / 0.386 | 0.337 / 0.403 / 0.294 | 0.491 / 0.574 / 0.386 |
+| 1,000 | 4 | 0.486 / 0.556 / 0.386 | 0.337 / 0.400 / 0.294 | 0.466 / 0.551 / 0.386 |
+| 2,000 | 6 | 0.479 / 0.558 / 0.386 | 0.326 / 0.379 / 0.294 | 0.463 / 0.536 / 0.386 |
+| 4,000 | 6 | 0.458 / 0.535 / 0.386 | 0.323 / 0.382 / 0.290 | 0.450 / 0.524 / 0.382 |
+| 8,000 | 6 | 0.454 / 0.526 / 0.386 | 0.327 / 0.382 / 0.292 | 0.443 / 0.521 / 0.382 |
+
+**What the second side adds at the shared window: MAE difference in kW (negative = B better), 95 % block-bootstrap CI**
+
+| N | h | LF3: B − C | LF3: B − A | 1-NN: B − C | 1-NN: B − A | ridge: B − C | ridge: B − A |
+|---|---|---|---|---|---|---|---|
+| 250 | 2 | **-0.172 [-0.193, -0.147]** | **-0.147 [-0.168, -0.127]** | **-0.187 [-0.220, -0.151]** | **-0.155 [-0.180, -0.128]** | **-0.117 [-0.127, -0.106]** | **-0.118 [-0.128, -0.108]** |
+| 500 | 2 | **-0.154 [-0.175, -0.129]** | **-0.147 [-0.170, -0.122]** | **-0.171 [-0.201, -0.140]** | **-0.170 [-0.200, -0.136]** | **-0.112 [-0.123, -0.101]** | **-0.112 [-0.122, -0.101]** |
+| 1,000 | 4 | **-0.129 [-0.155, -0.106]** | **-0.149 [-0.173, -0.123]** | **-0.151 [-0.182, -0.122]** | **-0.156 [-0.184, -0.124]** | **-0.114 [-0.124, -0.103]** | **-0.121 [-0.133, -0.108]** |
+| 2,000 | 6 | **-0.137 [-0.159, -0.109]** | **-0.154 [-0.177, -0.130]** | **-0.157 [-0.186, -0.123]** | **-0.179 [-0.210, -0.147]** | **-0.112 [-0.123, -0.101]** | **-0.116 [-0.129, -0.102]** |
+| 4,000 | 6 | **-0.126 [-0.152, -0.102]** | **-0.134 [-0.158, -0.113]** | **-0.141 [-0.179, -0.104]** | **-0.153 [-0.184, -0.123]** | **-0.094 [-0.104, -0.085]** | **-0.093 [-0.103, -0.084]** |
+| 8,000 | 6 | **-0.117 [-0.138, -0.094]** | **-0.127 [-0.150, -0.106]** | **-0.138 [-0.167, -0.101]** | **-0.144 [-0.173, -0.116]** | **-0.098 [-0.108, -0.088]** | **-0.097 [-0.107, -0.087]** |
+
+**LF3 minus each reference method at the shared window: MAE difference in kW (negative = LF3 better)**
+
+| N | h | mask | − last value / interp. | − 1-NN | − k-NN | − ridge |
+|---|---|---|---|---|---|---|
+| 250 | 2 | A | **+0.097 [+0.074, +0.120]** | **-0.057 [-0.070, -0.041]** | **+0.079 [+0.061, +0.097]** | **+0.071 [+0.052, +0.093]** |
+| 250 | 2 | B | **+0.041 [+0.030, +0.054]** | **-0.049 [-0.060, -0.038]** | **+0.036 [+0.024, +0.048]** | **+0.042 [+0.030, +0.054]** |
+| 250 | 2 | C | **+0.122 [+0.095, +0.142]** | **-0.064 [-0.080, -0.050]** | **+0.104 [+0.081, +0.122]** | **+0.097 [+0.073, +0.117]** |
+| 500 | 2 | A | **+0.099 [+0.069, +0.125]** | **-0.088 [-0.105, -0.071]** | **+0.089 [+0.065, +0.111]** | **+0.077 [+0.052, +0.100]** |
+| 500 | 2 | B | **+0.043 [+0.029, +0.058]** | **-0.066 [-0.078, -0.056]** | **+0.042 [+0.030, +0.056]** | **+0.041 [+0.027, +0.056]** |
+| 500 | 2 | C | **+0.105 [+0.080, +0.127]** | **-0.084 [-0.100, -0.068]** | **+0.094 [+0.075, +0.111]** | **+0.083 [+0.061, +0.104]** |
+| 1,000 | 4 | A | **+0.100 [+0.070, +0.123]** | **-0.070 [-0.085, -0.054]** | **+0.071 [+0.052, +0.089]** | **+0.068 [+0.045, +0.089]** |
+| 1,000 | 4 | B | **+0.043 [+0.026, +0.057]** | **-0.063 [-0.075, -0.053]** | **+0.041 [+0.026, +0.054]** | **+0.041 [+0.023, +0.056]** |
+| 1,000 | 4 | C | **+0.081 [+0.055, +0.103]** | **-0.084 [-0.101, -0.070]** | **+0.067 [+0.050, +0.085]** | **+0.056 [+0.035, +0.077]** |
+| 2,000 | 6 | A | **+0.094 [+0.066, +0.119]** | **-0.078 [-0.092, -0.065]** | **+0.060 [+0.043, +0.081]** | **+0.069 [+0.050, +0.090]** |
+| 2,000 | 6 | B | **+0.032 [+0.017, +0.047]** | **-0.053 [-0.065, -0.041]** | **+0.029 [+0.015, +0.044]** | **+0.031 [+0.016, +0.047]** |
+| 2,000 | 6 | C | **+0.077 [+0.047, +0.100]** | **-0.073 [-0.088, -0.062]** | **+0.055 [+0.035, +0.072]** | **+0.056 [+0.033, +0.073]** |
+| 4,000 | 6 | A | **+0.072 [+0.053, +0.092]** | **-0.078 [-0.092, -0.064]** | **+0.064 [+0.049, +0.083]** | **+0.072 [+0.055, +0.091]** |
+| 4,000 | 6 | B | **+0.029 [+0.012, +0.047]** | **-0.059 [-0.072, -0.048]** | **+0.034 [+0.018, +0.050]** | **+0.030 [+0.013, +0.049]** |
+| 4,000 | 6 | C | **+0.064 [+0.041, +0.086]** | **-0.074 [-0.090, -0.060]** | **+0.067 [+0.051, +0.086]** | **+0.063 [+0.044, +0.081]** |
+| 8,000 | 6 | A | **+0.068 [+0.045, +0.089]** | **-0.073 [-0.089, -0.059]** | **+0.066 [+0.049, +0.085]** | **+0.064 [+0.045, +0.083]** |
+| 8,000 | 6 | B | **+0.033 [+0.016, +0.049]** | **-0.056 [-0.070, -0.045]** | **+0.035 [+0.022, +0.048]** | **+0.033 [+0.016, +0.051]** |
+| 8,000 | 6 | C | **+0.058 [+0.032, +0.077]** | **-0.078 [-0.091, -0.062]** | **+0.062 [+0.044, +0.079]** | **+0.052 [+0.031, +0.069]** |
+
+**LF3 cost by window (original code, 1 thread)**
+
+| N | h | education s | query ms (median, soft, mean of A/B/C) | peak RAM MB | stored KB | state unchanged |
+|---|---|---|---|---|---|---|
+| 250 | 2 | 0.22 | 0.382 | 43 | 28 | yes |
+| 250 | 4 | 0.23 | 0.400 | 43 | 40 | yes |
+| 250 | 6 | 0.22 | 0.364 | 43 | 52 | yes |
+| 250 | 8 | 0.22 | 0.377 | 43 | 64 | yes |
+| 250 | 12 | 0.23 | 0.399 | 44 | 87 | yes |
+| 250 | 24 | 0.25 | 0.456 | 44 | 158 | yes |
+| 500 | 2 | 0.54 | 0.457 | 43 | 56 | yes |
+| 500 | 4 | 0.61 | 0.478 | 43 | 80 | yes |
+| 500 | 6 | 0.57 | 0.505 | 43 | 103 | yes |
+| 500 | 8 | 0.58 | 0.517 | 43 | 127 | yes |
+| 500 | 12 | 0.60 | 0.674 | 44 | 174 | yes |
+| 500 | 24 | 0.85 | 0.695 | 44 | 315 | yes |
+| 1,000 | 2 | 1.57 | 0.676 | 43 | 112 | yes |
+| 1,000 | 4 | 1.61 | 0.710 | 43 | 159 | yes |
+| 1,000 | 6 | 1.66 | 0.759 | 43 | 206 | yes |
+| 1,000 | 8 | 1.70 | 0.781 | 43 | 253 | yes |
+| 1,000 | 12 | 1.81 | 0.858 | 44 | 347 | yes |
+| 1,000 | 24 | 2.36 | 1.097 | 46 | 628 | yes |
+| 2,000 | 2 | 5.13 | 1.141 | 43 | 226 | yes |
+| 2,000 | 4 | 5.39 | 1.199 | 44 | 320 | yes |
+| 2,000 | 6 | 5.80 | 2.233 | 44 | 414 | yes |
+| 2,000 | 8 | 5.91 | 1.314 | 44 | 508 | yes |
+| 2,000 | 12 | 6.48 | 1.443 | 45 | 695 | yes |
+| 2,000 | 24 | 7.47 | 1.806 | 48 | 1258 | yes |
+| 4,000 | 2 | 18.18 | 2.004 | 43 | 455 | yes |
+| 4,000 | 4 | 19.21 | 2.520 | 43 | 642 | yes |
+| 4,000 | 6 | 20.26 | 2.627 | 45 | 830 | yes |
+| 4,000 | 8 | 21.03 | 2.472 | 45 | 1017 | yes |
+| 4,000 | 12 | 22.60 | 3.004 | 46 | 1393 | yes |
+| 4,000 | 24 | 28.43 | 3.864 | 55 | 2518 | yes |
+| 8,000 | 2 | 75.24 | 4.073 | 46 | 912 | yes |
+| 8,000 | 4 | 86.06 | 4.453 | 47 | 1287 | yes |
+| 8,000 | 6 | 89.98 | 4.619 | 49 | 1662 | yes |
+| 8,000 | 8 | 93.39 | 5.069 | 49 | 2037 | yes |
+| 8,000 | 12 | 102.13 | 5.878 | 54 | 2787 | yes |
+| 8,000 | 24 | 121.80 | 8.394 | 71 | 5037 | yes |
+
+Runs that reached a declared limit: none.

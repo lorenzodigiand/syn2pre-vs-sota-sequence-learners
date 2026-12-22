@@ -35,7 +35,7 @@ Infine, seguendo il riscontro sul progetto, un esperimento mirato chiede cosa ag
 | 5 | ablazione dei contrasti appresi ψ | nessun effetto misurabile | — | ψ si può togliere |
 | 6 | riempire un buco in qualunque punto di una finestra | 82–86 %, senza riaddestramento | modelli mascherati / KN + regola di Bayes: 85–88 % | comodità, non un vantaggio |
 | E | efficienza sulla CPU del portatile | stesse risposte 3–80× più veloce; intero corpus in 2,1 h; 0,03–0,8 ms per previsione; 15 MB | Kneser–Ney 0,09 ms, LSTM 0,4 ms / 290 MB, Transformer 3,9 ms / 590 MB | **fattibile e leggera** |
-| 11 | cosa aggiunge il secondo lato (esperimento del riscontro): maschere A (passato), B (entrambi i lati), C (passato breve) sullo stesso obiettivo | bit: 100 % su B quando l’allineamento delle coppie non è ambiguo; elettricità: B abbassa l’errore di LF3 del 26–30 % con N = 1000; un unico stato congelato risponde a tutte le maschere | ultimo valore / interpolazione lineare, k-NN, ridge: 0,300 kW su B contro 0,346 di LF3 | **il secondo lato aiuta ogni metodo; LF3 batte l’1-NN, non le regole semplici** |
+| 11 | cosa aggiunge il secondo lato (esperimento del riscontro): maschere A (passato), B (entrambi i lati), C (passato breve) sullo stesso obiettivo | bit: 100 % su B quando l’allineamento delle coppie non è ambiguo; elettricità: B abbassa l’errore di LF3 del 26–30 % con N = 1000; un unico stato congelato risponde a tutte le maschere; invariato quando la finestra è scelta in validazione | ultimo valore / interpolazione lineare, k-NN, ridge: 0,300 kW su B contro 0,346 di LF3 | **il secondo lato aiuta ogni metodo; LF3 batte l’1-NN, non le regole semplici** |
 | F | correggere B2: mescolarlo con B1 invece di sostituire B1 (Esp. 10) | parità: da 15 a 26 punti sopra il B2 originale, di nuovo al livello di B2 spento; Mackey–Glass rumoroso: errore dal 10 al 22 % più basso che con B2 spento | — | **B2 si corregge con una riga** |
 
 **Quando usare Syn²Pre.** Piccoli insiemi di dati simbolici, in particolare regole deterministiche e non lisce come la parità, dove poche centinaia di osservazioni vanno usate subito e ogni risposta deve essere tracciabile. Va usata con attenzione morbida e B2 spento. Non richiede ciclo di addestramento né ottimizzazione, gira comodamente sulla CPU di un portatile, e una sola relazione appresa risponde a domande in qualunque direzione.
@@ -766,7 +766,28 @@ La memoria di picco è circa 50 MB per ogni metodo, di cui 31 MB sono l’interp
 
 Mediare su più vicini protegge LF3 da una sola finestra insolita. La stessa media, fatta su più finestre, è ciò che rende k vicini e ridge ancora migliori.
 
-**Risposta alle domande del riscontro.** A parità di budget sul portatile (un thread, circa 50 MB, meno di 1 ms per interrogazione), vedere entrambi i lati del buco abbassa l’errore di LF3 di circa un quarto o un terzo, molto più di due osservazioni passate in più. Un unico stato congelato di LF3 risponde allo stesso modo a interrogazioni in avanti e sui due lati, verificato foglia per foglia. Su questa sequenza reale, però, metodi di riferimento semplici sono più accurati di LF3 a ogni dimensione provata. Il vantaggio del secondo lato è una proprietà dei dati che ogni metodo sfrutta, non un vantaggio specifico di LF3.
+**Scegliere la finestra in validazione (emendamento).** Il riscontro chiede che sia la sola validazione a scegliere la dimensione della finestra, mentre la prova descritta sopra la fissava a 7 posizioni. Un emendamento al piano, scritto prima di eseguirlo, aggiunge un parametro di finestra h, il numero di ore visibili, e lascia intatti i tre confronti:
+
+- A vede le h ore prima di t;
+- B vede h/2 ore prima e h/2 dopo (lo stesso numero di A);
+- C vede le h/2 ore prima (lo stesso passato di B).
+
+h = 4 è il disegno descritto sopra. La griglia è h ∈ {2, 4, 6, 8, 12, 24}, con gli stessi 1320 obiettivi di test per ogni h: le ore di test con dati completi da t−24 a t+12. Con h = 4 il nuovo codice riproduce esattamente le risposte della prima prova. Ogni metodo, e ogni lettura di LF3, viene rieseguito per ogni h e ogni N (108 prove, nessuna arrivata a un limite). La validazione fa poi due scelte:
+
+- **La finestra propria di ogni metodo** mostra quanto lo aiuta la scelta. Rispetto a h = 4 cambia gli errori sul test da −0,047 a +0,040 kW, e a volte la scelta fatta in validazione è leggermente peggiore sul test. I due metodi di riferimento che guadagnano di più:
+  - la regressione ridge con un giorno intero di passato su A (h = 24) arriva a 0,364–0,365 kW con N ≥ 4000. È l’unico metodo che batte “copia l’ultimo valore” (0,386 kW).
+  - i k vicini con h = 2 su B arrivano a 0,281–0,284 kW, sotto lo 0,294 dell’interpolazione lineare.
+  - Le finestre proprie di LF3 (h = 2–12) cambiano il suo errore sul test solo da −0,028 a +0,014 kW.
+- **Una finestra comune per ogni N** è quella con l’errore di validazione più basso in media su quattro metodi e tre maschere: h = 2, 2, 4, 6, 6 e 6 per N da 250 a 8000. Tutti i metodi vedono allora le stesse posizioni, quindi questo è il confronto equo. Con questa finestra ogni conclusione precedente resta valida, e ogni intervallo esclude lo zero:
+  - B abbassa l’errore di LF3 di 0,117–0,172 kW rispetto a C e di 0,127–0,154 kW rispetto ad A.
+  - LF3 è migliore dell’1-NN di 0,049–0,088 kW.
+  - LF3 è peggiore di 0,029–0,122 kW rispetto a ultimo valore / interpolazione, k vicini e ridge.
+
+![Emendamento all’Esperimento 11: MAE di validazione rispetto al numero di ore visibili h, N = 1000, ogni metodo con le altre impostazioni scelte in validazione per ogni h. Linea punteggiata: la finestra comune.](figures/exp11_window_it.png)
+
+Le finestre più lunghe costano poco a LF3: con N = 8000, passare da h = 2 a h = 24 porta l’educazione da 75 a 122 s e l’interrogazione mediana da 4,1 a 8,4 ms, con al massimo 71 MB di memoria. Le tabelle complete sono in `results_exp11b_it.md` e nell’Appendice D.
+
+**Risposta alle domande del riscontro.** A parità di budget sul portatile (un thread, circa 50 MB, meno di 1 ms per interrogazione), vedere entrambi i lati del buco abbassa l’errore di LF3 di circa un quarto o un terzo, molto più di due osservazioni passate in più. Un unico stato congelato di LF3 risponde allo stesso modo a interrogazioni in avanti e sui due lati, verificato foglia per foglia. Su questa sequenza reale, però, metodi di riferimento semplici sono più accurati di LF3 a ogni dimensione provata, anche quando è la validazione a scegliere la dimensione della finestra. Il vantaggio del secondo lato è una proprietà dei dati che ogni metodo sfrutta, non un vantaggio specifico di LF3.
 
 # Parte 4 — Syn²Pre con e senza attenzione
 
@@ -1006,7 +1027,7 @@ I metodi concorrenti hanno tutti qualcosa che a Syn²Pre manca:
 - **Corpus.** Il corpus inglese è prosa tecnica, più ripetitiva di un testo letterario; ciò favorisce i metodi che memorizzano.
 - **Riempimento.** La larghezza della finestra di Syn²Pre è una nostra scelta, non ottimizzata sulla validazione; sono riportate entrambe le larghezze, e nessuna delle due raggiunge le baseline.
 - **Compiti a finestra lunga.** Nell’Esperimento 4 i modelli neurali ricevono la loss solo sulle posizioni valutate, e gli episodi di Syn²Pre sono riempiti con simboli di inizio (una scelta del nostro adattatore).
-- **Esperimento 11.** La sequenza reale è una sola abitazione con una sola suddivisione cronologica, quindi i suoi intervalli riflettono solo il campionamento sulle ore di test. Le finestre di addestramento finiscono in inverno e il test è in primavera, il che favorisce i metodi che copiano il livello attuale. Le maschere e la finestra di 7 posizioni sono fissate dal disegno, non ottimizzate. La verifica controllata ha mostrato che il 100 % atteso su B vale solo se le finestre di addestramento hanno lo stesso allineamento delle coppie del test (§3.11).
+- **Esperimento 11.** La sequenza reale è una sola abitazione con una sola suddivisione cronologica, quindi i suoi intervalli riflettono solo il campionamento sulle ore di test. Le finestre di addestramento finiscono in inverno e il test è in primavera, il che favorisce i metodi che copiano il livello attuale. Le maschere seguono il disegno del riscontro. La finestra, fissata prima a 7 posizioni, è stata poi scelta in validazione in un emendamento (h = 2–24 ore visibili), che non ha cambiato nessuna conclusione. La verifica controllata ha mostrato che il 100 % atteso su B vale solo se le finestre di addestramento hanno lo stesso allineamento delle coppie del test (§3.11).
 
 ## 6.4 Possibili miglioramenti suggeriti dagli esperimenti
 
@@ -1050,7 +1071,7 @@ L’esperimento chiesto nel riscontro conferma questo quadro su una sequenza rea
 
 # Appendice A — Riproducibilità
 
-Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5 e dell’Esperimento 11 (§3.11), e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (501 controlli, 0 incongruenze). I singoli passi sono:
+Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5 e dell’Esperimento 11 con il suo emendamento (§3.11), e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (528 controlli, 0 incongruenze). I singoli passi sono:
 
 ```
 cd experiments
@@ -1078,6 +1099,8 @@ LANG_REPORT=it $PY analysis_b2mix.py                # tabelle degli Esp. 9-10 (r
 $PY -I prep_household.py household.zip             # dati dell’Esp. 11: consumi domestici UCI (zip da 20,6 MB, sha256 verificato) -> data/household_hourly.csv
 $PY exp11_two_sided.py all                         # Esp. 11: verifica sui bit + elettricità, un processo nuovo a 1 thread per prova (~10 min)
 LANG_REPORT=it $PY analysis_exp11.py               # tabelle e figure dell’Esp. 11 (results_exp11_it.md)
+$PY exp11b_window.py all                           # emendamento all’Esp. 11: finestra scelta in validazione, h = 2..24 (~50 min)
+LANG_REPORT=it $PY analysis_exp11b.py              # sue tabelle e figura (results_exp11b_it.md)
 EXTRA=1 $PY analysis_attn.py                        # figure e tabelle delle Parti 4-5 (inglese)
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # le stesse in italiano (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png
@@ -1431,7 +1454,7 @@ Una prima versione di questo report è stata rivista dopo un esame critico del p
 | Dopo varie revisioni i numeri nel testo potevano non coincidere con i risultati rigenerati | `audit_report.py` (tutte le tabelle del testo principale) e un controllo manuale della prosa | tabelle: 0 numeri incongruenti su 237; prosa: corrette 15 affermazioni superate o troppo generali |
 | Il meccanismo di attenzione non era individuato né provato, e l’efficienza era misurata solo sull’implementazione di riferimento | §1.7 (dov’è l’attenzione), Parte 4 (ogni esperimento in otto varianti di attenzione), Parte 5 (motore ottimizzato equivalente, latenza e memoria sulla CPU del portatile) | il richiamo ritardato generalizza con B2 spento (lo 0 % precedente valeva solo con B2 acceso); l’intero corpus di testo è ora praticabile (2,1 h) |
 | Le baseline neurali sul testo si fermavano su un limite di tempo; il danno di B2 era diagnosticato ma nessuna correzione era provata | Esperimento 9 (esecuzioni limitate riaddestrate fino a convergenza, 8 thread) ed Esperimento 10 (B2 mescolato con B1, §4.6) | il Transformer diventa il miglior modello sul testo sull’intero corpus (70,1 %); mescolare elimina il danno di B2 e aiuta un po’ sui dati rumorosi |
-| Il riscontro sul progetto chiedeva un esperimento mirato su cosa aggiunge il secondo lato di un buco, con acquisizione e uso cronometrati separatamente, interrogazioni congelate verificate e la portata dell’affermazione sullo stato dell’arte precisata | Esperimento 11 (§3.11), pianificato in anticipo con una riga pilota (`EXP11_PLAN.md`); §2.12 (portata dell’affermazione) | il secondo lato abbassa l’errore di un quarto o un terzo per ogni metodo; un unico stato congelato di LF3 risponde a tutte le maschere; sulla domanda reale LF3 batte l’1-NN ma non i metodi di riferimento semplici; il 100 % della verifica sui bit richiede l’allineamento delle coppie del test |
+| Il riscontro sul progetto chiedeva un esperimento mirato su cosa aggiunge il secondo lato di un buco, con acquisizione e uso cronometrati separatamente, interrogazioni congelate verificate e la portata dell’affermazione sullo stato dell’arte precisata | Esperimento 11 (§3.11), pianificato in anticipo con una riga pilota (`EXP11_PLAN.md`); §2.12 (portata dell’affermazione) | il secondo lato abbassa l’errore di un quarto o un terzo per ogni metodo; un unico stato congelato di LF3 risponde a tutte le maschere; sulla domanda reale LF3 batte l’1-NN ma non i metodi di riferimento semplici; il 100 % della verifica sui bit richiede l’allineamento delle coppie del test; scegliere la finestra in validazione (emendamento) non cambia nessuna conclusione |
 | Nessuna quantificazione dell’incertezza | IC bootstrap a blocchi appaiati (Esp. 1, 3), intervalli t (Esp. 2), intervalli di Wilson (Esp. 4) | confronti del tipo “Syn²Pre 53,9 % contro Transformer 53,4 %” sono ora verificati invece che solo ordinati |
 
 Il quadro qualitativo (eccellente su piccoli dati simbolici a stati finiti, debole sui flussi, limitata sul testo) è invariato, con una correzione venuta dallo studio dell’attenzione: entro la sua finestra, Syn²Pre con attenzione morbida e B2 spento generalizza a combinazioni mai viste; restano fuori portata solo le dipendenze oltre la finestra e la generalizzazione in lunghezza. Le revisioni hanno rafforzato il primo punto, corretto diverse affermazioni secondarie e aggiunto nuovi risultati: il riempimento nativo è meno accurato dei modelli dedicati; la plasticità dei contrasti ψ non ha effetto misurabile; e sull’automa stocastico un LSTM ottimizzato è di poco migliore di Syn²Pre da 300 token, mentre le vittorie sulla parità resistono all’ottimizzazione.
@@ -2013,3 +2036,128 @@ Ora obiettivo 2010-03-14 12:00 (maschera B: LF3 vede solo i valori agli scostame
 | 0,31 · 0,33 · **0,91** · **1,05** · 1,22 · **1,44** · **1,45** | testimone LF3, peso di attenzione 0,08 |
 
 I tre testimoni più pesanti portano il 69,2 % dell’attenzione di LF3; la sua risposta è la media pesata dall’attenzione di tutte le finestre memorizzate in t, quindi un solo vicino insolito non può decidere da solo.
+
+### Esp. 11 — emendamento: la finestra scelta in validazione (`analysis_exp11b.py`)
+
+**Ogni metodo con la propria finestra, scelta in validazione: MAE sul test in kW (tra parentesi: h e impostazione scelte, e lo stesso metodo con l’h = 4 originale)** (1320 obiettivi di test, gli stessi per ogni h)
+
+| N | metodo | A | B | C |
+|---|---|---|---|---|
+| 250 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 250 | 1-vicino più prossimo | 0,539 (h = 2; h = 4: 0,559) | 0,358 (h = 4; h = 4: 0,358) | 0,541 (h = 4; h = 4: 0,541) |
+| 250 | k vicini più prossimi | 0,404 (h = 2, k = 20; h = 4: 0,441) | 0,300 (h = 2, k = 10; h = 4: 0,307) | 0,405 (h = 4, k = 20; h = 4: 0,405) |
+| 250 | regressione ridge | 0,434 (h = 6, α = 10; h = 4: 0,421) | 0,294 (h = 2, α = 0.001; h = 4: 0,297) | 0,427 (h = 12, α = 10; h = 4: 0,413) |
+| 250 | LF3 (codice originale) | 0,483 (h = 2, morbida; h = 4: 0,488) | 0,335 (h = 2, morbida; h = 4: 0,324) | 0,467 (h = 6, morbida; h = 4: 0,481) |
+| 500 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 500 | 1-vicino più prossimo | 0,573 (h = 2; h = 4: 0,551) | 0,439 (h = 8; h = 4: 0,399) | 0,573 (h = 4; h = 4: 0,573) |
+| 500 | k vicini più prossimi | 0,396 (h = 2, k = 50; h = 4: 0,422) | 0,295 (h = 2, k = 20; h = 4: 0,304) | 0,397 (h = 2, k = 50; h = 4: 0,395) |
+| 500 | regressione ridge | 0,402 (h = 24, α = 10; h = 4: 0,412) | 0,295 (h = 4, α = 1; h = 4: 0,295) | 0,414 (h = 12, α = 0.001; h = 4: 0,407) |
+| 500 | LF3 (codice originale) | 0,484 (h = 2, morbida; h = 4: 0,483) | 0,337 (h = 2, morbida; h = 4: 0,338) | 0,483 (h = 4, morbida; h = 4: 0,483) |
+| 1 000 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 1 000 | 1-vicino più prossimo | 0,555 (h = 2; h = 4: 0,556) | 0,400 (h = 4; h = 4: 0,400) | 0,551 (h = 4; h = 4: 0,551) |
+| 1 000 | k vicini più prossimi | 0,399 (h = 2, k = 50; h = 4: 0,414) | 0,290 (h = 2, k = 20; h = 4: 0,296) | 0,399 (h = 4, k = 50; h = 4: 0,399) |
+| 1 000 | regressione ridge | 0,399 (h = 24, α = 10; h = 4: 0,417) | 0,295 (h = 2, α = 0.001; h = 4: 0,296) | 0,420 (h = 24, α = 10; h = 4: 0,410) |
+| 1 000 | LF3 (codice originale) | 0,469 (h = 2, morbida; h = 4: 0,486) | 0,337 (h = 4, morbida; h = 4: 0,337) | 0,466 (h = 4, morbida; h = 4: 0,466) |
+| 2 000 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 2 000 | 1-vicino più prossimo | 0,558 (h = 6; h = 4: 0,566) | 0,391 (h = 4; h = 4: 0,391) | 0,551 (h = 12; h = 4: 0,598) |
+| 2 000 | k vicini più prossimi | 0,408 (h = 4, k = 50; h = 4: 0,408) | 0,282 (h = 2, k = 50; h = 4: 0,288) | 0,408 (h = 6, k = 20; h = 4: 0,399) |
+| 2 000 | regressione ridge | 0,384 (h = 24, α = 1; h = 4: 0,409) | 0,295 (h = 4, α = 0.001; h = 4: 0,295) | 0,407 (h = 24, α = 0.001; h = 4: 0,406) |
+| 2 000 | LF3 (codice originale) | 0,479 (h = 6, morbida; h = 4: 0,484) | 0,332 (h = 4, morbida; h = 4: 0,332) | 0,475 (h = 12, morbida; h = 4: 0,504) |
+| 4 000 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 4 000 | 1-vicino più prossimo | 0,535 (h = 6; h = 4: 0,532) | 0,382 (h = 6; h = 4: 0,384) | 0,531 (h = 12; h = 4: 0,561) |
+| 4 000 | k vicini più prossimi | 0,384 (h = 2, k = 50; h = 4: 0,389) | 0,284 (h = 2, k = 50; h = 4: 0,279) | 0,383 (h = 4, k = 50; h = 4: 0,383) |
+| 4 000 | regressione ridge | 0,364 (h = 24, α = 1; h = 4: 0,387) | 0,294 (h = 12, α = 10; h = 4: 0,293) | 0,386 (h = 12, α = 0.001; h = 4: 0,387) |
+| 4 000 | LF3 (codice originale) | 0,458 (h = 6, morbida; h = 4: 0,448) | 0,323 (h = 6, morbida; h = 4: 0,325) | 0,454 (h = 12, morbida; h = 4: 0,467) |
+| 8 000 | ultimo valore / interp. lineare | 0,386 | 0,294 | 0,386 |
+| 8 000 | 1-vicino più prossimo | 0,526 (h = 6; h = 4: 0,521) | 0,373 (h = 4; h = 4: 0,373) | 0,530 (h = 12; h = 4: 0,546) |
+| 8 000 | k vicini più prossimi | 0,384 (h = 2, k = 50; h = 4: 0,392) | 0,281 (h = 4, k = 50; h = 4: 0,281) | 0,383 (h = 4, k = 50; h = 4: 0,383) |
+| 8 000 | regressione ridge | 0,365 (h = 24, α = 0.001; h = 4: 0,391) | 0,295 (h = 12, α = 100; h = 4: 0,294) | 0,391 (h = 12, α = 0.001; h = 4: 0,392) |
+| 8 000 | LF3 (codice originale) | 0,454 (h = 6, morbida; h = 4: 0,440) | 0,327 (h = 6, morbida; h = 4: 0,318) | 0,454 (h = 12, morbida; h = 4: 0,461) |
+
+**Una finestra comune per ogni N (MAE di validazione più basso in media su quattro metodi e tre maschere): MAE sul test in kW, LF3 / 1-NN / miglior metodo di riferimento**
+
+| N | h comune | A | B | C |
+|---|---|---|---|---|
+| 250 | 2 | 0,483 / 0,539 / 0,386 | 0,335 / 0,384 / 0,294 | 0,507 / 0,572 / 0,386 |
+| 500 | 2 | 0,484 / 0,573 / 0,386 | 0,337 / 0,403 / 0,294 | 0,491 / 0,574 / 0,386 |
+| 1 000 | 4 | 0,486 / 0,556 / 0,386 | 0,337 / 0,400 / 0,294 | 0,466 / 0,551 / 0,386 |
+| 2 000 | 6 | 0,479 / 0,558 / 0,386 | 0,326 / 0,379 / 0,294 | 0,463 / 0,536 / 0,386 |
+| 4 000 | 6 | 0,458 / 0,535 / 0,386 | 0,323 / 0,382 / 0,290 | 0,450 / 0,524 / 0,382 |
+| 8 000 | 6 | 0,454 / 0,526 / 0,386 | 0,327 / 0,382 / 0,292 | 0,443 / 0,521 / 0,382 |
+
+**Cosa aggiunge il secondo lato con la finestra comune: differenza di MAE in kW (negativa = B migliore), IC 95 % bootstrap a blocchi**
+
+| N | h | LF3: B − C | LF3: B − A | 1-NN: B − C | 1-NN: B − A | ridge: B − C | ridge: B − A |
+|---|---|---|---|---|---|---|---|
+| 250 | 2 | **-0,172 [-0,193, -0,147]** | **-0,147 [-0,168, -0,127]** | **-0,187 [-0,220, -0,151]** | **-0,155 [-0,180, -0,128]** | **-0,117 [-0,127, -0,106]** | **-0,118 [-0,128, -0,108]** |
+| 500 | 2 | **-0,154 [-0,175, -0,129]** | **-0,147 [-0,170, -0,122]** | **-0,171 [-0,201, -0,140]** | **-0,170 [-0,200, -0,136]** | **-0,112 [-0,123, -0,101]** | **-0,112 [-0,122, -0,101]** |
+| 1 000 | 4 | **-0,129 [-0,155, -0,106]** | **-0,149 [-0,173, -0,123]** | **-0,151 [-0,182, -0,122]** | **-0,156 [-0,184, -0,124]** | **-0,114 [-0,124, -0,103]** | **-0,121 [-0,133, -0,108]** |
+| 2 000 | 6 | **-0,137 [-0,159, -0,109]** | **-0,154 [-0,177, -0,130]** | **-0,157 [-0,186, -0,123]** | **-0,179 [-0,210, -0,147]** | **-0,112 [-0,123, -0,101]** | **-0,116 [-0,129, -0,102]** |
+| 4 000 | 6 | **-0,126 [-0,152, -0,102]** | **-0,134 [-0,158, -0,113]** | **-0,141 [-0,179, -0,104]** | **-0,153 [-0,184, -0,123]** | **-0,094 [-0,104, -0,085]** | **-0,093 [-0,103, -0,084]** |
+| 8 000 | 6 | **-0,117 [-0,138, -0,094]** | **-0,127 [-0,150, -0,106]** | **-0,138 [-0,167, -0,101]** | **-0,144 [-0,173, -0,116]** | **-0,098 [-0,108, -0,088]** | **-0,097 [-0,107, -0,087]** |
+
+**LF3 meno ciascun metodo di riferimento con la finestra comune: differenza di MAE in kW (negativa = LF3 migliore)**
+
+| N | h | maschera | − ultimo valore / interp. | − 1-NN | − k-NN | − ridge |
+|---|---|---|---|---|---|---|
+| 250 | 2 | A | **+0,097 [+0,074, +0,120]** | **-0,057 [-0,070, -0,041]** | **+0,079 [+0,061, +0,097]** | **+0,071 [+0,052, +0,093]** |
+| 250 | 2 | B | **+0,041 [+0,030, +0,054]** | **-0,049 [-0,060, -0,038]** | **+0,036 [+0,024, +0,048]** | **+0,042 [+0,030, +0,054]** |
+| 250 | 2 | C | **+0,122 [+0,095, +0,142]** | **-0,064 [-0,080, -0,050]** | **+0,104 [+0,081, +0,122]** | **+0,097 [+0,073, +0,117]** |
+| 500 | 2 | A | **+0,099 [+0,069, +0,125]** | **-0,088 [-0,105, -0,071]** | **+0,089 [+0,065, +0,111]** | **+0,077 [+0,052, +0,100]** |
+| 500 | 2 | B | **+0,043 [+0,029, +0,058]** | **-0,066 [-0,078, -0,056]** | **+0,042 [+0,030, +0,056]** | **+0,041 [+0,027, +0,056]** |
+| 500 | 2 | C | **+0,105 [+0,080, +0,127]** | **-0,084 [-0,100, -0,068]** | **+0,094 [+0,075, +0,111]** | **+0,083 [+0,061, +0,104]** |
+| 1 000 | 4 | A | **+0,100 [+0,070, +0,123]** | **-0,070 [-0,085, -0,054]** | **+0,071 [+0,052, +0,089]** | **+0,068 [+0,045, +0,089]** |
+| 1 000 | 4 | B | **+0,043 [+0,026, +0,057]** | **-0,063 [-0,075, -0,053]** | **+0,041 [+0,026, +0,054]** | **+0,041 [+0,023, +0,056]** |
+| 1 000 | 4 | C | **+0,081 [+0,055, +0,103]** | **-0,084 [-0,101, -0,070]** | **+0,067 [+0,050, +0,085]** | **+0,056 [+0,035, +0,077]** |
+| 2 000 | 6 | A | **+0,094 [+0,066, +0,119]** | **-0,078 [-0,092, -0,065]** | **+0,060 [+0,043, +0,081]** | **+0,069 [+0,050, +0,090]** |
+| 2 000 | 6 | B | **+0,032 [+0,017, +0,047]** | **-0,053 [-0,065, -0,041]** | **+0,029 [+0,015, +0,044]** | **+0,031 [+0,016, +0,047]** |
+| 2 000 | 6 | C | **+0,077 [+0,047, +0,100]** | **-0,073 [-0,088, -0,062]** | **+0,055 [+0,035, +0,072]** | **+0,056 [+0,033, +0,073]** |
+| 4 000 | 6 | A | **+0,072 [+0,053, +0,092]** | **-0,078 [-0,092, -0,064]** | **+0,064 [+0,049, +0,083]** | **+0,072 [+0,055, +0,091]** |
+| 4 000 | 6 | B | **+0,029 [+0,012, +0,047]** | **-0,059 [-0,072, -0,048]** | **+0,034 [+0,018, +0,050]** | **+0,030 [+0,013, +0,049]** |
+| 4 000 | 6 | C | **+0,064 [+0,041, +0,086]** | **-0,074 [-0,090, -0,060]** | **+0,067 [+0,051, +0,086]** | **+0,063 [+0,044, +0,081]** |
+| 8 000 | 6 | A | **+0,068 [+0,045, +0,089]** | **-0,073 [-0,089, -0,059]** | **+0,066 [+0,049, +0,085]** | **+0,064 [+0,045, +0,083]** |
+| 8 000 | 6 | B | **+0,033 [+0,016, +0,049]** | **-0,056 [-0,070, -0,045]** | **+0,035 [+0,022, +0,048]** | **+0,033 [+0,016, +0,051]** |
+| 8 000 | 6 | C | **+0,058 [+0,032, +0,077]** | **-0,078 [-0,091, -0,062]** | **+0,062 [+0,044, +0,079]** | **+0,052 [+0,031, +0,069]** |
+
+**Costo di LF3 per finestra (codice originale, 1 thread)**
+
+| N | h | educazione s | interrogazione ms (mediana, morbida, media di A/B/C) | RAM di picco MB | salvato KB | stato invariato |
+|---|---|---|---|---|---|---|
+| 250 | 2 | 0,22 | 0,382 | 43 | 28 | sì |
+| 250 | 4 | 0,23 | 0,400 | 43 | 40 | sì |
+| 250 | 6 | 0,22 | 0,364 | 43 | 52 | sì |
+| 250 | 8 | 0,22 | 0,377 | 43 | 64 | sì |
+| 250 | 12 | 0,23 | 0,399 | 44 | 87 | sì |
+| 250 | 24 | 0,25 | 0,456 | 44 | 158 | sì |
+| 500 | 2 | 0,54 | 0,457 | 43 | 56 | sì |
+| 500 | 4 | 0,61 | 0,478 | 43 | 80 | sì |
+| 500 | 6 | 0,57 | 0,505 | 43 | 103 | sì |
+| 500 | 8 | 0,58 | 0,517 | 43 | 127 | sì |
+| 500 | 12 | 0,60 | 0,674 | 44 | 174 | sì |
+| 500 | 24 | 0,85 | 0,695 | 44 | 315 | sì |
+| 1 000 | 2 | 1,57 | 0,676 | 43 | 112 | sì |
+| 1 000 | 4 | 1,61 | 0,710 | 43 | 159 | sì |
+| 1 000 | 6 | 1,66 | 0,759 | 43 | 206 | sì |
+| 1 000 | 8 | 1,70 | 0,781 | 43 | 253 | sì |
+| 1 000 | 12 | 1,81 | 0,858 | 44 | 347 | sì |
+| 1 000 | 24 | 2,36 | 1,097 | 46 | 628 | sì |
+| 2 000 | 2 | 5,13 | 1,141 | 43 | 226 | sì |
+| 2 000 | 4 | 5,39 | 1,199 | 44 | 320 | sì |
+| 2 000 | 6 | 5,80 | 2,233 | 44 | 414 | sì |
+| 2 000 | 8 | 5,91 | 1,314 | 44 | 508 | sì |
+| 2 000 | 12 | 6,48 | 1,443 | 45 | 695 | sì |
+| 2 000 | 24 | 7,47 | 1,806 | 48 | 1258 | sì |
+| 4 000 | 2 | 18,18 | 2,004 | 43 | 455 | sì |
+| 4 000 | 4 | 19,21 | 2,520 | 43 | 642 | sì |
+| 4 000 | 6 | 20,26 | 2,627 | 45 | 830 | sì |
+| 4 000 | 8 | 21,03 | 2,472 | 45 | 1017 | sì |
+| 4 000 | 12 | 22,60 | 3,004 | 46 | 1393 | sì |
+| 4 000 | 24 | 28,43 | 3,864 | 55 | 2518 | sì |
+| 8 000 | 2 | 75,24 | 4,073 | 46 | 912 | sì |
+| 8 000 | 4 | 86,06 | 4,453 | 47 | 1287 | sì |
+| 8 000 | 6 | 89,98 | 4,619 | 49 | 1662 | sì |
+| 8 000 | 8 | 93,39 | 5,069 | 49 | 2037 | sì |
+| 8 000 | 12 | 102,13 | 5,878 | 54 | 2787 | sì |
+| 8 000 | 24 | 121,80 | 8,394 | 71 | 5037 | sì |
+
+Prove che hanno raggiunto un limite dichiarato: nessuna.

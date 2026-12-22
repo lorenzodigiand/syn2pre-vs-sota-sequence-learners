@@ -49,6 +49,8 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `prep_household.py` | Exp. 11 data: UCI household power consumption (CC BY 4.0, sha256-checked zip) averaged to hourly kW → `data/household_hourly.csv` | §3.11 |
 | `exp11_two_sided.py` | Exp. 11: masks A (past), B (both sides), C (short past) on the same target; repeated-bit check and household demand; original LF3, frozen state verified; fresh 1-thread process per run with 30 min / 4 GB limits (`results/exp11/`) | §3.11 |
 | `analysis_exp11.py` | tables and figures for Exp. 11 (`../results_exp11.md`, Italian with `LANG_REPORT=it`; slide figures with `FIG_DIR`/`FIG_SCALE`) | §3.11, Appendix D |
+| `exp11b_window.py` | Exp. 11 amendment: the window (visible hours h = 2..24, same targets for every h) chosen on validation for every method; own and shared window (`results/exp11b/`) | §3.11 |
+| `analysis_exp11b.py` | its tables and figure (`../results_exp11b.md`, Italian with `LANG_REPORT=it`) | §3.11, Appendix D |
 | `audit_attention.py` | checks the Part 4–5 tables and headline numbers against the results, and the Italian report against the English one (tables cell by cell, each section’s numbers) | — |
 | `figlang.py`, `figlang_it.json` | Italian versions of the Part 1–3 figures: with `FIG_LANG=it`, `plots.py` and `diagram.py` translate each figure’s texts at save time and write `*_it.png` | — |
 | `audit_report.py` | recomputes every number of the main-text tables from `results/` and compares with `REPORT.md` | — |

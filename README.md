@@ -10,10 +10,10 @@ laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 
 | what | where |
 |---|---|
-| Full report, English (94 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
-| Full report, Italian (101 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
+| Full report, English (102 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
+| Full report, Italian (107 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
 | All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
-| Experiment 11 (from the project feedback): plan written before the run, with the pilot row | [`EXP11_PLAN.md`](EXP11_PLAN.md) · results [`results_exp11.md`](results_exp11.md) · report §3.11 |
+| Experiment 11 (from the project feedback): plan written before the run, with the pilot row | [`EXP11_PLAN.md`](EXP11_PLAN.md) · results [`results_exp11.md`](results_exp11.md), window chosen on validation [`results_exp11b.md`](results_exp11b.md) · report §3.11 |
 | Talks as PDF (offline copies, slides as images; rebuild with `python3 slides_src/export_pdf.py <deck> <out.pdf>`) | short: [`Presentation_short_en.pdf`](Presentation_short_en.pdf) · [`Presentazione_breve_it.pdf`](Presentazione_breve_it.pdf); full: [`Presentation_full_en.pdf`](Presentation_full_en.pdf) · [`Presentazione_completa_it.pdf`](Presentazione_completa_it.pdf) |
 | Slide deck sources: short talk (15–20 min, 14 slides) and full talk (26 slides) | English: [`slides_src/en_short`](slides_src/en_short) · [`slides_src/en_long`](slides_src/en_long) · Italian: [`slides_src/it_short`](slides_src/it_short) · [`slides_src/it_long`](slides_src/it_long) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |

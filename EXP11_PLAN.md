@@ -107,3 +107,24 @@ offset, which contain both pair alignments. Variant (ii) trains on windows align
 Without alignment, the visible pattern (a, a, b, b) is equally likely under both alignments, so in (i)
 no learner can exceed 87.5 % on B. The copy-next rule reaches 100 % only because it is told the
 alignment.
+
+## Amendment, 22 December 2026: the window size chosen on validation
+
+Written after the first run and before any run of this amendment. The feedback asks that validation
+alone choose the window size, and the first run fixed it at 7. The fixed-window results above stay as
+they are; this amendment adds the tuning and reports it separately (report §3.11, "Choosing the window
+on validation").
+
+- **One window parameter, h** (visible hours), keeps the three comparisons intact:
+  - A sees the h hours before t;
+  - B sees h/2 hours before and h/2 after (the same count as A);
+  - C sees the h/2 hours before (the same past as B).
+  - The window length is h + 1 + h/2. With h = 4 this is the original design.
+- **Grid:** h ∈ {2, 4, 6, 8, 12, 24}; 24 hours is a full day of past for A.
+- **The same targets for every h and method.** Validation and test targets are the hours with complete data from t−24 to t+12, so every window size is scored on the same targets. Training uses the last N complete windows of each length, ending at 2009-12-31 23:00, with N ∈ {250, 500, 1000, 2000, 4000, 8000}.
+- **Methods:** 1-NN, k-NN (k on validation), ridge (penalty on validation) and LF3 with soft or top-1 attention (readout on validation). These are original code, frozen queries, one checkpoint per (N, h) answering all three masks. Last value and linear interpolation don't depend on h.
+- **Two selections, both on validation MAE only:**
+  - **Own window:** each method and mask takes its own best h, together with its other settings. This shows how much each method gains from tuning. Methods then see different hours, so this table ranks methods but does not compare them on identical positions.
+  - **Shared window:** for each N, one h for everyone, the one with the lowest validation MAE averaged over the four methods and three masks. Every comparison between methods, and B − C and B − A, is reported at this shared h, so each comparison uses identical visible positions, as the feedback asks.
+- **Budget:** the same as before (1 thread, a fresh process per run, 30 min and 4 GB). A run that hits a limit is recorded, and its h is left out of the selection at that N.
+- **Pilot row** (before the full grid): N = 1000, h = 24, LF3 soft attention: education 2.4 s, whole run 21 s, peak RAM 46 MB, stored state 0.6 MB, frozen check passed, validation MAE 0.602 / 0.546 / 0.624 kW on A / B / C. A consistency check at h = 4, N = 250 reproduced the first run's answers exactly (difference 0.0 on all 1,320 shared test hours, all four methods).

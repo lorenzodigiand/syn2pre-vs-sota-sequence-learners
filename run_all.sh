@@ -48,6 +48,7 @@ run latency         exp_latency.py        # run on an otherwise idle machine (~3
 run b2mix           exp10_b2mix.py        # Exp. 10: B2 mixed with B1 (~1 h)
 run neural_text     exp9_neural_text.py   # Exp. 9: neural text baselines without the time cap (~3 h)
 run exp11           exp11_two_sided.py all # Exp. 11 (feedback): what the second side adds; data/household_hourly.csv (~10 min, run on an idle machine)
+run exp11b          exp11b_window.py all  # Exp. 11 amendment: window size chosen on validation, h = 2..24 (~50 min)
 
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py
@@ -60,6 +61,8 @@ run audit           audit_report.py
 (cd experiments && "$PY" -W ignore analysis_b2mix.py > logs/analysis_b2mix.log 2>&1 && LANG_REPORT=it "$PY" -W ignore analysis_b2mix.py >> logs/analysis_b2mix.log 2>&1) && echo "results_extra[_it].md"
 (cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py > logs/analysis_exp11_$L.log 2>&1;
   FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py >> logs/analysis_exp11_$L.log 2>&1; done) && echo "Exp. 11 figures and results_exp11[_it].md"
+(cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py > logs/analysis_exp11b_$L.log 2>&1;
+  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py >> logs/analysis_exp11b_$L.log 2>&1; done) && echo "Exp. 11 amendment: figure and results_exp11b[_it].md"
 run audit_attention audit_attention.py   # Parts 4-5 and Exp. 11 tables and claims, and the Italian report against the English one
 bash report_build/build.sh
 bash report_build/build.sh it

@@ -278,7 +278,41 @@ def exp11():
     if not all(L[N]['fast_maxdiff'] == 0 for N in A.NS): ISSUES.append('3.11: fast engine answers not identical')
 
 
+def exp11b():
+    """Section 3.11 amendment (window chosen on validation): prose numbers against results/exp11b."""
+    import analysis_exp11b as A
+    sec = EN.split('**Choosing the window on validation (amendment).**')[1].split("**Answer to the feedback's questions.**")[0]
+    y = A.truth(); NS = A.X.NS; sh = {N: A.shared(N) for N in NS}
+    d = lambda N, m, a, b: A.boot(A.best(N, sh[N], m, a)['pred'], A.best(N, sh[N], m, b)['pred'], y)[0]
+    lf_bc = [d(N, 'lf3', 'B', 'C') for N in NS]; lf_ba = [d(N, 'lf3', 'B', 'A') for N in NS]
+    vs_nn = [-A.boot(A.best(N, sh[N], 'lf3', mk)['pred'], A.best(N, sh[N], 'nn1', mk)['pred'], y)[0] for N in NS for mk in 'ABC']
+    vs_ref = [A.boot(A.best(N, sh[N], 'lf3', mk)['pred'], A.best(N, sh[N], m, mk)['pred'], y)[0] for N in NS for mk in 'ABC' for m in ('rule', 'knn', 'ridge')]
+    own = lambda m: [A.own(N, m, mk)['test'] - A.best(N, 4, m, mk)['test'] for N in NS for mk in 'ABC']
+    allown = own('nn1') + own('knn') + own('ridge') + own('lf3')
+    ridgeA = [A.own(N, 'ridge', 'A')['test'] for N in (4000, 8000)]; knnB = [A.own(N, 'knn', 'B')['test'] for N in (2000, 4000, 8000)]
+    L2, L24 = A.load(8000, 2, 'lf3'), A.load(8000, 24, 'lf3')
+    hrs, kw = A.X.load_series()
+    claims = [('test targets', '1320', len(y)), ('own lo', '-0.047', min(allown)), ('own hi', '0.040', max(allown)),
+              ('ridge A lo', '0.364', min(ridgeA)), ('ridge A hi', '0.365', max(ridgeA)), ('rule A', '0.386', A.best(1000, 4, 'rule', 'A')['test']),
+              ('knn B lo', '0.281', min(knnB)), ('knn B hi', '0.284', max(knnB)), ('interp B', '0.294', A.best(1000, 4, 'rule', 'B')['test']),
+              ('lf3 own lo', '-0.028', min(own('lf3'))), ('lf3 own hi', '0.014', max(own('lf3'))),
+              ('B-C lo', '0.117', -max(lf_bc)), ('B-C hi', '0.172', -min(lf_bc)), ('B-A lo', '0.127', -max(lf_ba)), ('B-A hi', '0.154', -min(lf_ba)),
+              ('vs 1-NN lo', '0.049', min(vs_nn)), ('vs 1-NN hi', '0.088', max(vs_nn)), ('vs refs lo', '0.029', min(vs_ref)), ('vs refs hi', '0.122', max(vs_ref)),
+              ('edu h2', '75', L2['fit_s']), ('edu h24', '122', L24['fit_s']),
+              ('query h2', '4.1', np.mean([L2['res'][f'lf3_soft|{m}']['lat_med_ms'] for m in 'ABC'])),
+              ('query h24', '8.4', np.mean([L24['res'][f'lf3_soft|{m}']['lat_med_ms'] for m in 'ABC'])),
+              ('max RAM', '71', max(A.load(N, h, 'lf3')['rss_peak_mb'] for N in NS for h in A.X.HS))]
+    for name, shown, val in claims: check('3.11b ' + name, shown, val)
+    CHECKED[0] += 1
+    if 'h = 2, 2, 4, 6, 6 and 6' not in sec or [sh[N] for N in NS] != [2, 2, 4, 6, 6, 6]: ISSUES.append(f'3.11b shared windows {[sh[N] for N in NS]}')
+    CHECKED[0] += 1
+    n = sum(1 for N in NS for h in A.X.HS for m in ('knn', 'ridge', 'lf3') if A.load(N, h, m) is not None)
+    if n != 108 or '108 runs' not in sec: ISSUES.append(f'3.11b runs {n}')
+    CHECKED[0] += 1
+    if not all(A.load(N, h, 'lf3')['frozen_ok'] for N in NS for h in A.X.HS): ISSUES.append('3.11b frozen check failed')
+
+
 if __name__ == '__main__':
-    part4_5(); claims(); extra(); exp11(); italian()
+    part4_5(); claims(); extra(); exp11(); exp11b(); italian()
     print(f'{CHECKED[0]} numbers / tables / sections checked, {len(ISSUES)} to review')
     for i in ISSUES: print(' -', i)
