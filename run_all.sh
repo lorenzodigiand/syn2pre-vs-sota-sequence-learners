@@ -49,6 +49,7 @@ run b2mix           exp10_b2mix.py        # Exp. 10: B2 mixed with B1 (~1 h)
 run neural_text     exp9_neural_text.py   # Exp. 9: neural text baselines without the time cap (~3 h)
 run exp11           exp11_two_sided.py all # Exp. 11 (feedback): what the second side adds; data/household_hourly.csv (~10 min, run on an idle machine)
 run exp11b          exp11b_window.py all  # Exp. 11 amendment: window size chosen on validation, h = 2..24 (~50 min)
+run exp11c          exp11c_detail.py all  # Exp. 11: one detail of the original code changed in memory; identical answers, timing (~25 min, idle machine)
 
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py

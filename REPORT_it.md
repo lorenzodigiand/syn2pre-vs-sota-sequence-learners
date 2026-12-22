@@ -759,6 +759,13 @@ La memoria di picco è circa 50 MB per ogni metodo, di cui 31 MB sono l’interp
 
 **Un dettaglio dell’implementazione cambiato, stesse interrogazioni.** Abbiamo ricronometrato le stesse interrogazioni con il nostro motore separato (§5.1), controllando prima le risposte. Sono **identiche** a ogni N (differenza massima 0,0 kW, stesse interrogazioni senza risposta). L’educazione è 3,8–8,4× più veloce e le interrogazioni 4–10× più veloci; solo dopo questo controllo il cambiamento si può chiamare un’accelerazione.
 
+**Un solo dettaglio del codice originale.** Il riscontro suggerisce di cambiare *un* dettaglio dell’implementazione, mentre il motore veloce ne cambia molti. Abbiamo quindi anche profilato il codice originale mentre risponde a interrogazioni congelate. Un’espressione in `synpre/coupled.py` (`execute`) spiccava: costruisce un registro diagnostico per testimone, il peso di ogni finestra memorizzata, con un ciclo Python su tutte, anche se quasi ogni testimone ha peso non nullo. Abbiamo sostituito solo quell’espressione con lo stesso dizionario costruito con conversioni vettoriali. Il cambiamento è fatto in memoria, nel processo dell’esperimento, come nell’Esperimento 5; nessun file della distribuzione cambia, e i checksum restano corretti (`experiments/exp11c_detail.py`). Per ogni N, un unico checkpoint educato ha risposto a tutte le 8460 interrogazioni di test (maschere A, B e C, morbida e top-1) tre volte: con il codice originale, con il cambiamento e di nuovo con l’originale.
+
+- **Stesse risposte:** l’**intero record restituito** (completamento, pesi e ogni campo diagnostico) è identico per 8460 interrogazioni su 8460 a ogni N, e lo stato congelato resta invariato.
+- **Accelerazione:** il tempo mediano per interrogazione scende del 5,1 % con N = 250, sale al 12,7 % con N = 4000 (2,68 → 2,34 ms) e al 21,5 % con N = 8000 (4,58 → 3,59 ms). Il confronto è con la media delle due prove dell’originale. Con N = 8000 quelle due prove differiscono già tra loro del 9 %, quindi quel valore è il meno preciso.
+
+Solo dopo il controllo delle risposte identiche parliamo di accelerazione. È reale ma modesta: il costo restante sta nel calcolo dell’attenzione stesso.
+
 **Un’interrogazione in cui LF3 e 1-NN non sono d’accordo** (N = 1000, maschera B, 14 marzo 2010 alle 12:00). LF3 vede solo i valori a t−2, t−1, t+1 e t+2: 1,15, 1,03, 1,76 e 1,03 kW. Il valore vero è 1,78 kW.
 
 - **L’1-NN** trova l’unica finestra di addestramento più vicina su quei quattro valori (0,91, 1,05, 1,86, 0,65 kW). Quella finestra aveva un picco di 3,81 kW in t, quindi l’1-NN risponde 3,81 kW.
@@ -1071,7 +1078,7 @@ L’esperimento chiesto nel riscontro conferma questo quadro su una sequenza rea
 
 # Appendice A — Riproducibilità
 
-Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5 e dell’Esperimento 11 con il suo emendamento (§3.11), e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (528 controlli, 0 incongruenze). I singoli passi sono:
+Tutto si può rigenerare con un solo comando dalla radice del progetto: `bash run_all.sh` (circa 27 ore su 16 thread), oppure `bash run_all.sh quick` (circa 7 ore, riusando i risultati lenti degli Esperimenti 3 e 4). Le versioni esatte dei pacchetti sono fissate in `requirements.txt`, e `experiments/README.md` associa ogni script alla sezione di questo report che produce. `experiments/audit_report.py` ricalcola dai file dei risultati i 237 numeri delle tabelle del testo principale della versione inglese e li confronta con il documento (0 incongruenze); `experiments/audit_attention.py` fa lo stesso per tabelle e numeri principali delle Parti 4–5 e dell’Esperimento 11 con il suo emendamento (§3.11), e confronta ogni tabella e i numeri di ogni sezione di questo report con la versione inglese (543 controlli, 0 incongruenze). I singoli passi sono:
 
 ```
 cd experiments
@@ -1101,6 +1108,7 @@ $PY exp11_two_sided.py all                         # Esp. 11: verifica sui bit +
 LANG_REPORT=it $PY analysis_exp11.py               # tabelle e figure dell’Esp. 11 (results_exp11_it.md)
 $PY exp11b_window.py all                           # emendamento all’Esp. 11: finestra scelta in validazione, h = 2..24 (~50 min)
 LANG_REPORT=it $PY analysis_exp11b.py              # sue tabelle e figura (results_exp11b_it.md)
+$PY exp11c_detail.py all                           # Esp. 11: un dettaglio del codice originale cambiato in memoria, risposte identiche, tempi (~25 min)
 EXTRA=1 $PY analysis_attn.py                        # figure e tabelle delle Parti 4-5 (inglese)
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # le stesse in italiano (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png

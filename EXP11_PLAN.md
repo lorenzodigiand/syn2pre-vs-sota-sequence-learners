@@ -128,3 +128,7 @@ on validation").
   - **Shared window:** for each N, one h for everyone, the one with the lowest validation MAE averaged over the four methods and three masks. Every comparison between methods, and B − C and B − A, is reported at this shared h, so each comparison uses identical visible positions, as the feedback asks.
 - **Budget:** the same as before (1 thread, a fresh process per run, 30 min and 4 GB). A run that hits a limit is recorded, and its h is left out of the selection at that N.
 - **Pilot row** (before the full grid): N = 1000, h = 24, LF3 soft attention: education 2.4 s, whole run 21 s, peak RAM 46 MB, stored state 0.6 MB, frozen check passed, validation MAE 0.602 / 0.546 / 0.624 kW on A / B / C. A consistency check at h = 4, N = 250 reproduced the first run's answers exactly (difference 0.0 on all 1,320 shared test hours, all four methods).
+
+## Last feedback item: one implementation detail
+
+Done after the runs above (`exp11c_detail.py`). Profiling picked one expression in the original `coupled.execute`, and it was changed in memory only. The whole returned record was compared on identical queries (original, changed, original again). Answers are identical on all 8,460 queries at every N, and queries are 5–22 % faster (report §3.11).

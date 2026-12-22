@@ -1,0 +1,24 @@
+{
+ "N": 500,
+ "queries": 8460,
+ "identical_records": 8460,
+ "identical_original_rerun": 8460,
+ "original_ms": {
+  "median": 0.5389770012698136,
+  "p95": 0.5848379983945051
+ },
+ "changed_ms": {
+  "median": 0.49527599912835285,
+  "p95": 0.5400824513344559
+ },
+ "original_rerun_ms": {
+  "median": 0.5379055000958033,
+  "p95": 0.5942190018686232
+ },
+ "frozen_ok": true,
+ "change": {
+  "old": "{str(j):float(a[j]) for j in ids}",
+  "new": "dict(zip(map(str,ids.tolist()),a[ids].tolist()))"
+ },
+ "syn2pre_files_changed": false
+}

@@ -759,6 +759,13 @@ Peak memory is about 50 MB for every method, of which 31 MB is the Python interp
 
 **One implementation detail changed, same queries.** We timed the same queries again with our separate engine (§5.1) and checked the answers first. They are **identical** at every N (largest difference 0.0 kW, the same unanswered queries). Education is 3.8–8.4× faster and queries 4–10× faster, so here, and only after that check, the change is a speed-up.
 
+**A single detail of the original code.** The feedback suggests changing *one* implementation detail, and the faster engine changes many. So we also profiled the original code answering frozen queries. One expression in `synpre/coupled.py` (`execute`) stood out: it builds a per-witness diagnostic record, the weight of every stored window, with a Python loop over all of them, even though almost every witness has a non-zero weight. We replaced only that expression with the same dictionary built by vectorised conversions. The change is made in memory, in the experiment's own process, as in Experiment 5; no file of the distribution changes, and the checksums still pass (`experiments/exp11c_detail.py`). For each N, one educated checkpoint answered all 8,460 test queries (masks A, B and C, soft and top-1) three times: with the original code, with the change, and with the original again.
+
+- **Same answers:** the **whole returned record** (completion, weights and every diagnostic field) is identical for 8,460 of 8,460 queries at every N, and the frozen state is unchanged.
+- **Speed-up:** the median query time falls by 5.1 % at N = 250, rising to 12.7 % at N = 4000 (2.68 → 2.34 ms) and 21.5 % at N = 8000 (4.58 → 3.59 ms). The comparison is against the mean of the two original runs. At N = 8000 those two runs themselves differ by 9 %, so that figure is the least precise.
+
+Only after the identical-answers check do we call this a speed-up. It is a real but modest one: the remaining cost lies in the attention computation itself.
+
 **A query where LF3 and 1-NN disagree** (N = 1000, mask B, 14 March 2010 at 12:00). LF3 sees only the values at t−2, t−1, t+1 and t+2: 1.15, 1.03, 1.76 and 1.03 kW. The true value is 1.78 kW.
 
 - **1-NN** finds the single training window closest on those four values (0.91, 1.05, 1.86, 0.65 kW). That window had a 3.81 kW spike at t, so 1-NN answers 3.81 kW.
@@ -1071,7 +1078,7 @@ The experiment requested in the feedback gives the same picture on a real sequen
 
 # Appendix A — Reproducibility
 
-Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5 and of Experiment 11 with its amendment (§3.11), and compares every table and every section’s numbers of the Italian report with this one (528 checks, 0 inconsistencies). The individual stages are:
+Everything can be regenerated with one command from the project root: `bash run_all.sh` (about 27 hours on 16 threads), or `bash run_all.sh quick` (about 7 hours, reusing the slow Experiment 3 and 4 results). Exact package versions are pinned in `requirements.txt`, and `experiments/README.md` maps every script to the section of this report it produces. `experiments/audit_report.py` recomputes the 237 numbers of the main-text tables from the result files and compares them with this document (0 inconsistencies); `experiments/audit_attention.py` does the same for the tables and headline numbers of Parts 4–5 and of Experiment 11 with its amendment (§3.11), and compares every table and every section’s numbers of the Italian report with this one (543 checks, 0 inconsistencies). The individual stages are:
 
 ```
 cd experiments
@@ -1101,6 +1108,7 @@ $PY exp11_two_sided.py all                         # Exp. 11: bits check + elect
 $PY analysis_exp11.py                              # Exp. 11 tables and figures (results_exp11.md)
 $PY exp11b_window.py all                           # Exp. 11 amendment: window size chosen on validation, h = 2..24 (~50 min)
 $PY analysis_exp11b.py                             # its tables and figure (results_exp11b.md)
+$PY exp11c_detail.py all                           # Exp. 11: one detail of the original code changed in memory, identical answers, timing (~25 min)
 EXTRA=1 $PY analysis_attn.py                        # Part 4-5 figures and results_attention.md
 LANG_REPORT=it EXTRA=1 $PY analysis_attn.py         # the same in Italian (*_it.png, results_attention_it.md)
 $PY diagram.py                                      # figures/architecture.png

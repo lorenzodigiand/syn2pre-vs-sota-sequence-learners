@@ -51,6 +51,7 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `analysis_exp11.py` | tables and figures for Exp. 11 (`../results_exp11.md`, Italian with `LANG_REPORT=it`; slide figures with `FIG_DIR`/`FIG_SCALE`) | §3.11, Appendix D |
 | `exp11b_window.py` | Exp. 11 amendment: the window (visible hours h = 2..24, same targets for every h) chosen on validation for every method; own and shared window (`results/exp11b/`) | §3.11 |
 | `analysis_exp11b.py` | its tables and figure (`../results_exp11b.md`, Italian with `LANG_REPORT=it`) | §3.11, Appendix D |
+| `exp11c_detail.py` | Exp. 11: one implementation detail of the original LF3 (`coupled.execute`'s per-witness record) changed in memory only; whole records compared on identical queries, A-B-A timing (`results/exp11c/`) | §3.11 |
 | `audit_attention.py` | checks the Part 4–5 tables and headline numbers against the results, and the Italian report against the English one (tables cell by cell, each section’s numbers) | — |
 | `figlang.py`, `figlang_it.json` | Italian versions of the Part 1–3 figures: with `FIG_LANG=it`, `plots.py` and `diagram.py` translate each figure’s texts at save time and write `*_it.png` | — |
 | `audit_report.py` | recomputes every number of the main-text tables from `results/` and compares with `REPORT.md` | — |

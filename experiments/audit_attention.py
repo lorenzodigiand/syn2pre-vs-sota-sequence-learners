@@ -312,7 +312,24 @@ def exp11b():
     if not all(A.load(N, h, 'lf3')['frozen_ok'] for N in NS for h in A.X.HS): ISSUES.append('3.11b frozen check failed')
 
 
+def exp11c():
+    """Section 3.11: one detail of the original code changed (results/exp11c)."""
+    sec = EN.split('**A single detail of the original code.**')[1].split('**A query where LF3 and 1-NN disagree**')[0]
+    R = {N: json.load(open(os.path.join(HERE, 'results', 'exp11c', f'N{N}.json'))) for N in (250, 500, 1000, 2000, 4000, 8000)}
+    base = lambda r: (r['original_ms']['median'] + r['original_rerun_ms']['median']) / 2
+    gain = lambda r: 100 * (1 - r['changed_ms']['median'] / base(r))
+    for N, shown in ((250, '5.1'), (4000, '12.7'), (8000, '21.5')): check(f'3.11c gain N={N}', shown, gain(R[N]))
+    for N, b, c in ((4000, '2.68', '2.34'), (8000, '4.58', '3.59')):
+        check(f'3.11c base N={N}', b, base(R[N])); check(f'3.11c changed N={N}', c, R[N]['changed_ms']['median'])
+    r8 = R[8000]; check('3.11c original runs differ N=8000 (%)', '9', 100 * abs(r8['original_rerun_ms']['median'] / r8['original_ms']['median'] - 1))
+    for N, r in R.items():
+        CHECKED[0] += 1
+        if not (r['identical_records'] == r['queries'] == 8460 and r['frozen_ok']): ISSUES.append(f'3.11c N={N}: not identical or not frozen')
+    CHECKED[0] += 1
+    if '8,460 of 8,460' not in sec: ISSUES.append('3.11c prose: count not found')
+
+
 if __name__ == '__main__':
-    part4_5(); claims(); extra(); exp11(); exp11b(); italian()
+    part4_5(); claims(); extra(); exp11(); exp11b(); exp11c(); italian()
     print(f'{CHECKED[0]} numbers / tables / sections checked, {len(ISSUES)} to review')
     for i in ISSUES: print(' -', i)
