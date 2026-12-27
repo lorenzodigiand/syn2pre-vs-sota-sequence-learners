@@ -14,8 +14,8 @@
 <li><b>Esatta</b>: votano solo gli schemi identici</li>
 <li><b>Top-1</b>: risponde solo il più vicino</li>
 <li><b>Nessuna</b>: nessun voto, conta solo quanto è frequente ogni simbolo</li>
-<li>Ognuna con <b>B2 acceso o spento</b>: 8 versioni</li>
+<li>Ognuna con <b>B2 accesa o spenta</b>: 8 versioni</li>
 </ul></div>
 </div>
-<aside>Il compito chiedeva come funziona l’attenzione in Syn²Pre. Curiosamente, la parola non compare mai nel suo codice. Ma il voto che ho appena descritto è proprio attenzione, la stessa idea dei Transformer. La domanda è lo schema con il buco, i candidati sono gli schemi memorizzati, ognuno riceve un peso in base a quanto è simile, e la risposta è la media pesata. Questo mi ha permesso di cambiarla in modo controllato: attenzione morbida, dove votano tutti; esatta, dove votano solo gli schemi identici; top-1, dove risponde solo il più vicino; oppure nessuna attenzione. Ognuna con B2 acceso o spento: in tutto otto versioni, e ho ripetuto ogni prova con ciascuna.</aside>
+<aside>Questo voto, in realtà, ha un nome: è attenzione. Nel codice la parola non compare mai, ma il meccanismo è lo stesso dei Transformer. Lo schema incompleto è la domanda, gli schemi in memoria sono i candidati, ognuno riceve un peso in base alla somiglianza, e la risposta è la loro media pesata. Averlo capito mi ha permesso di fare un esperimento preciso: modificare l’attenzione e vedere che cosa succede. Ne ho provate quattro forme. Quella morbida, in cui votano tutti; quella esatta, in cui votano solo gli schemi identici alla domanda; la top-1, in cui risponde soltanto il più simile; e infine nessuna attenzione. Ognuna l’ho provata con la tabella B2 accesa e spenta, quindi le versioni sono otto in tutto. Vediamo che cosa ne è venuto fuori, cominciando dal caso in cui la macchina dà il meglio di sé.</aside>
 </section>

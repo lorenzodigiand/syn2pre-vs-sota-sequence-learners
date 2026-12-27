@@ -6,13 +6,13 @@ import json, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOBS = {
  'en_short': {'2ae747ee96a9e78d75c17f513e4a36aa': 'exp11_example.png', '4c497f4f497aee88a0e0ba651840a03b': 'attn_exp1.png', '04bd6ae3ef8d61d98a5ac3c461f9cdc9': 'attn_exp4.png', '8d8b6bd30c516af39db6ae36f4f31975': 'tradeoff.png'},
- 'it_short': {'1d6fd11f8db3a7302ac3e518bbf5965e': 'exp11_example_it.png', '9250ad85a9c9ba9ae2e3e8ac14cbc44a': 'attn_exp1_it.png', 'aa0f16bbf3b9be38f63450d5db5bf16a': 'attn_exp4_it.png', '4a4277598c7426f229b64e0e6cb1e93d': 'tradeoff_it.png'},
+ 'it_short': {'1d6fd11f8db3a7302ac3e518bbf5965e': 'exp11_example_it.png', '34fa6d54d93fce900d2978d18924f487': 'attn_exp1_it.png', '20142739831d38673645f474d8995c93': 'attn_exp4_it.png', '53caf41c3da704ba753c53d01cea5860': 'tradeoff_it.png'},
  'en_long': {'fb8e8e005b140eb98662a1008e03bcad': 'exp11_example.png', 'f52bfe0f7fa32e07dce1879e59a62154': 'attn_exp1.png', 'e325ab544f2e59c23846d2158a79f023': 'attn_exp4.png', '0b867bc66ce1e38a0ab65dc8a6a5aac6': 'tradeoff.png',
              'a596074cb1552b2a55cded9a88968dd7': 'attn_exp3.png', '18e53af5b183877d903e3a2501e011db': 'exp2_chaos.png', 'eb83d87fc25e2f30f18c41709e65f487': 'exp7_timing.png',
              '375ec0679616569cc269a648345b808a': 'exp4_long_range.png', '9f43077a7f47f4225653ef6f71fced6a': 'exp8_tuning.png', '98cb39fae4dac39579aa4e24619bef7c': 'exp11_tradeoff.png'},
- 'it_long': {'21ee881546f19ef8bed38d75fec04e87': 'exp11_example_it.png', 'a3400b732c810940dc4127e34eb59e31': 'attn_exp1_it.png', '6be3d18dbfa331e2f62a0c361f256a9e': 'attn_exp4_it.png', 'c3966375e011256a84a972539de1016a': 'tradeoff_it.png',
-             '37441f8548af61ade2747a2356185051': 'attn_exp3_it.png', '02d9691c102f26479c5cbb51a2cf0f68': 'exp2_chaos_it.png', '71dc567fab716868581e7d9a1360aa35': 'exp7_timing_it.png',
-             'f8d251e7430c45a6b8862fd36b86d41c': 'exp4_long_range_it.png', '3d8bf2bf9e7b3298bbee71024a665654': 'exp8_tuning_it.png', '95494971649e878aa9b14ae273c3c464': 'exp11_tradeoff_it.png'}}
+ 'it_long': {'21ee881546f19ef8bed38d75fec04e87': 'exp11_example_it.png', '3c59ef3a2ccdb176f0bf70419ff702ca': 'attn_exp1_it.png', '5d6bf985f492261f2fdb2cd6b46fa2e6': 'attn_exp4_it.png', 'ba7a52f2455e34a519e6d6cba87e58f1': 'tradeoff_it.png',
+             'c4130c3b2a91d52cfe6a579b093869de': 'attn_exp3_it.png', '02d9691c102f26479c5cbb51a2cf0f68': 'exp2_chaos_it.png', '3d1fd7be1daffb99357dad5452d67391': 'exp7_timing_it.png',
+             '6b724b1eda2b14847f57536c178425b3': 'exp4_long_range_it.png', '8e93970bbfd2c3e003a18b58c88acd96': 'exp8_tuning_it.png', '95494971649e878aa9b14ae273c3c464': 'exp11_tradeoff_it.png'}}
 
 
 def connector(m):

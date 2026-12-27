@@ -8,15 +8,15 @@
 <li>Apprendere online, utilizzabile dopo poche centinaia di osservazioni</li>
 <li>Risposte da poter ricondurre ai dati in memoria</li>
 <li>Domande in qualunque direzione, senza riaddestramento: un solo stato congelato risponde sul passato e sui due lati</li>
-<li>Portatili: niente GPU, 15 MB, risposte sotto il ms; morbida, B2 spento o mescolato</li>
+<li>Portatili: niente GPU, 15 MB, risposte sotto il ms; attenzione morbida, B2 spenta o mescolata</li>
 </ul></div>
 <div class="card" style="--i:1;padding:48px;gap:28px"><p class="tag" style="color:#4A5568">Evitarla per</p>
 <ul class="list">
 <li>Segnali continui: reservoir computing e GP sono molto più accurati; sui consumi elettrici reali, ultimo valore, k-NN e ridge</li>
 <li>Dati grandi e ad alta entropia: n-grammi e LSTM restano più accurati</li>
 <li>Dipendenze più lunghe della finestra, o lunghezze mai viste</li>
-<li>Probabilità calibrate senza ritocchi</li>
+<li>Probabilità calibrate senza correzioni</li>
 </ul></div>
 </div>
-<aside>In pratica, quindi. Syn²Pre è lo strumento giusto per piccoli problemi simbolici, soprattutto regole deterministiche, e più di tutto quelle non lisce come la parità, dove si hanno poche centinaia di osservazioni, bisogna usarle subito e ogni risposta deve essere tracciabile. Una sola relazione appresa risponde anche a domande in avanti, all’indietro e di riempimento senza riaddestramento, e gira comodamente su un portatile. Va usata con attenzione morbida, con B2 spento o mescolato con un peso al massimo di metà. È lo strumento sbagliato per i segnali continui, per dati grandi ad alta entropia come il testo, per tutto ciò che dipende da un contesto oltre la finestra o dalla generalizzazione a lunghezze nuove, e ovunque servano probabilità calibrate senza aggiungere da sé uno smussamento.</aside>
+<aside>Conviene usarla quando i dati sono pochi e simbolici, soprattutto se seguono una regola deterministica; quando il modello deve essere pronto subito; quando ogni risposta deve poter essere ricondotta agli esempi; e quando servono domande di tipo diverso senza riaddestrare nulla, magari su un computer modesto. In quel caso il mio consiglio è l’attenzione morbida, con B2 spenta oppure mescolata al voto con un peso non superiore a un mezzo. Conviene invece scegliere altro per i segnali continui, compresi quelli reali come i consumi elettrici; per i testi lunghi e vari; per tutto ciò che va oltre la finestra o oltre le lunghezze già viste; e quando servono probabilità affidabili senza una calibrazione. Provo quindi a riassumere.</aside>
 </section>

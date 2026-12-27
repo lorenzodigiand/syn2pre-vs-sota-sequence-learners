@@ -4,14 +4,14 @@
 
 | variante | N=100 | N=300 | N=1000 | N=3000 | N=10000 |
 |---|---|---|---|---|---|
-| morbida, B2 spento | 0.764 ±0.014 / 0.49 | 0.910 ±0.009 / 0.29 | 0.938 ±0.008 / 0.27 | 0.945 ±0.005 / 0.23 | 0.945 ±0.005 / 0.22 |
-| morbida, B2 acceso | 0.556 ±0.018 / 0.69 | 0.644 ±0.021 / 0.66 | 0.774 ±0.020 / 0.55 | 0.900 ±0.009 / 0.34 | 0.940 ±0.006 / 0.23 |
-| esatta, B2 spento | 0.689 ±0.016 / 0.51 | 0.878 ±0.011 / 0.31 | 0.921 ±0.013 / 0.27 | 0.943 ±0.006 / 0.23 | 0.945 ±0.005 / 0.22 |
-| esatta, B2 acceso | 0.690 ±0.016 / 0.51 | 0.877 ±0.011 / 0.31 | 0.912 ±0.017 / 0.31 | 0.940 ±0.008 / 0.25 | 0.945 ±0.005 / 0.22 |
-| top-1, B2 spento | 0.707 ±0.020 / 0.63 | 0.896 ±0.010 / 0.34 | 0.922 ±0.015 / 0.28 | 0.941 ±0.008 / 0.23 | 0.945 ±0.005 / 0.21 |
-| top-1, B2 acceso | 0.559 ±0.018 / 0.69 | 0.643 ±0.021 / 0.65 | 0.774 ±0.020 / 0.54 | 0.900 ±0.009 / 0.33 | 0.940 ±0.006 / 0.23 |
-| nessuna, B2 spento | 0.495 ±0.011 / 0.69 | 0.499 ±0.008 / 0.69 | 0.495 ±0.011 / 0.69 | 0.502 ±0.012 / 0.69 | 0.502 ±0.012 / 0.69 |
-| nessuna, B2 acceso | 0.549 ±0.016 / 0.69 | 0.596 ±0.021 / 0.68 | 0.759 ±0.021 / 0.56 | 0.895 ±0.010 / 0.35 | 0.940 ±0.006 / 0.23 |
+| morbida, B2 spenta | 0.764 ±0.014 / 0.49 | 0.910 ±0.009 / 0.29 | 0.938 ±0.008 / 0.27 | 0.945 ±0.005 / 0.23 | 0.945 ±0.005 / 0.22 |
+| morbida, B2 accesa | 0.556 ±0.018 / 0.69 | 0.644 ±0.021 / 0.66 | 0.774 ±0.020 / 0.55 | 0.900 ±0.009 / 0.34 | 0.940 ±0.006 / 0.23 |
+| esatta, B2 spenta | 0.689 ±0.016 / 0.51 | 0.878 ±0.011 / 0.31 | 0.921 ±0.013 / 0.27 | 0.943 ±0.006 / 0.23 | 0.945 ±0.005 / 0.22 |
+| esatta, B2 accesa | 0.690 ±0.016 / 0.51 | 0.877 ±0.011 / 0.31 | 0.912 ±0.017 / 0.31 | 0.940 ±0.008 / 0.25 | 0.945 ±0.005 / 0.22 |
+| top-1, B2 spenta | 0.707 ±0.020 / 0.63 | 0.896 ±0.010 / 0.34 | 0.922 ±0.015 / 0.28 | 0.941 ±0.008 / 0.23 | 0.945 ±0.005 / 0.21 |
+| top-1, B2 accesa | 0.559 ±0.018 / 0.69 | 0.643 ±0.021 / 0.65 | 0.774 ±0.020 / 0.54 | 0.900 ±0.009 / 0.33 | 0.940 ±0.006 / 0.23 |
+| nessuna, B2 spenta | 0.495 ±0.011 / 0.69 | 0.499 ±0.008 / 0.69 | 0.495 ±0.011 / 0.69 | 0.502 ±0.012 / 0.69 | 0.502 ±0.012 / 0.69 |
+| nessuna, B2 accesa | 0.549 ±0.016 / 0.69 | 0.596 ±0.021 / 0.68 | 0.759 ±0.021 / 0.56 | 0.895 ±0.010 / 0.35 | 0.940 ±0.006 / 0.23 |
 | Kneser–Ney n-gram | 0.528 ±0.018 | 0.823 ±0.023 | 0.908 ±0.020 | 0.941 ±0.008 | 0.945 ±0.005 |
 | LSTM | 0.567 ±0.016 | 0.613 ±0.015 | 0.812 ±0.022 | 0.897 ±0.011 | 0.936 ±0.006 |
 | Transformer | 0.499 ±0.012 | 0.590 ±0.015 | 0.876 ±0.008 | 0.870 ±0.011 | 0.856 ±0.011 |
@@ -21,26 +21,26 @@
 
 | confronto | N=100 | N=300 | N=1000 | N=3000 | N=10000 |
 |---|---|---|---|---|---|
-| morbida, B2 acceso − morbida, B2 spento | **-0.208** | **-0.266** | **-0.163** | **-0.045** | **-0.005** |
-| morbida, B2 acceso − esatta, B2 spento | **-0.133** | **-0.234** | **-0.147** | **-0.043** | **-0.005** |
-| morbida, B2 acceso − esatta, B2 acceso | **-0.134** | **-0.233** | **-0.137** | **-0.040** | **-0.004** |
-| morbida, B2 acceso − top-1, B2 spento | **-0.151** | **-0.252** | **-0.148** | **-0.041** | **-0.005** |
-| morbida, B2 acceso − top-1, B2 acceso | -0.003 | +0.001 | +0.000 | -0.000 | +0.000 |
-| morbida, B2 acceso − nessuna, B2 spento | **+0.061** | **+0.145** | **+0.279** | **+0.398** | **+0.438** |
-| morbida, B2 acceso − nessuna, B2 acceso | **+0.007** | **+0.048** | **+0.015** | **+0.005** | +0.000 |
+| morbida, B2 accesa − morbida, B2 spenta | **-0.208** | **-0.266** | **-0.163** | **-0.045** | **-0.005** |
+| morbida, B2 accesa − esatta, B2 spenta | **-0.133** | **-0.234** | **-0.147** | **-0.043** | **-0.005** |
+| morbida, B2 accesa − esatta, B2 accesa | **-0.134** | **-0.233** | **-0.137** | **-0.040** | **-0.004** |
+| morbida, B2 accesa − top-1, B2 spenta | **-0.151** | **-0.252** | **-0.148** | **-0.041** | **-0.005** |
+| morbida, B2 accesa − top-1, B2 accesa | -0.003 | +0.001 | +0.000 | -0.000 | +0.000 |
+| morbida, B2 accesa − nessuna, B2 spenta | **+0.061** | **+0.145** | **+0.279** | **+0.398** | **+0.438** |
+| morbida, B2 accesa − nessuna, B2 accesa | **+0.007** | **+0.048** | **+0.015** | **+0.005** | +0.000 |
 
 ### Ablazione dell’attenzione — Exp. 1 pfa: accuratezza ± IC 95 % / log-loss calibrata (nat)
 
 | variante | N=100 | N=300 | N=1000 | N=3000 | N=10000 |
 |---|---|---|---|---|---|
-| morbida, B2 spento | 0.678 ±0.010 / 0.80 | 0.695 ±0.010 / 0.66 | 0.706 ±0.010 / 0.63 | 0.721 ±0.010 / 0.58 | 0.731 ±0.010 / 0.57 |
-| morbida, B2 acceso | 0.639 ±0.011 / 0.87 | 0.676 ±0.012 / 0.72 | 0.688 ±0.011 / 0.69 | 0.718 ±0.011 / 0.59 | 0.724 ±0.010 / 0.57 |
-| esatta, B2 spento | 0.661 ±0.010 / 0.82 | 0.693 ±0.011 / 0.67 | 0.704 ±0.011 / 0.64 | 0.721 ±0.010 / 0.58 | 0.730 ±0.010 / 0.56 |
-| esatta, B2 acceso | 0.673 ±0.009 / 0.81 | 0.697 ±0.011 / 0.67 | 0.706 ±0.011 / 0.64 | 0.722 ±0.010 / 0.58 | 0.730 ±0.010 / 0.56 |
-| top-1, B2 spento | 0.677 ±0.010 / 0.98 | 0.689 ±0.010 / 0.96 | 0.711 ±0.011 / 0.92 | 0.720 ±0.011 / 0.90 | 0.726 ±0.011 / 0.89 |
-| top-1, B2 acceso | 0.639 ±0.011 / 1.05 | 0.668 ±0.012 / 1.00 | 0.696 ±0.011 / 0.95 | 0.719 ±0.010 / 0.90 | 0.729 ±0.010 / 0.88 |
-| nessuna, B2 spento | 0.427 ±0.009 / 1.23 | 0.429 ±0.009 / 1.23 | 0.429 ±0.009 / 1.22 | 0.429 ±0.009 / 1.22 | 0.429 ±0.009 / 1.22 |
-| nessuna, B2 acceso | 0.620 ±0.010 / 0.86 | 0.683 ±0.011 / 0.72 | 0.693 ±0.011 / 0.69 | 0.718 ±0.011 / 0.59 | 0.724 ±0.010 / 0.57 |
+| morbida, B2 spenta | 0.678 ±0.010 / 0.80 | 0.695 ±0.010 / 0.66 | 0.706 ±0.010 / 0.63 | 0.721 ±0.010 / 0.58 | 0.731 ±0.010 / 0.57 |
+| morbida, B2 accesa | 0.639 ±0.011 / 0.87 | 0.676 ±0.012 / 0.72 | 0.688 ±0.011 / 0.69 | 0.718 ±0.011 / 0.59 | 0.724 ±0.010 / 0.57 |
+| esatta, B2 spenta | 0.661 ±0.010 / 0.82 | 0.693 ±0.011 / 0.67 | 0.704 ±0.011 / 0.64 | 0.721 ±0.010 / 0.58 | 0.730 ±0.010 / 0.56 |
+| esatta, B2 accesa | 0.673 ±0.009 / 0.81 | 0.697 ±0.011 / 0.67 | 0.706 ±0.011 / 0.64 | 0.722 ±0.010 / 0.58 | 0.730 ±0.010 / 0.56 |
+| top-1, B2 spenta | 0.677 ±0.010 / 0.98 | 0.689 ±0.010 / 0.96 | 0.711 ±0.011 / 0.92 | 0.720 ±0.011 / 0.90 | 0.726 ±0.011 / 0.89 |
+| top-1, B2 accesa | 0.639 ±0.011 / 1.05 | 0.668 ±0.012 / 1.00 | 0.696 ±0.011 / 0.95 | 0.719 ±0.010 / 0.90 | 0.729 ±0.010 / 0.88 |
+| nessuna, B2 spenta | 0.427 ±0.009 / 1.23 | 0.429 ±0.009 / 1.23 | 0.429 ±0.009 / 1.22 | 0.429 ±0.009 / 1.22 | 0.429 ±0.009 / 1.22 |
+| nessuna, B2 accesa | 0.620 ±0.010 / 0.86 | 0.683 ±0.011 / 0.72 | 0.693 ±0.011 / 0.69 | 0.718 ±0.011 / 0.59 | 0.724 ±0.010 / 0.57 |
 | Kneser–Ney n-gram | 0.669 ±0.011 | 0.679 ±0.011 | 0.707 ±0.010 | 0.724 ±0.010 | 0.726 ±0.011 |
 | LSTM | 0.631 ±0.010 | 0.693 ±0.010 | 0.712 ±0.010 | 0.729 ±0.009 | 0.734 ±0.009 |
 | Transformer | 0.491 ±0.012 | 0.629 ±0.011 | 0.708 ±0.010 | 0.725 ±0.010 | 0.733 ±0.009 |
@@ -50,51 +50,51 @@
 
 | confronto | N=100 | N=300 | N=1000 | N=3000 | N=10000 |
 |---|---|---|---|---|---|
-| morbida, B2 acceso − morbida, B2 spento | **-0.038** | **-0.019** | **-0.018** | **-0.003** | **-0.007** |
-| morbida, B2 acceso − esatta, B2 spento | **-0.021** | **-0.017** | **-0.017** | **-0.003** | **-0.006** |
-| morbida, B2 acceso − esatta, B2 acceso | **-0.033** | **-0.021** | **-0.019** | **-0.003** | **-0.006** |
-| morbida, B2 acceso − top-1, B2 spento | **-0.037** | **-0.013** | **-0.024** | -0.002 | -0.003 |
-| morbida, B2 acceso − top-1, B2 acceso | +0.000 | **+0.008** | **-0.009** | -0.001 | **-0.005** |
-| morbida, B2 acceso − nessuna, B2 spento | **+0.213** | **+0.247** | **+0.259** | **+0.290** | **+0.295** |
-| morbida, B2 acceso − nessuna, B2 acceso | **+0.020** | **-0.007** | **-0.005** | +0.000 | +0.000 |
+| morbida, B2 accesa − morbida, B2 spenta | **-0.038** | **-0.019** | **-0.018** | **-0.003** | **-0.007** |
+| morbida, B2 accesa − esatta, B2 spenta | **-0.021** | **-0.017** | **-0.017** | **-0.003** | **-0.006** |
+| morbida, B2 accesa − esatta, B2 accesa | **-0.033** | **-0.021** | **-0.019** | **-0.003** | **-0.006** |
+| morbida, B2 accesa − top-1, B2 spenta | **-0.037** | **-0.013** | **-0.024** | -0.002 | -0.003 |
+| morbida, B2 accesa − top-1, B2 accesa | +0.000 | **+0.008** | **-0.009** | -0.001 | **-0.005** |
+| morbida, B2 accesa − nessuna, B2 spenta | **+0.213** | **+0.247** | **+0.259** | **+0.290** | **+0.295** |
+| morbida, B2 accesa − nessuna, B2 accesa | **+0.020** | **-0.007** | **-0.005** | +0.000 | +0.000 |
 
 ### Ablazione dell’attenzione — Exp. 2: NRMSE a un passo (media geometrica di 3 semi) / tempo di previsione valido (tempi di Lyapunov, Lorenz)
 
 | sistema | variante | N=250 | N=500 | N=1000 | N=2000 | N=4000 |
 |---|---|---|---|---|---|---|
-| mg0.0 | morbida, B2 spento | 0.1152 | 0.0565 | 0.0437 | 0.0288 | 0.0188 |
-| mg0.0 | morbida, B2 acceso | 0.3907 | 0.2586 | 0.4007 | 0.2346 | 0.2041 |
-| mg0.0 | top-1, B2 spento | 0.1335 | 0.0736 | 0.0552 | 0.0370 | 0.0240 |
-| mg0.0 | top-1, B2 acceso | 0.3912 | 0.2590 | 0.4008 | 0.2346 | 0.2081 |
-| mg0.0 | nessuna, B2 spento | 1.0002 | 1.0002 | 1.0000 | 1.0000 | 1.0000 |
-| mg0.0 | nessuna, B2 acceso | 0.3997 | 0.2685 | 0.4049 | 0.2449 | 0.2078 |
-| mg0.05 | morbida, B2 spento | 0.1331 | 0.0937 | 0.0826 | 0.0727 | 0.0679 |
-| mg0.05 | morbida, B2 acceso | 0.3582 | 0.2749 | 0.3113 | 0.1890 | 0.1876 |
-| mg0.05 | top-1, B2 spento | 0.1575 | 0.1182 | 0.1036 | 0.0950 | 0.0886 |
-| mg0.05 | top-1, B2 acceso | 0.3586 | 0.2751 | 0.3115 | 0.1890 | 0.1876 |
-| mg0.05 | nessuna, B2 spento | 1.0002 | 1.0002 | 1.0000 | 1.0000 | 1.0000 |
-| mg0.05 | nessuna, B2 acceso | 0.3694 | 0.2849 | 0.3141 | 0.1923 | 0.1935 |
-| lorenz | morbida, B2 spento | 0.0912 / 0.9 | 0.0480 / 1.0 | 0.0365 / 1.4 | 0.0229 / 2.0 | 0.0148 / 2.2 |
-| lorenz | morbida, B2 acceso | 0.3718 | 0.3956 | 0.4733 | 0.3812 | 0.3950 |
-| lorenz | top-1, B2 spento | 0.0994 / 0.9 | 0.0556 / 1.1 | 0.0428 / 1.5 | 0.0274 / 2.0 | 0.0188 / 2.1 |
-| lorenz | top-1, B2 acceso | 0.3702 | 0.3968 | 0.4734 | 0.3812 | 0.3950 |
-| lorenz | nessuna, B2 spento | 0.6546 / 0.0 | 0.6331 / 0.0 | 0.6256 / 0.0 | 0.6183 / 0.0 | 0.6167 / 0.0 |
-| lorenz | nessuna, B2 acceso | 0.3871 | 0.4112 | 0.4912 | 0.4007 | 0.4055 |
+| mg0.0 | morbida, B2 spenta | 0.1152 | 0.0565 | 0.0437 | 0.0288 | 0.0188 |
+| mg0.0 | morbida, B2 accesa | 0.3907 | 0.2586 | 0.4007 | 0.2346 | 0.2041 |
+| mg0.0 | top-1, B2 spenta | 0.1335 | 0.0736 | 0.0552 | 0.0370 | 0.0240 |
+| mg0.0 | top-1, B2 accesa | 0.3912 | 0.2590 | 0.4008 | 0.2346 | 0.2081 |
+| mg0.0 | nessuna, B2 spenta | 1.0002 | 1.0002 | 1.0000 | 1.0000 | 1.0000 |
+| mg0.0 | nessuna, B2 accesa | 0.3997 | 0.2685 | 0.4049 | 0.2449 | 0.2078 |
+| mg0.05 | morbida, B2 spenta | 0.1331 | 0.0937 | 0.0826 | 0.0727 | 0.0679 |
+| mg0.05 | morbida, B2 accesa | 0.3582 | 0.2749 | 0.3113 | 0.1890 | 0.1876 |
+| mg0.05 | top-1, B2 spenta | 0.1575 | 0.1182 | 0.1036 | 0.0950 | 0.0886 |
+| mg0.05 | top-1, B2 accesa | 0.3586 | 0.2751 | 0.3115 | 0.1890 | 0.1876 |
+| mg0.05 | nessuna, B2 spenta | 1.0002 | 1.0002 | 1.0000 | 1.0000 | 1.0000 |
+| mg0.05 | nessuna, B2 accesa | 0.3694 | 0.2849 | 0.3141 | 0.1923 | 0.1935 |
+| lorenz | morbida, B2 spenta | 0.0912 / 0.9 | 0.0480 / 1.0 | 0.0365 / 1.4 | 0.0229 / 2.0 | 0.0148 / 2.2 |
+| lorenz | morbida, B2 accesa | 0.3718 | 0.3956 | 0.4733 | 0.3812 | 0.3950 |
+| lorenz | top-1, B2 spenta | 0.0994 / 0.9 | 0.0556 / 1.1 | 0.0428 / 1.5 | 0.0274 / 2.0 | 0.0188 / 2.1 |
+| lorenz | top-1, B2 accesa | 0.3702 | 0.3968 | 0.4734 | 0.3812 | 0.3950 |
+| lorenz | nessuna, B2 spenta | 0.6546 / 0.0 | 0.6331 / 0.0 | 0.6256 / 0.0 | 0.6183 / 0.0 | 0.6167 / 0.0 |
+| lorenz | nessuna, B2 accesa | 0.3871 | 0.4112 | 0.4912 | 0.4007 | 0.4055 |
 
 ### Ablazione dell’attenzione — Exp. 3 testo: accuratezza / bpc calibrati (ordine scelto in validazione, copertura)
 
-Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore ottimizzato. Baseline: esecuzioni v1 (bpc non calibrati).
+Syn²Pre ora addestrata fino all’intero corpus di 391k caratteri con il motore ottimizzato. Baseline: esecuzioni v1 (bpc non calibrati).
 
 | variante | N=2000 | N=8000 | N=32000 | N=128000 | N=391186 |
 |---|---|---|---|---|---|
-| morbida, B2 spento | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.652 / 1.94 (k=4, cov 1.00) |
-| morbida, B2 acceso | 0.195 / 4.41 (k=2, cov 1.00) | 0.343 / 3.84 (k=2, cov 1.00) | 0.469 / 3.06 (k=2, cov 1.00) | 0.517 / 2.89 (k=3, cov 1.00) | 0.595 / 2.42 (k=3, cov 1.00) |
-| esatta, B2 spento | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.646 / 1.96 (k=4, cov 0.98) |
-| esatta, B2 acceso | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.671 / 1.93 (k=4, cov 0.98) |
-| top-1, B2 spento | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.650 / 2.61 (k=4, cov 1.00) |
-| top-1, B2 acceso | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.572 / 3.03 (k=4, cov 1.00) |
-| nessuna, B2 spento | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=4, cov 1.00) |
-| nessuna, B2 acceso | 0.176 / 4.45 (k=2, cov 1.00) | 0.323 / 3.90 (k=2, cov 1.00) | 0.462 / 3.09 (k=2, cov 1.00) | 0.499 / 3.02 (k=3, cov 1.00) | 0.581 / 2.49 (k=3, cov 1.00) |
+| morbida, B2 spenta | 0.339 / 3.87 (k=3, cov 1.00) | 0.454 / 3.08 (k=3, cov 1.00) | 0.531 / 2.55 (k=3, cov 1.00) | 0.621 / 2.14 (k=4, cov 1.00) | 0.652 / 1.94 (k=4, cov 1.00) |
+| morbida, B2 accesa | 0.195 / 4.41 (k=2, cov 1.00) | 0.343 / 3.84 (k=2, cov 1.00) | 0.469 / 3.06 (k=2, cov 1.00) | 0.517 / 2.89 (k=3, cov 1.00) | 0.595 / 2.42 (k=3, cov 1.00) |
+| esatta, B2 spenta | 0.276 / 3.88 (k=3, cov 0.59) | 0.426 / 3.17 (k=3, cov 0.82) | 0.513 / 2.62 (k=3, cov 0.92) | 0.577 / 2.12 (k=3, cov 0.98) | 0.646 / 1.96 (k=4, cov 0.98) |
+| esatta, B2 accesa | 0.339 / 3.81 (k=2, cov 0.90) | 0.453 / 3.19 (k=3, cov 0.82) | 0.530 / 2.59 (k=2, cov 0.97) | 0.624 / 2.11 (k=3, cov 0.98) | 0.671 / 1.93 (k=4, cov 0.98) |
+| top-1, B2 spenta | 0.325 / 4.07 (k=3, cov 1.00) | 0.445 / 3.62 (k=4, cov 1.00) | 0.534 / 3.27 (k=4, cov 1.00) | 0.617 / 2.80 (k=4, cov 1.00) | 0.650 / 2.61 (k=4, cov 1.00) |
+| top-1, B2 accesa | 0.196 / 4.44 (k=2, cov 1.00) | 0.341 / 3.98 (k=2, cov 1.00) | 0.468 / 3.57 (k=2, cov 1.00) | 0.518 / 3.27 (k=3, cov 1.00) | 0.572 / 3.03 (k=4, cov 1.00) |
+| nessuna, B2 spenta | 0.151 / 4.58 (k=3, cov 1.00) | 0.151 / 4.51 (k=4, cov 1.00) | 0.151 / 4.54 (k=4, cov 1.00) | 0.151 / 4.50 (k=4, cov 1.00) | 0.151 / 4.45 (k=4, cov 1.00) |
+| nessuna, B2 accesa | 0.176 / 4.45 (k=2, cov 1.00) | 0.323 / 3.90 (k=2, cov 1.00) | 0.462 / 3.09 (k=2, cov 1.00) | 0.499 / 3.02 (k=3, cov 1.00) | 0.581 / 2.49 (k=3, cov 1.00) |
 | Kneser–Ney n-gram | 0.367 / 3.47 | 0.512 / 2.76 | 0.588 / 2.21 | 0.644 / 1.78 | 0.697 / 1.52 |
 | LSTM | 0.310 / 4.69 | 0.457 / 3.01 | 0.565 / 2.31 | 0.641 / 1.75 | 0.698 / 1.46 |
 | Transformer | 0.222 / 4.11 | 0.345 / 3.54 | 0.534 / 2.62 | 0.614 / 1.83 | 0.615 / 1.79 |
@@ -121,134 +121,134 @@ Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore
 
 | compito | T / n | finestra | variante | A | B |
 |---|---|---|---|---|---|
-| counting | 12 | 2 | morbida, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 2 | morbida, B2 acceso | 0.08 | 0.00 |
-| counting | 12 | 2 | esatta, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 2 | esatta, B2 acceso | 0.08 | 0.00 |
-| counting | 12 | 2 | top-1, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 2 | top-1, B2 acceso | 0.08 | 0.00 |
-| counting | 12 | 2 | nessuna, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 2 | nessuna, B2 acceso | 0.08 | 0.00 |
-| counting | 12 | 4 | morbida, B2 spento | 0.08 | 0.00 |
-| counting | 12 | 4 | morbida, B2 acceso | 0.17 | 0.00 |
-| counting | 12 | 4 | esatta, B2 spento | 0.08 | 0.00 |
-| counting | 12 | 4 | esatta, B2 acceso | 0.17 | 0.00 |
-| counting | 12 | 4 | top-1, B2 spento | 0.08 | 0.00 |
-| counting | 12 | 4 | top-1, B2 acceso | 0.17 | 0.00 |
-| counting | 12 | 4 | nessuna, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 4 | nessuna, B2 acceso | 0.17 | 0.00 |
-| counting | 12 | 8 | morbida, B2 spento | 0.25 | 0.00 |
-| counting | 12 | 8 | morbida, B2 acceso | 0.33 | 0.00 |
-| counting | 12 | 8 | esatta, B2 spento | 0.25 | 0.00 |
-| counting | 12 | 8 | esatta, B2 acceso | 0.33 | 0.00 |
-| counting | 12 | 8 | top-1, B2 spento | 0.25 | 0.00 |
-| counting | 12 | 8 | top-1, B2 acceso | 0.33 | 0.00 |
-| counting | 12 | 8 | nessuna, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 8 | nessuna, B2 acceso | 0.33 | 0.00 |
-| counting | 12 | 16 | morbida, B2 spento | 0.67 | 0.00 |
-| counting | 12 | 16 | morbida, B2 acceso | 0.75 | 0.00 |
-| counting | 12 | 16 | esatta, B2 spento | 0.67 | 0.00 |
-| counting | 12 | 16 | esatta, B2 acceso | 0.75 | 0.00 |
-| counting | 12 | 16 | top-1, B2 spento | 0.67 | 0.00 |
-| counting | 12 | 16 | top-1, B2 acceso | 0.75 | 0.00 |
-| counting | 12 | 16 | nessuna, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 16 | nessuna, B2 acceso | 0.75 | 0.00 |
-| counting | 12 | 25 | morbida, B2 spento | 1.00 | 0.00 |
-| counting | 12 | 25 | morbida, B2 acceso | 1.00 | 0.00 |
-| counting | 12 | 25 | esatta, B2 spento | 1.00 | 0.00 |
-| counting | 12 | 25 | esatta, B2 acceso | 1.00 | 0.00 |
-| counting | 12 | 25 | top-1, B2 spento | 1.00 | 0.00 |
-| counting | 12 | 25 | top-1, B2 acceso | 1.00 | 0.00 |
-| counting | 12 | 25 | nessuna, B2 spento | 0.00 | 0.00 |
-| counting | 12 | 25 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 4 | morbida, B2 spento | 1.00 | 1.00 |
-| recall | 0 | 4 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 4 | esatta, B2 spento | 1.00 | 0.00 |
-| recall | 0 | 4 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 4 | top-1, B2 spento | 1.00 | 0.00 |
-| recall | 0 | 4 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 4 | nessuna, B2 spento | 0.00 | 0.05 |
-| recall | 0 | 4 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 8 | morbida, B2 spento | 1.00 | 0.00 |
-| recall | 0 | 8 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 8 | esatta, B2 spento | 1.00 | 0.00 |
-| recall | 0 | 8 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 8 | top-1, B2 spento | 1.00 | 0.00 |
-| recall | 0 | 8 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 0 | 8 | nessuna, B2 spento | 0.00 | 0.05 |
-| recall | 0 | 8 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 4 | morbida, B2 spento | 0.03 | 0.00 |
-| recall | 5 | 4 | morbida, B2 acceso | 0.03 | 0.00 |
-| recall | 5 | 4 | esatta, B2 spento | 0.01 | 0.00 |
-| recall | 5 | 4 | esatta, B2 acceso | 0.01 | 0.00 |
-| recall | 5 | 4 | top-1, B2 spento | 0.03 | 0.00 |
-| recall | 5 | 4 | top-1, B2 acceso | 0.03 | 0.00 |
-| recall | 5 | 4 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 5 | 4 | nessuna, B2 acceso | 0.02 | 0.00 |
-| recall | 5 | 8 | morbida, B2 spento | 0.11 | 0.00 |
-| recall | 5 | 8 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 8 | esatta, B2 spento | 0.09 | 0.00 |
-| recall | 5 | 8 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 8 | top-1, B2 spento | 0.11 | 0.00 |
-| recall | 5 | 8 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 8 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 5 | 8 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 9 | morbida, B2 spento | 1.00 | 1.00 |
-| recall | 5 | 9 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 9 | esatta, B2 spento | 1.00 | 0.00 |
-| recall | 5 | 9 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 9 | top-1, B2 spento | 1.00 | 0.00 |
-| recall | 5 | 9 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 5 | 9 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 5 | 9 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 20 | 4 | morbida, B2 spento | 0.03 | 0.00 |
-| recall | 20 | 4 | morbida, B2 acceso | 0.03 | 0.00 |
-| recall | 20 | 4 | esatta, B2 spento | 0.01 | 0.00 |
-| recall | 20 | 4 | esatta, B2 acceso | 0.01 | 0.00 |
-| recall | 20 | 4 | top-1, B2 spento | 0.03 | 0.00 |
-| recall | 20 | 4 | top-1, B2 acceso | 0.03 | 0.00 |
-| recall | 20 | 4 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 20 | 4 | nessuna, B2 acceso | 0.02 | 0.00 |
-| recall | 20 | 8 | morbida, B2 spento | 0.03 | 0.00 |
-| recall | 20 | 8 | morbida, B2 acceso | 0.03 | 0.00 |
-| recall | 20 | 8 | esatta, B2 spento | 0.01 | 0.00 |
-| recall | 20 | 8 | esatta, B2 acceso | 0.01 | 0.00 |
-| recall | 20 | 8 | top-1, B2 spento | 0.03 | 0.00 |
-| recall | 20 | 8 | top-1, B2 acceso | 0.03 | 0.00 |
-| recall | 20 | 8 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 20 | 8 | nessuna, B2 acceso | 0.02 | 0.00 |
-| recall | 20 | 24 | morbida, B2 spento | 1.00 | 1.00 |
-| recall | 20 | 24 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 20 | 24 | esatta, B2 spento | 1.00 | 0.00 |
-| recall | 20 | 24 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 20 | 24 | top-1, B2 spento | 1.00 | 0.00 |
-| recall | 20 | 24 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 20 | 24 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 20 | 24 | nessuna, B2 acceso | 1.00 | 0.00 |
-| recall | 50 | 4 | morbida, B2 spento | 0.03 | 0.00 |
-| recall | 50 | 4 | morbida, B2 acceso | 0.03 | 0.00 |
-| recall | 50 | 4 | esatta, B2 spento | 0.01 | 0.00 |
-| recall | 50 | 4 | esatta, B2 acceso | 0.01 | 0.00 |
-| recall | 50 | 4 | top-1, B2 spento | 0.03 | 0.00 |
-| recall | 50 | 4 | top-1, B2 acceso | 0.03 | 0.00 |
-| recall | 50 | 4 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 50 | 4 | nessuna, B2 acceso | 0.02 | 0.00 |
-| recall | 50 | 8 | morbida, B2 spento | 0.03 | 0.00 |
-| recall | 50 | 8 | morbida, B2 acceso | 0.03 | 0.00 |
-| recall | 50 | 8 | esatta, B2 spento | 0.01 | 0.00 |
-| recall | 50 | 8 | esatta, B2 acceso | 0.01 | 0.00 |
-| recall | 50 | 8 | top-1, B2 spento | 0.03 | 0.00 |
-| recall | 50 | 8 | top-1, B2 acceso | 0.03 | 0.00 |
-| recall | 50 | 8 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 50 | 8 | nessuna, B2 acceso | 0.02 | 0.00 |
-| recall | 50 | 54 | morbida, B2 spento | 1.00 | 1.00 |
-| recall | 50 | 54 | morbida, B2 acceso | 1.00 | 0.00 |
-| recall | 50 | 54 | esatta, B2 spento | 1.00 | 0.00 |
-| recall | 50 | 54 | esatta, B2 acceso | 1.00 | 0.00 |
-| recall | 50 | 54 | top-1, B2 spento | 1.00 | 0.00 |
-| recall | 50 | 54 | top-1, B2 acceso | 1.00 | 0.00 |
-| recall | 50 | 54 | nessuna, B2 spento | 0.00 | 0.00 |
-| recall | 50 | 54 | nessuna, B2 acceso | 1.00 | 0.00 |
+| counting | 12 | 2 | morbida, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 2 | morbida, B2 accesa | 0.08 | 0.00 |
+| counting | 12 | 2 | esatta, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 2 | esatta, B2 accesa | 0.08 | 0.00 |
+| counting | 12 | 2 | top-1, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 2 | top-1, B2 accesa | 0.08 | 0.00 |
+| counting | 12 | 2 | nessuna, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 2 | nessuna, B2 accesa | 0.08 | 0.00 |
+| counting | 12 | 4 | morbida, B2 spenta | 0.08 | 0.00 |
+| counting | 12 | 4 | morbida, B2 accesa | 0.17 | 0.00 |
+| counting | 12 | 4 | esatta, B2 spenta | 0.08 | 0.00 |
+| counting | 12 | 4 | esatta, B2 accesa | 0.17 | 0.00 |
+| counting | 12 | 4 | top-1, B2 spenta | 0.08 | 0.00 |
+| counting | 12 | 4 | top-1, B2 accesa | 0.17 | 0.00 |
+| counting | 12 | 4 | nessuna, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 4 | nessuna, B2 accesa | 0.17 | 0.00 |
+| counting | 12 | 8 | morbida, B2 spenta | 0.25 | 0.00 |
+| counting | 12 | 8 | morbida, B2 accesa | 0.33 | 0.00 |
+| counting | 12 | 8 | esatta, B2 spenta | 0.25 | 0.00 |
+| counting | 12 | 8 | esatta, B2 accesa | 0.33 | 0.00 |
+| counting | 12 | 8 | top-1, B2 spenta | 0.25 | 0.00 |
+| counting | 12 | 8 | top-1, B2 accesa | 0.33 | 0.00 |
+| counting | 12 | 8 | nessuna, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 8 | nessuna, B2 accesa | 0.33 | 0.00 |
+| counting | 12 | 16 | morbida, B2 spenta | 0.67 | 0.00 |
+| counting | 12 | 16 | morbida, B2 accesa | 0.75 | 0.00 |
+| counting | 12 | 16 | esatta, B2 spenta | 0.67 | 0.00 |
+| counting | 12 | 16 | esatta, B2 accesa | 0.75 | 0.00 |
+| counting | 12 | 16 | top-1, B2 spenta | 0.67 | 0.00 |
+| counting | 12 | 16 | top-1, B2 accesa | 0.75 | 0.00 |
+| counting | 12 | 16 | nessuna, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 16 | nessuna, B2 accesa | 0.75 | 0.00 |
+| counting | 12 | 25 | morbida, B2 spenta | 1.00 | 0.00 |
+| counting | 12 | 25 | morbida, B2 accesa | 1.00 | 0.00 |
+| counting | 12 | 25 | esatta, B2 spenta | 1.00 | 0.00 |
+| counting | 12 | 25 | esatta, B2 accesa | 1.00 | 0.00 |
+| counting | 12 | 25 | top-1, B2 spenta | 1.00 | 0.00 |
+| counting | 12 | 25 | top-1, B2 accesa | 1.00 | 0.00 |
+| counting | 12 | 25 | nessuna, B2 spenta | 0.00 | 0.00 |
+| counting | 12 | 25 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 4 | morbida, B2 spenta | 1.00 | 1.00 |
+| recall | 0 | 4 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 4 | esatta, B2 spenta | 1.00 | 0.00 |
+| recall | 0 | 4 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 4 | top-1, B2 spenta | 1.00 | 0.00 |
+| recall | 0 | 4 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 4 | nessuna, B2 spenta | 0.00 | 0.05 |
+| recall | 0 | 4 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 8 | morbida, B2 spenta | 1.00 | 0.00 |
+| recall | 0 | 8 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 8 | esatta, B2 spenta | 1.00 | 0.00 |
+| recall | 0 | 8 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 8 | top-1, B2 spenta | 1.00 | 0.00 |
+| recall | 0 | 8 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 0 | 8 | nessuna, B2 spenta | 0.00 | 0.05 |
+| recall | 0 | 8 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 4 | morbida, B2 spenta | 0.03 | 0.00 |
+| recall | 5 | 4 | morbida, B2 accesa | 0.03 | 0.00 |
+| recall | 5 | 4 | esatta, B2 spenta | 0.01 | 0.00 |
+| recall | 5 | 4 | esatta, B2 accesa | 0.01 | 0.00 |
+| recall | 5 | 4 | top-1, B2 spenta | 0.03 | 0.00 |
+| recall | 5 | 4 | top-1, B2 accesa | 0.03 | 0.00 |
+| recall | 5 | 4 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 5 | 4 | nessuna, B2 accesa | 0.02 | 0.00 |
+| recall | 5 | 8 | morbida, B2 spenta | 0.11 | 0.00 |
+| recall | 5 | 8 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 8 | esatta, B2 spenta | 0.09 | 0.00 |
+| recall | 5 | 8 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 8 | top-1, B2 spenta | 0.11 | 0.00 |
+| recall | 5 | 8 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 8 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 5 | 8 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 9 | morbida, B2 spenta | 1.00 | 1.00 |
+| recall | 5 | 9 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 9 | esatta, B2 spenta | 1.00 | 0.00 |
+| recall | 5 | 9 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 9 | top-1, B2 spenta | 1.00 | 0.00 |
+| recall | 5 | 9 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 5 | 9 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 5 | 9 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 20 | 4 | morbida, B2 spenta | 0.03 | 0.00 |
+| recall | 20 | 4 | morbida, B2 accesa | 0.03 | 0.00 |
+| recall | 20 | 4 | esatta, B2 spenta | 0.01 | 0.00 |
+| recall | 20 | 4 | esatta, B2 accesa | 0.01 | 0.00 |
+| recall | 20 | 4 | top-1, B2 spenta | 0.03 | 0.00 |
+| recall | 20 | 4 | top-1, B2 accesa | 0.03 | 0.00 |
+| recall | 20 | 4 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 20 | 4 | nessuna, B2 accesa | 0.02 | 0.00 |
+| recall | 20 | 8 | morbida, B2 spenta | 0.03 | 0.00 |
+| recall | 20 | 8 | morbida, B2 accesa | 0.03 | 0.00 |
+| recall | 20 | 8 | esatta, B2 spenta | 0.01 | 0.00 |
+| recall | 20 | 8 | esatta, B2 accesa | 0.01 | 0.00 |
+| recall | 20 | 8 | top-1, B2 spenta | 0.03 | 0.00 |
+| recall | 20 | 8 | top-1, B2 accesa | 0.03 | 0.00 |
+| recall | 20 | 8 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 20 | 8 | nessuna, B2 accesa | 0.02 | 0.00 |
+| recall | 20 | 24 | morbida, B2 spenta | 1.00 | 1.00 |
+| recall | 20 | 24 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 20 | 24 | esatta, B2 spenta | 1.00 | 0.00 |
+| recall | 20 | 24 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 20 | 24 | top-1, B2 spenta | 1.00 | 0.00 |
+| recall | 20 | 24 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 20 | 24 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 20 | 24 | nessuna, B2 accesa | 1.00 | 0.00 |
+| recall | 50 | 4 | morbida, B2 spenta | 0.03 | 0.00 |
+| recall | 50 | 4 | morbida, B2 accesa | 0.03 | 0.00 |
+| recall | 50 | 4 | esatta, B2 spenta | 0.01 | 0.00 |
+| recall | 50 | 4 | esatta, B2 accesa | 0.01 | 0.00 |
+| recall | 50 | 4 | top-1, B2 spenta | 0.03 | 0.00 |
+| recall | 50 | 4 | top-1, B2 accesa | 0.03 | 0.00 |
+| recall | 50 | 4 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 50 | 4 | nessuna, B2 accesa | 0.02 | 0.00 |
+| recall | 50 | 8 | morbida, B2 spenta | 0.03 | 0.00 |
+| recall | 50 | 8 | morbida, B2 accesa | 0.03 | 0.00 |
+| recall | 50 | 8 | esatta, B2 spenta | 0.01 | 0.00 |
+| recall | 50 | 8 | esatta, B2 accesa | 0.01 | 0.00 |
+| recall | 50 | 8 | top-1, B2 spenta | 0.03 | 0.00 |
+| recall | 50 | 8 | top-1, B2 accesa | 0.03 | 0.00 |
+| recall | 50 | 8 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 50 | 8 | nessuna, B2 accesa | 0.02 | 0.00 |
+| recall | 50 | 54 | morbida, B2 spenta | 1.00 | 1.00 |
+| recall | 50 | 54 | morbida, B2 accesa | 1.00 | 0.00 |
+| recall | 50 | 54 | esatta, B2 spenta | 1.00 | 0.00 |
+| recall | 50 | 54 | esatta, B2 accesa | 1.00 | 0.00 |
+| recall | 50 | 54 | top-1, B2 spenta | 1.00 | 0.00 |
+| recall | 50 | 54 | top-1, B2 accesa | 1.00 | 0.00 |
+| recall | 50 | 54 | nessuna, B2 spenta | 0.00 | 0.00 |
+| recall | 50 | 54 | nessuna, B2 accesa | 1.00 | 0.00 |
 
 ### Ablazione dell’attenzione — Exp. 6 accuratezza di riempimento (finestra di 8 token; _local = finestra di 5)
 

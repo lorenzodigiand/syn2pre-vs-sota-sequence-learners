@@ -15,7 +15,7 @@ SYM = [f'{c}_{l}' for c in ('soft', 'hard', 'top1', 'none') for l in ('indep', '
 REAL = [f'{c}_{l}' for c in ('soft', 'top1', 'none') for l in ('indep', 'live')]
 T = (lambda en, it: it if IT else en)
 CN = {'soft': T('soft', 'morbida'), 'hard': T('exact-match', 'esatta'), 'top1': 'top-1', 'none': T('none', 'nessuna')}
-LN = {'indep': T('B2 off', 'B2 spento'), 'live': T('B2 on', 'B2 acceso')}
+LN = {'indep': T('B2 off', 'B2 spenta'), 'live': T('B2 on', 'B2 accesa')}
 CCOL = {'soft': '#257de0', 'hard': '#f47230', 'top1': '#00b894', 'none': '#8a8a8a'}
 TABLES = []
 
@@ -143,7 +143,7 @@ def exp3():
         rows.append([P.LABEL[b]] + [f"{old[N][b]['acc']:.3f} / {old[N][b]['bpc']:.2f}" if N in old else '–' for N in Ns])
     TABLES.append(f'### {T("Attention ablation", "Ablazione dell’attenzione")} — Exp. 3 {T("text: accuracy / calibrated bpc (window order chosen on validation, coverage)", "testo: accuratezza / bpc calibrati (ordine scelto in validazione, copertura)")}\n\n'
                   + T('Syn²Pre now trained up to the full 391k-character corpus with the optimized engine. Baselines: v1 runs (uncalibrated bpc).',
-                      'Syn²Pre ora addestrato fino all’intero corpus di 391k caratteri con il motore ottimizzato. Baseline: esecuzioni v1 (bpc non calibrati).') + '\n\n'
+                      'Syn²Pre ora addestrata fino all’intero corpus di 391k caratteri con il motore ottimizzato. Baseline: esecuzioni v1 (bpc non calibrati).') + '\n\n'
                   + P.md_table(rows, [T('variant', 'variante')] + [f'N={N}' for N in Ns]))
     rows = [[N, k, f'{info[(N, k)][0]:.0f}', info[(N, k)][1]] for (N, k) in sorted(info)]
     TABLES.append(f'### Exp. 3: {T("training time of the optimized engine (s, one thread) and stored witnesses", "tempo di addestramento del motore ottimizzato (s, un thread) e testimoni memorizzati")}\n\n'
@@ -277,7 +277,7 @@ def tradeoff():
         H += [Line2D([], [], ls='', marker='o', ms=8, mfc='none', mec='#777777', label=T('original Syn²Pre (→ optimized)', 'Syn²Pre originale (→ ottimizzato)'))]
         fig.legend(handles=H, loc='lower center', ncol=4, frameon=False, fontsize=matplotlib.rcParams['font.size'] * 0.85)
         fig.tight_layout(rect=(0, 0.2, 1, 1)); fig.savefig(os.path.join(P.FIG, f'tradeoff{"_it" if IT else ""}.png'), dpi=150); plt.close(fig); return
-    axs[0].text(0.45, 0.03, T('squares: B2 off · circles: B2 on · diamonds: baselines', 'quadrati: B2 spento · cerchi: B2 acceso · rombi: baseline'), transform=axs[0].transAxes, fontsize=8, color='#555555')
+    axs[0].text(0.45, 0.03, T('squares: B2 off · circles: B2 on · diamonds: baselines', 'quadrati: B2 spenta · cerchi: B2 accesa · rombi: baseline'), transform=axs[0].transAxes, fontsize=8, color='#555555')
     fig.suptitle(T('Accuracy vs latency of Syn²Pre variants and baselines on the laptop CPU. Hollow circles + arrows: original Syn²Pre → optimized engine (same accuracy).',
                    'Accuratezza e latenza delle varianti di Syn²Pre e delle baseline sulla CPU del portatile. Cerchi vuoti + frecce: Syn²Pre originale → motore ottimizzato.'), fontsize=10, x=.01, ha='left')
     fig.tight_layout(); fig.savefig(os.path.join(P.FIG, f'tradeoff{"_it" if IT else ""}.png'), dpi=150); plt.close(fig)
