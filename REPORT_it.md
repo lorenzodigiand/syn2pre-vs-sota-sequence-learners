@@ -718,7 +718,7 @@ Costruendo questa verifica è emersa una sottigliezza, che è la lezione princip
 **Parte 2: una sequenza reale.** Abbiamo usato la domanda elettrica oraria di una sola abitazione: il data set UCI “Individual household electric power consumption” (CC BY 4.0), con letture al minuto mediate in potenza attiva media oraria, in kW. Un’ora con anche un solo minuto mancante è considerata mancante, e nessuna finestra può contenerne.
 
 - **Periodi, fissati prima di costruire le finestre:** addestramento fino al 31 dicembre 2009, validazione a gennaio–febbraio 2010, test a marzo–aprile 2010 (1410 obiettivi di test). Ogni finestra sta tutta dentro un periodo.
-- **Dimensioni dell’addestramento:** N = 250, 500, 1000, 2000, 4000 e 8000 finestre, tutte terminanti alla stessa ora, quindi annidate. La prova pilota ha usato lo 0,3 % del limite di tempo, perciò è stata eseguita l’estensione oltre 1000 prevista dal piano.
+- **Dimensioni dell’addestramento:** N = 250, 500, 1000, 2000, 4000 e 8000 finestre, tutte terminanti alla stessa ora, quindi annidate. La prova pilota ha usato lo 0,6 % del limite di tempo, perciò è stata eseguita l’estensione oltre 1000 prevista dal piano.
 - **Scala:** stimata solo sulle finestre di addestramento; gli errori sono riportati in kW.
 - **Metodi:**
   - **ultimo valore osservato** per A e C, e **interpolazione lineare** tra t−1 e t+1 per B;

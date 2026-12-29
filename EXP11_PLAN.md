@@ -92,7 +92,7 @@ LF3 (original code), mask A, soft attention, 1 thread, fresh process.
 |---|---|---|---|---|---|---|
 | 0.09 s | 0.21 s | 0.36 / 0.40 ms | 49 MB (31 MB) | 40 KB | 0.572 kW | passed |
 
-**Decision:** the budget is far from reached (10 s for the whole cell, about 0.3 % of the time limit),
+**Decision:** the budget is far from reached (10 s for the whole cell, about 0.6 % of the time limit),
 so the run scales to N = 2000, 4000 and 8000 as planned.
 
 **Two changes made while building the pilot, both before any full-run result:**

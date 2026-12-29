@@ -718,7 +718,7 @@ Building this check exposed a subtlety, which is the main lesson of Part 1. If t
 **Part 2: one real sequence.** We used hourly electricity demand from a single household: the UCI "Individual household electric power consumption" data set (CC BY 4.0), with one-minute readings averaged to hourly mean active power in kW. An hour with any missing minute is treated as missing, and no window may contain one.
 
 - **Periods, fixed before making windows:** training up to 31 December 2009, validation in January–February 2010, test in March–April 2010 (1,410 test targets). Every window lies inside one period.
-- **Training sizes:** N = 250, 500, 1000, 2000, 4000 and 8000 windows, all ending at the same hour, so the sizes are nested. The pilot used 0.3 % of the time limit, so the planned extension beyond 1000 was run.
+- **Training sizes:** N = 250, 500, 1000, 2000, 4000 and 8000 windows, all ending at the same hour, so the sizes are nested. The pilot used 0.6 % of the time limit, so the planned extension beyond 1000 was run.
 - **Scaling:** estimated on the training windows only; errors are reported in kW.
 - **Methods:**
   - **last observed value** for A and C, and **linear interpolation** between t−1 and t+1 for B;
