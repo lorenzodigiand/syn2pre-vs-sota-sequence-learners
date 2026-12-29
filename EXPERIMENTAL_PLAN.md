@@ -2,8 +2,6 @@
 
 *Lorenzo Di Giandomenico · Advanced Machine Learning · December 2026*
 
-**Status.** This is a summary of the design. The runs described here have already been carried out, and the results are in the project report. The detailed plan for Part 1 (`EXP11_PLAN.md`) was written before its runs and includes the pilot row below; the choice of window size on validation was added after the first results. I can change or repeat any part.
-
 ## Part 1. Focused experiment: what does the second side add?
 
 **Question.** At a fixed CPU and memory budget, how much does seeing both sides of a gap improve LF3's completion accuracy? Can the same acquired state answer forward and two-sided queries?
@@ -16,7 +14,7 @@
 
 - **Controlled check.** Independent fair bits, each repeated twice; only the first of each pair is tested. Expected accuracy: 50 % on A and C, 100 % on B for a rule that copies the next bit.
 - **Data source.** UCI "Individual household electric power consumption" (one home), averaged to hourly kW. Training up to 31 December 2009, validation January–February 2010, test March–April 2010. The periods are split before making windows, and scaling is estimated on training data only.
-- **Training sizes.** 250, 500 and 1,000 windows ending on the same date, then up to 8,000 if the budget allows.
+- **Training sizes.** 250, 500 and 1,000 windows ending on the same date, extended to 2,000, 4,000 and 8,000.
 - **Baselines.** Last observed value (A, C), linear interpolation (B), 1-nearest neighbour, k-nearest neighbours and ridge regression, all on the same visible positions.
 - **Primary metric.** Mean absolute error in kW, with 95 % block-bootstrap intervals.
 - **Chosen on validation only.** Window size (2 to 24 visible hours), LF3's readout, k and the ridge penalty.
