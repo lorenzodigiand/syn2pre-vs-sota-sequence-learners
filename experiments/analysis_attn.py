@@ -1,5 +1,5 @@
 """Analysis of the attention ablation (results/attn) and of the latency benchmark.
-Writes figures to figures/ (and figures_slides/ with FIG_DIR) and tables to results_attention.md.
+Writes figures to figures/ (and presentations/figures/ with FIG_DIR) and tables to results_attention.md.
 Labels can be produced in English (default) or Italian: LANG=it.
 """
 import os, sys, glob, json, collections

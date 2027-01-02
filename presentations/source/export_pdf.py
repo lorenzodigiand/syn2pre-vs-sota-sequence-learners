@@ -1,9 +1,9 @@
 """Offline PDF of a slide deck: each slide is rendered by headless Firefox at 1920x1080 and the
 PNGs are joined losslessly into one PDF (pages are images; speaker notes are not included).
-Usage: python3 slides_src/export_pdf.py <deck> <out.pdf>     deck: en_short | it_short | en_long | it_long
-Charts are referenced in the decks by artifact blob id; BLOBS maps each id to its file in figures_slides/."""
+Usage: python3 presentations/source/export_pdf.py <deck> <out.pdf>     deck: en_short | it_short | en_long | it_long
+Charts are referenced in the decks by artifact blob id; BLOBS maps each id to its file in presentations/figures/."""
 import json, os, re, subprocess, sys, tempfile
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # presentations/
 BLOBS = {
  'en_short': {'2ae747ee96a9e78d75c17f513e4a36aa': 'exp11_example.png', '4c497f4f497aee88a0e0ba651840a03b': 'attn_exp1.png', '04bd6ae3ef8d61d98a5ac3c461f9cdc9': 'attn_exp4.png', '8d8b6bd30c516af39db6ae36f4f31975': 'tradeoff.png'},
  'it_short': {'1d6fd11f8db3a7302ac3e518bbf5965e': 'exp11_example_it.png', '34fa6d54d93fce900d2978d18924f487': 'attn_exp1_it.png', '20142739831d38673645f474d8995c93': 'attn_exp4_it.png', '53caf41c3da704ba753c53d01cea5860': 'tradeoff_it.png'},
@@ -23,13 +23,13 @@ def connector(m):
 
 
 def render(L, S):
-    src = os.path.join(ROOT, 'slides_src', L, 'project'); d = json.load(open(os.path.join(src, 'deck.json')))
+    src = os.path.join(ROOT, 'source', L, 'project'); d = json.load(open(os.path.join(src, 'deck.json')))
     css = open(os.path.join(src, 'deck.css')).read(); lang = 'it' if L.startswith('it') else 'en'
     fonts = ''.join(f'<link rel="stylesheet" href="{v["href"]}">' for v in d['faces'].values() if 'href' in v)
     os.makedirs(os.path.join(S, 'prof'), exist_ok=True); pngs = []
     for i, sid in enumerate(d['order'], 1):
         s = open(os.path.join(src, 'slides', f'{sid}.html'), encoding='utf-8').read()
-        for b, f in BLOBS[L].items(): s = s.replace('/_blob/' + b, 'file://' + os.path.join(ROOT, 'figures_slides', f))
+        for b, f in BLOBS[L].items(): s = s.replace('/_blob/' + b, 'file://' + os.path.join(ROOT, 'figures', f))
         left = re.findall(r'/_blob/[0-9A-Za-z]+', s); assert not left, (sid, left)
         s = re.sub(r'<x-connector[^>]*></x-connector>', connector, s)
         html = (f'<html lang="{lang}"><head><meta charset="utf-8">{fonts}<style>{css}\nhtml,body{{margin:0;overflow:hidden;width:1920px;height:1080px;'

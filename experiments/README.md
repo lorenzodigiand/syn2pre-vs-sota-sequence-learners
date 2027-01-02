@@ -37,7 +37,7 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
 | `exp8_tuning.py` | Exp. 8 tuned, deterministic neural baselines; `exp8_tuning.py repro` checks bit-reproducibility | §3.9 |
 | `analysis_v2.py`, `plots.py` | all figures (`../figures/`) and tables (`../results_tables.md`, Appendix B) | — |
 | `diagram.py` | architecture diagram (`../figures/architecture.png`) | §1 |
-| `plots.py` with `FIG_DIR=../figures_slides FIG_SCALE=0.68` | larger-text versions of the figures for the presentation slides | — |
+| `plots.py` with `FIG_DIR=../presentations/figures FIG_SCALE=0.68` | larger-text versions of the figures for the presentation slides | — |
 | `fastsyn.py` | optimized Syn²Pre engine: same computations without the per-event rebuild, symbol ids instead of one-hot, integer B2; optional ψ-free tier | §5.1–5.2 |
 | `verify_fastsyn.py` | equivalence of `fastsyn.py` with the original in every attention condition, and speed-ups (`results/verify_fastsyn.json`) | §2.8, §5.1 |
 | `exp_attention.py` | attention ablation: Exp. 1–4 and 6 in eight variants (soft / exact-match / top-1 / none × B2 on/off), 15 parallel workers (`results/attn/`) | Part 4 |
@@ -73,4 +73,4 @@ Requirements: Python 3.12 with the packages pinned in [`../requirements.txt`](..
   re-running them reproduces the results up to small numerical differences (discussed in §6.3).
 - Wall-clock times inside §3.1–3.5 were measured under shared load; §3.8 and Part 5 give clean timings.
 - Hardware: AMD Ryzen 7 5825U (8 cores / 16 threads), 16 GB RAM, no GPU. Absolute times will differ elsewhere.
-- Slide decks: their sources are in `../slides_src/` (`en_short`, `en_long`, `it_short`, `it_long`).
+- Slide decks: everything is in `../presentations/` (see its README).

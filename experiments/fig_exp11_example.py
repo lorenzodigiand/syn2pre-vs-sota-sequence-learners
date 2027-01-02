@@ -1,9 +1,9 @@
 """Slide figure for the Experiment 11 worked query (N = 1000, mask B): what was visible, the window 1-NN copies,
-and the answers of 1-NN and LF3 against the truth. Output figures_slides/exp11_example[_it].png."""
+and the answers of 1-NN and LF3 against the truth. Output presentations/figures/exp11_example[_it].png."""
 import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-os.environ.setdefault('FIG_DIR', os.path.join(HERE, '..', 'figures_slides'))
+os.environ.setdefault('FIG_DIR', os.path.join(HERE, '..', 'presentations', 'figures'))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import analysis_exp11 as A, exp11_two_sided as E
 IT = os.environ.get('LANG_REPORT') == 'it'; T = lambda en, it: it if IT else en

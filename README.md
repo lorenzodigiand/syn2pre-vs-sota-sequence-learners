@@ -14,10 +14,9 @@ laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 | Full report, Italian (107 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
 | All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
 | Experiment 11 (from the project feedback): plan written before the run, with the pilot row | [`EXP11_PLAN.md`](EXP11_PLAN.md) · results [`results_exp11.md`](results_exp11.md), window chosen on validation [`results_exp11b.md`](results_exp11b.md) · report §3.11 |
-| Talks as PDF (offline copies, slides as images; rebuild with `python3 slides_src/export_pdf.py <deck> <out.pdf>`) | short: [`Presentation_short_en.pdf`](Presentation_short_en.pdf) · [`Presentazione_breve_it.pdf`](Presentazione_breve_it.pdf); full: [`Presentation_full_en.pdf`](Presentation_full_en.pdf) · [`Presentazione_completa_it.pdf`](Presentazione_completa_it.pdf) |
-| Slide deck sources: short talk (15–20 min, 15 slides) and full talk (27 slides) | English: [`slides_src/en_short`](slides_src/en_short) · [`slides_src/en_long`](slides_src/en_long) · Italian: [`slides_src/it_short`](slides_src/it_short) · [`slides_src/it_long`](slides_src/it_long) |
+| Presentations (PowerPoint, slide sources and figures) | [`presentations/`](presentations/) — English: [`Syn2Pre_short_en.pptx`](presentations/Syn2Pre_short_en.pptx) · Italian: [`Syn2Pre_breve_it.pptx`](presentations/Syn2Pre_breve_it.pptx) |
 | Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
-| Figures (report / slides) | [`figures/`](figures/) · [`figures_slides/`](figures_slides/) |
+| Figures of the report | [`figures/`](figures/) |
 | Reproduce everything | `bash run_all.sh` (pinned versions in [`requirements.txt`](requirements.txt)) |
 | Rebuild the PDFs | `bash report_build/build.sh` · `bash report_build/build.sh it` |
 

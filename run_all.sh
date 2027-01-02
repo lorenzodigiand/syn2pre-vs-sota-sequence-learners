@@ -55,19 +55,16 @@ run exp11c          exp11c_detail.py all  # Exp. 11: one detail of the original 
 run diagram         diagram.py
 run plots           plots.py
 (cd experiments && FIG_LANG=it "$PY" -W ignore plots.py > logs/plots_it.log 2>&1 && FIG_LANG=it "$PY" -W ignore diagram.py >> logs/plots_it.log 2>&1) && echo "Italian figures: figures/*_it.png"
-(cd experiments && FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1 && FIG_LANG=it FIG_DIR=../figures_slides FIG_SCALE=0.68 "$PY" -W ignore plots.py >> logs/plots_slides.log 2>&1) && echo "slide figures: figures_slides/"
+(cd experiments && FIG_DIR=../presentations/figures FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1 && FIG_LANG=it FIG_DIR=../presentations/figures FIG_SCALE=0.68 "$PY" -W ignore plots.py >> logs/plots_slides.log 2>&1) && echo "slide figures: presentations/figures/"
 (cd experiments && for L in en it; do LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py > logs/analysis_attn_$L.log 2>&1;
-  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
+  FIG_DIR=../presentations/figures FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
 run audit           audit_report.py
 (cd experiments && "$PY" -W ignore analysis_b2mix.py > logs/analysis_b2mix.log 2>&1 && LANG_REPORT=it "$PY" -W ignore analysis_b2mix.py >> logs/analysis_b2mix.log 2>&1) && echo "results_extra[_it].md"
 (cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py > logs/analysis_exp11_$L.log 2>&1;
-  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py >> logs/analysis_exp11_$L.log 2>&1; done) && echo "Exp. 11 figures and results_exp11[_it].md"
+  FIG_DIR=../presentations/figures FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11.py >> logs/analysis_exp11_$L.log 2>&1; done) && echo "Exp. 11 figures and results_exp11[_it].md"
 (cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py > logs/analysis_exp11b_$L.log 2>&1;
-  FIG_DIR=../figures_slides FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py >> logs/analysis_exp11b_$L.log 2>&1; done) && echo "Exp. 11 amendment: figure and results_exp11b[_it].md"
+  FIG_DIR=../presentations/figures FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py >> logs/analysis_exp11b_$L.log 2>&1; done) && echo "Exp. 11 amendment: figure and results_exp11b[_it].md"
 run audit_attention audit_attention.py   # Parts 4-5 and Exp. 11 tables and claims, and the Italian report against the English one
 bash report_build/build.sh
 bash report_build/build.sh it
-# 3. offline PDFs of the four slide decks (headless Firefox)
-for D in "en_short Presentation_short_en.pdf" "it_short Presentazione_breve_it.pdf" "en_long Presentation_full_en.pdf" "it_long Presentazione_completa_it.pdf"; do
-  python3 slides_src/export_pdf.py $D > /dev/null; done && echo "slide PDFs rebuilt"
 echo "done: REPORT.pdf, REPORT_it.pdf"
