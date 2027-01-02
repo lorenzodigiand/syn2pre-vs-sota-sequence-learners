@@ -678,7 +678,7 @@ All models get the same λ calibration.
 
 ## 3.11 Experiment 11 — what does the second side add?
 
-**Why.** The project feedback asked for a small experiment in which both the quality of an answer and the work needed to produce it can be explained, before any broad comparison. It posed two questions. At a fixed CPU and memory budget, how much does seeing observations on **both sides** of a gap improve LF3's completion accuracy? And can the **same acquired state** answer forward and two-sided queries? The plan, including masks, data, baselines, metric and budget, was written down before any run (`EXP11_PLAN.md`), together with one pilot row measured before the full run. The script is `experiments/exp11_two_sided.py`, and the tables below come from `analysis_exp11.py` (`results_exp11.md`).
+**Why.** The project feedback asked for a small experiment in which both the quality of an answer and the work needed to produce it can be explained, before any broad comparison. It posed two questions. At a fixed CPU and memory budget, how much does seeing observations on **both sides** of a gap improve LF3's completion accuracy? And can the **same acquired state** answer forward and two-sided queries? The plan, including masks, data, baselines, metric and budget, was written down before any run, together with one pilot row measured before the full run. The script is `experiments/exp11_two_sided.py`, and the tables below come from `analysis_exp11.py` (`tables/results_exp11.md`).
 
 **Design.** LF3 learns complete 7-position windows (offsets −4 … +2 around a target t). It is then asked about the same target in three ways:
 
@@ -755,7 +755,7 @@ Building this check exposed a subtlety, which is the main lesson of Part 1. If t
 | LF3, original code | 0.09 s | 1.6 s | 0.73 / 0.77 ms | 49 MB | 159 KB |
 | LF3, our faster engine | 0.09 s | 0.32 s | 0.14 / 0.16 ms | 49 MB | 159 KB |
 
-Peak memory is about 50 MB for every method, of which 31 MB is the Python interpreter and numpy after loading. LF3's education grows roughly with N²: 76 s at N = 8000, with 5.0 ms per query and a 1.3 MB stored state. The full table for every N is in `results_exp11.md`.
+Peak memory is about 50 MB for every method, of which 31 MB is the Python interpreter and numpy after loading. LF3's education grows roughly with N²: 76 s at N = 8000, with 5.0 ms per query and a 1.3 MB stored state. The full table for every N is in `tables/results_exp11.md`.
 
 **One implementation detail changed, same queries.** We timed the same queries again with our separate engine (§5.1) and checked the answers first. They are **identical** at every N (largest difference 0.0 kW, the same unanswered queries). Education is 3.8–8.4× faster and queries 4–10× faster, so here, and only after that check, the change is a speed-up.
 
@@ -792,7 +792,7 @@ h = 4 is the design above. The grid is h ∈ {2, 4, 6, 8, 12, 24}, with the same
 
 ![Experiment 11 amendment: validation MAE against the number of visible hours h, N = 1000, each method with its other settings chosen on validation at each h. Dotted line: the shared window.](figures/exp11_window.png)
 
-Longer windows cost LF3 little: at N = 8000, going from h = 2 to h = 24 raises education from 75 to 122 s and the median query from 4.1 to 8.4 ms, with at most 71 MB of memory. The full tables are in `results_exp11b.md` and Appendix D.
+Longer windows cost LF3 little: at N = 8000, going from h = 2 to h = 24 raises education from 75 to 122 s and the median query from 4.1 to 8.4 ms, with at most 71 MB of memory. The full tables are in `tables/results_exp11b.md` and Appendix D.
 
 **Answer to the feedback's questions.** At a fixed laptop budget (one thread, about 50 MB, under 1 ms per query), access to both sides of the gap lowers LF3's error by about a quarter to a third, much more than two extra past observations. A single frozen LF3 state answers forward and two-sided queries alike, verified leaf by leaf. On this real sequence, however, simple reference methods are more accurate than LF3 at every size we tried, also when validation chooses the window size. The second side's benefit is a property of the data that every method exploits, not an advantage specific to LF3.
 
@@ -1115,7 +1115,7 @@ $PY diagram.py                                      # figures/architecture.png
 $PY plots.py                                        # figures/ and results_tables.md (uses analysis_v2.py)
 FIG_LANG=it $PY plots.py; FIG_LANG=it $PY diagram.py   # Italian versions of the figures (*_it.png)
 $PY audit_attention.py                              # Parts 4-5 and Italian report consistency check
-bash ../report_build/build.sh                       # REPORT.pdf from REPORT.md
+bash ../report/build/build.sh                       # REPORT.pdf from REPORT.md
 ```
 
 | file | content |
@@ -1133,8 +1133,8 @@ bash ../report_build/build.sh                       # REPORT.pdf from REPORT.md
 | `experiments/exp_latency.py`, `results/exp_latency.json` | latency, memory and throughput on the laptop CPU (Part 5) |
 | `experiments/analysis_attn.py` | Part 4–5 figures and tables |
 | `experiments/exp9_neural_text.py`, `exp10_b2mix.py`, `analysis_b2mix.py` | Experiments 9 (neural text baselines without the time cap) and 10 (B2 mixing), and their tables |
-| `results_tables.md` | all tables of Part 3 (also Appendix B) |
-| `results_attention.md` | all tables of Parts 4–5 (also Appendix D) |
+| `tables/results_tables.md` | all tables of Part 3 (also Appendix B) |
+| `tables/results_attention.md` | all tables of Parts 4–5 (also Appendix D) |
 
 # Appendix B — Complete result tables
 
@@ -1460,7 +1460,7 @@ A first version of this report was revised after a critical review of its own wo
 | After several revisions, numbers in the text could disagree with the regenerated results | `audit_report.py` (all main-text tables) and a manual check of the prose | tables: 0 of 237 numbers inconsistent; prose: 15 stale or over-general statements corrected |
 | The attention mechanism was not identified or tested, and efficiency was measured only on the reference implementation | §1.7 (where the attention is), Part 4 (every experiment in eight attention variants), Part 5 (equivalent optimized engine, latency and memory on the laptop CPU) | delayed recall generalises with B2 off (the earlier 0 % held only with B2 on); full text corpus now feasible (2.1 h) |
 | The neural text baselines stopped on a time cap; B2's harm was diagnosed but no fix was tested | Experiment 9 (capped runs retrained to convergence, 8 threads) and Experiment 10 (B2 mixed with B1, §4.6) | the Transformer becomes the best text model on the full corpus (70.1 %); mixing removes B2's harm and helps a little on noisy data |
-| The project feedback asked for a focused experiment on what the second side of a gap adds, with acquisition and use timed separately, frozen queries verified, and the scope of the SOTA claim stated | Experiment 11 (§3.11), planned in advance with a pilot row (`EXP11_PLAN.md`); §2.12 (scope of the claim) | the second side lowers error by a quarter to a third for every method; one frozen LF3 state answers all masks; on real demand LF3 beats 1-NN but not simple reference methods; the bit check's 100 % needs the test's pair alignment; choosing the window on validation (amendment) changes no conclusion |
+| The project feedback asked for a focused experiment on what the second side of a gap adds, with acquisition and use timed separately, frozen queries verified, and the scope of the SOTA claim stated | Experiment 11 (§3.11), planned in advance with a pilot row; §2.12 (scope of the claim) | the second side lowers error by a quarter to a third for every method; one frozen LF3 state answers all masks; on real demand LF3 beats 1-NN but not simple reference methods; the bit check's 100 % needs the test's pair alignment; choosing the window on validation (amendment) changes no conclusion |
 | No uncertainty quantification | paired block-bootstrap CIs (Exp. 1, 3), t-intervals (Exp. 2), Wilson intervals (Exp. 4) | "Syn²Pre 53.9 % vs Transformer 53.4 %" type comparisons are now tested rather than ranked |
 
 The qualitative picture (excellent on small finite-state symbolic data, weak on flows, limited on text) is unchanged, with one correction from the attention study: within its window, Syn²Pre with soft attention and B2 off does generalise to unseen combinations; only dependencies beyond the window and length generalisation remain out of reach. The revisions strengthened the first point, corrected several secondary claims, and added three new findings: native infilling is less accurate than dedicated models; the contrast plasticity ψ has no measurable effect; and on the stochastic automaton a tuned LSTM is marginally better than Syn²Pre from 300 tokens, while the parity wins survive tuning.

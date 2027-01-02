@@ -678,7 +678,7 @@ Tutti i modelli ricevono la stessa calibrazione λ.
 
 ## 3.11 Esperimento 11 — cosa aggiunge il secondo lato?
 
-**Perché.** Il riscontro sul progetto chiedeva, prima di qualsiasi confronto ampio, un esperimento piccolo, in cui si possano spiegare sia la qualità di una risposta sia il lavoro necessario per produrla. Poneva due domande. A parità di CPU e di memoria, quanto migliora l’accuratezza di completamento di LF3 se vede osservazioni su **entrambi i lati** di un buco? E lo **stesso stato acquisito** può rispondere sia a interrogazioni in avanti sia a interrogazioni sui due lati? Il piano, con maschere, dati, baseline, metrica e budget, è stato scritto prima di qualsiasi prova (`EXP11_PLAN.md`), insieme a una riga pilota misurata prima della prova completa. Lo script è `experiments/exp11_two_sided.py`, e le tabelle seguenti vengono da `analysis_exp11.py` (`results_exp11_it.md`).
+**Perché.** Il riscontro sul progetto chiedeva, prima di qualsiasi confronto ampio, un esperimento piccolo, in cui si possano spiegare sia la qualità di una risposta sia il lavoro necessario per produrla. Poneva due domande. A parità di CPU e di memoria, quanto migliora l’accuratezza di completamento di LF3 se vede osservazioni su **entrambi i lati** di un buco? E lo **stesso stato acquisito** può rispondere sia a interrogazioni in avanti sia a interrogazioni sui due lati? Il piano, con maschere, dati, baseline, metrica e budget, è stato scritto prima di qualsiasi prova, insieme a una riga pilota misurata prima della prova completa. Lo script è `experiments/exp11_two_sided.py`, e le tabelle seguenti vengono da `analysis_exp11.py` (`tables/results_exp11_it.md`).
 
 **Disegno.** LF3 impara finestre complete di 7 posizioni (scostamenti −4 … +2 attorno a un obiettivo t). Poi riceve tre domande sullo stesso obiettivo:
 
@@ -755,7 +755,7 @@ Costruendo questa verifica è emersa una sottigliezza, che è la lezione princip
 | LF3, codice originale | 0,09 s | 1,6 s | 0,73 / 0,77 ms | 49 MB | 159 KB |
 | LF3, il nostro motore più veloce | 0,09 s | 0,32 s | 0,14 / 0,16 ms | 49 MB | 159 KB |
 
-La memoria di picco è circa 50 MB per ogni metodo, di cui 31 MB sono l’interprete Python e numpy dopo il caricamento. L’educazione di LF3 cresce all’incirca con N²: 76 s con N = 8000, con 5,0 ms per interrogazione e uno stato salvato di 1,3 MB. La tabella completa per ogni N è in `results_exp11_it.md`.
+La memoria di picco è circa 50 MB per ogni metodo, di cui 31 MB sono l’interprete Python e numpy dopo il caricamento. L’educazione di LF3 cresce all’incirca con N²: 76 s con N = 8000, con 5,0 ms per interrogazione e uno stato salvato di 1,3 MB. La tabella completa per ogni N è in `tables/results_exp11_it.md`.
 
 **Un dettaglio dell’implementazione cambiato, stesse interrogazioni.** Abbiamo ricronometrato le stesse interrogazioni con il nostro motore separato (§5.1), controllando prima le risposte. Sono **identiche** a ogni N (differenza massima 0,0 kW, stesse interrogazioni senza risposta). L’educazione è 3,8–8,4× più veloce e le interrogazioni 4–10× più veloci; solo dopo questo controllo il cambiamento si può chiamare un’accelerazione.
 
@@ -792,7 +792,7 @@ h = 4 è il disegno descritto sopra. La griglia è h ∈ {2, 4, 6, 8, 12, 24}, c
 
 ![Emendamento all’Esperimento 11: MAE di validazione rispetto al numero di ore visibili h, N = 1000, ogni metodo con le altre impostazioni scelte in validazione per ogni h. Linea punteggiata: la finestra comune.](figures/exp11_window_it.png)
 
-Le finestre più lunghe costano poco a LF3: con N = 8000, passare da h = 2 a h = 24 porta l’educazione da 75 a 122 s e l’interrogazione mediana da 4,1 a 8,4 ms, con al massimo 71 MB di memoria. Le tabelle complete sono in `results_exp11b_it.md` e nell’Appendice D.
+Le finestre più lunghe costano poco a LF3: con N = 8000, passare da h = 2 a h = 24 porta l’educazione da 75 a 122 s e l’interrogazione mediana da 4,1 a 8,4 ms, con al massimo 71 MB di memoria. Le tabelle complete sono in `tables/results_exp11b_it.md` e nell’Appendice D.
 
 **Risposta alle domande del riscontro.** A parità di budget sul portatile (un thread, circa 50 MB, meno di 1 ms per interrogazione), vedere entrambi i lati del buco abbassa l’errore di LF3 di circa un quarto o un terzo, molto più di due osservazioni passate in più. Un unico stato congelato di LF3 risponde allo stesso modo a interrogazioni in avanti e sui due lati, verificato foglia per foglia. Su questa sequenza reale, però, metodi di riferimento semplici sono più accurati di LF3 a ogni dimensione provata, anche quando è la validazione a scegliere la dimensione della finestra. Il vantaggio del secondo lato è una proprietà dei dati che ogni metodo sfrutta, non un vantaggio specifico di LF3.
 
@@ -1115,7 +1115,7 @@ $PY diagram.py                                      # figures/architecture.png
 $PY plots.py                                        # figures/ e results_tables.md
 FIG_LANG=it $PY plots.py; FIG_LANG=it $PY diagram.py   # versioni italiane delle figure (*_it.png)
 $PY audit_attention.py                              # controllo delle Parti 4-5 e del report italiano
-bash ../report_build/build.sh it                    # REPORT_it.pdf da REPORT_it.md
+bash ../report/build/build.sh it                    # REPORT_it.pdf da REPORT_it.md
 ```
 
 | file | contenuto |
@@ -1133,8 +1133,8 @@ bash ../report_build/build.sh it                    # REPORT_it.pdf da REPORT_it
 | `experiments/exp_latency.py`, `results/exp_latency.json` | latenza, memoria e throughput sulla CPU del portatile (Parte 5) |
 | `experiments/analysis_attn.py` | figure e tabelle delle Parti 4–5 |
 | `experiments/exp9_neural_text.py`, `exp10_b2mix.py`, `analysis_b2mix.py` | Esperimenti 9 (baseline neurali sul testo senza limite di tempo) e 10 (B2 mescolata), e le loro tabelle |
-| `results_tables.md` | tutte le tabelle della Parte 3 (anche Appendice B) |
-| `results_attention_it.md` | tutte le tabelle delle Parti 4–5 (anche Appendice D) |
+| `tables/results_tables.md` | tutte le tabelle della Parte 3 (anche Appendice B) |
+| `tables/results_attention_it.md` | tutte le tabelle delle Parti 4–5 (anche Appendice D) |
 
 # Appendice B — Tabelle complete dei risultati
 
@@ -1462,7 +1462,7 @@ Una prima versione di questo report è stata rivista dopo un esame critico del p
 | Dopo varie revisioni i numeri nel testo potevano non coincidere con i risultati rigenerati | `audit_report.py` (tutte le tabelle del testo principale) e un controllo manuale della prosa | tabelle: 0 numeri incongruenti su 237; prosa: corrette 15 affermazioni superate o troppo generali |
 | Il meccanismo di attenzione non era individuato né provato, e l’efficienza era misurata solo sull’implementazione di riferimento | §1.7 (dov’è l’attenzione), Parte 4 (ogni esperimento in otto varianti di attenzione), Parte 5 (motore ottimizzato equivalente, latenza e memoria sulla CPU del portatile) | il richiamo ritardato generalizza con B2 spenta (lo 0 % precedente valeva solo con B2 accesa); l’intero corpus di testo è ora praticabile (2,1 h) |
 | Le baseline neurali sul testo si fermavano su un limite di tempo; il danno di B2 era diagnosticato ma nessuna correzione era provata | Esperimento 9 (esecuzioni limitate riaddestrate fino a convergenza, 8 thread) ed Esperimento 10 (B2 mescolata con B1, §4.6) | il Transformer diventa il miglior modello sul testo sull’intero corpus (70,1 %); mescolare elimina il danno di B2 e aiuta un po’ sui dati rumorosi |
-| Il riscontro sul progetto chiedeva un esperimento mirato su cosa aggiunge il secondo lato di un buco, con acquisizione e uso cronometrati separatamente, interrogazioni congelate verificate e la portata dell’affermazione sullo stato dell’arte precisata | Esperimento 11 (§3.11), pianificato in anticipo con una riga pilota (`EXP11_PLAN.md`); §2.12 (portata dell’affermazione) | il secondo lato abbassa l’errore di un quarto o un terzo per ogni metodo; un unico stato congelato di LF3 risponde a tutte le maschere; sulla domanda reale LF3 batte l’1-NN ma non i metodi di riferimento semplici; il 100 % della verifica sui bit richiede l’allineamento delle coppie del test; scegliere la finestra in validazione (emendamento) non cambia nessuna conclusione |
+| Il riscontro sul progetto chiedeva un esperimento mirato su cosa aggiunge il secondo lato di un buco, con acquisizione e uso cronometrati separatamente, interrogazioni congelate verificate e la portata dell’affermazione sullo stato dell’arte precisata | Esperimento 11 (§3.11), pianificato in anticipo con una riga pilota; §2.12 (portata dell’affermazione) | il secondo lato abbassa l’errore di un quarto o un terzo per ogni metodo; un unico stato congelato di LF3 risponde a tutte le maschere; sulla domanda reale LF3 batte l’1-NN ma non i metodi di riferimento semplici; il 100 % della verifica sui bit richiede l’allineamento delle coppie del test; scegliere la finestra in validazione (emendamento) non cambia nessuna conclusione |
 | Nessuna quantificazione dell’incertezza | IC bootstrap a blocchi appaiati (Esp. 1, 3), intervalli t (Esp. 2), intervalli di Wilson (Esp. 4) | confronti del tipo “Syn²Pre 53,9 % contro Transformer 53,4 %” sono ora verificati invece che solo ordinati |
 
 Il quadro qualitativo (eccellente su piccoli dati simbolici a stati finiti, debole sui flussi, limitata sul testo) è invariato, con una correzione venuta dallo studio dell’attenzione: entro la sua finestra, Syn²Pre con attenzione morbida e B2 spenta generalizza a combinazioni mai viste; restano fuori portata solo le dipendenze oltre la finestra e la generalizzazione in lunghezza. Le revisioni hanno rafforzato il primo punto, corretto diverse affermazioni secondarie e aggiunto nuovi risultati: il riempimento nativo è meno accurato dei modelli dedicati; la plasticità dei contrasti ψ non ha effetto misurabile; e sull’automa stocastico una LSTM ottimizzata è di poco migliore di Syn²Pre da 300 token, mentre le vittorie sulla parità resistono all’ottimizzazione.

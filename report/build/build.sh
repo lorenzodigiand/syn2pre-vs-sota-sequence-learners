@@ -11,7 +11,7 @@ import re
 import os
 src = '../' + os.environ['SRC']
 md = open(src, encoding='utf-8').read()
-tables = open('../results_tables.md', encoding='utf-8').read().split('\n', 1)[1].strip()
+tables = open('../tables/results_tables.md', encoding='utf-8').read().split('\n', 1)[1].strip()
 md = re.sub(r'<!-- TABLES -->.*?<!-- /TABLES -->', lambda _: '<!-- TABLES -->\n\n' + tables + '\n\n<!-- /TABLES -->', md, flags=re.S)
 open(src, 'w', encoding='utf-8').write(md)          # keep the Markdown report in sync
 md = md.split('\n', 1)[1]                                   # drop the '# title' line

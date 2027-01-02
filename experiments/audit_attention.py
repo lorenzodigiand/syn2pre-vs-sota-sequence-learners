@@ -10,10 +10,10 @@ Run analysis_attn.py first (EXTRA=1) so that results_attention.md is current.
 """
 import os, re, sys, json, collections
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', 'report')
 EN = open(os.path.join(ROOT, 'REPORT.md'), encoding='utf-8').read()
 IT = open(os.path.join(ROOT, 'REPORT_it.md'), encoding='utf-8').read()
-GEN = open(os.path.join(ROOT, 'results_attention.md'), encoding='utf-8').read()
+GEN = open(os.path.join(ROOT, 'tables', 'results_attention.md'), encoding='utf-8').read()
 LAT = json.load(open(os.path.join(HERE, 'results', 'exp_latency.json')))
 VER = json.load(open(os.path.join(HERE, 'results', 'verify_fastsyn.json')))
 ISSUES, CHECKED = [], [0]

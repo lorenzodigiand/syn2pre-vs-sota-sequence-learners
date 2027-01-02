@@ -1,4 +1,4 @@
-"""Experiment 11, amendment: the window size chosen on validation (EXP11_PLAN.md, amendment of 22 Dec 2026).
+"""Experiment 11, amendment: the window size chosen on validation (report, section 3.11).
 
 One parameter h (visible hours): A sees -h..-1, B sees -h/2..-1 and +1..+h/2 (same count as A), C sees
 -h/2..-1 (same past as B). Window = offsets -h..+h/2, target index h. h in {2,4,6,8,12,24}; h = 4 is the

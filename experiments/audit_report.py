@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plots as P, analysis_v2 as A
 from calib import block_bootstrap
 
-REPORT = os.path.join(P.HERE, '..', 'REPORT.md')
+REPORT = os.path.join(P.HERE, '..', 'report', 'REPORT.md')
 NUM = re.compile(r'[−+-]?\d+(?:[  ]\d{3})*(?:\.\d+)?(?:e[−+-]?\d+)?')
 
 

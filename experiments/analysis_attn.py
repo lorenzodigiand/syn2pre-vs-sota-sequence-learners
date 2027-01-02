@@ -1,5 +1,5 @@
 """Analysis of the attention ablation (results/attn) and of the latency benchmark.
-Writes figures to figures/ (and presentations/figures/ with FIG_DIR) and tables to results_attention.md.
+Writes figures to report/figures/ (and presentations/figures/ with FIG_DIR) and tables to report/tables/results_attention.md.
 Labels can be produced in English (default) or Italian: LANG=it.
 """
 import os, sys, glob, json, collections
@@ -233,7 +233,7 @@ def latency():
 if __name__ == '__main__':
     for f in (exp1, exp2, exp3, exp4, exp6, latency): f()
     name = 'results_attention' + ('_it' if IT else '') + '.md'
-    open(os.path.join(P.HERE, '..', name), 'w').write('# ' + T('Attention ablation and efficiency tables', 'Tabelle: ablazione dell’attenzione ed efficienza') + '\n\n' + '\n'.join(TABLES))
+    open(os.path.join(P.HERE, '..', 'report', 'tables', name), 'w').write('# ' + T('Attention ablation and efficiency tables', 'Tabelle: ablazione dell’attenzione ed efficienza') + '\n\n' + '\n'.join(TABLES))
     print('\n'.join(t.split('\n')[0] for t in TABLES))
 
 

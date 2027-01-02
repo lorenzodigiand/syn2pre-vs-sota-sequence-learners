@@ -8,17 +8,15 @@ Transformers, echo state networks, NVAR and Gaussian processes on eleven experim
 of sequence, with and without attention, measured for accuracy, latency and feasibility on a CPU-only
 laptop (AMD Ryzen 7 5825U, 16 GB, no GPU).
 
-| what | where |
+| folder | content |
 |---|---|
-| Full report, English (102 pages) | [`REPORT.pdf`](REPORT.pdf) · source [`REPORT.md`](REPORT.md) |
-| Full report, Italian (107 pages) | [`REPORT_it.pdf`](REPORT_it.pdf) · source [`REPORT_it.md`](REPORT_it.md) |
-| All result tables | [`results_tables.md`](results_tables.md) · attention and efficiency: [`results_attention.md`](results_attention.md) ([Italian](results_attention_it.md)) |
-| Experiment 11 (from the project feedback): plan written before the run, with the pilot row | [`EXP11_PLAN.md`](EXP11_PLAN.md) · results [`results_exp11.md`](results_exp11.md), window chosen on validation [`results_exp11b.md`](results_exp11b.md) · report §3.11 |
-| Presentations (PowerPoint, slide sources and figures) | [`presentations/`](presentations/) — English: [`Syn2Pre_short_en.pptx`](presentations/Syn2Pre_short_en.pptx) · Italian: [`Syn2Pre_breve_it.pptx`](presentations/Syn2Pre_breve_it.pptx) |
-| Experiment code, results and logs | [`experiments/`](experiments/) — see [`experiments/README.md`](experiments/README.md) |
-| Figures of the report | [`figures/`](figures/) |
-| Reproduce everything | `bash run_all.sh` (pinned versions in [`requirements.txt`](requirements.txt)) |
-| Rebuild the PDFs | `bash report_build/build.sh` · `bash report_build/build.sh it` |
+| [`report/`](report/) | full report in English ([PDF](report/REPORT.pdf), 102 pages) and Italian ([PDF](report/REPORT_it.pdf), 107 pages), experimental plan, figures and result tables |
+| [`presentations/`](presentations/) | talks in PowerPoint: [English](presentations/Syn2Pre_short_en.pptx) and [Italian](presentations/Syn2Pre_breve_it.pptx), with their figures and sources |
+| [`experiments/`](experiments/) | code, data, results and logs of every experiment ([guide](experiments/README.md)) |
+| [`Syn2Pre_Core3_LF3/`](Syn2Pre_Core3_LF3/) | the original Syn²Pre distribution, unmodified |
+
+To reproduce everything: `bash run_all.sh` (package versions in [`requirements.txt`](requirements.txt)).
+To rebuild only the report PDFs: `bash report/build/build.sh` and `bash report/build/build.sh it`.
 
 `Syn2Pre_Core3_LF3/` is the **unmodified Syn²Pre distribution provided for the course** (not part of this
 project's own work), kept here so that the experiments can be rerun; `sha256sum -c CORE3_LF3_SHA256SUMS`

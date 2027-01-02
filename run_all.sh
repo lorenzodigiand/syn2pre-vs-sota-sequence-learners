@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Reproduce every result, figure and table of REPORT.md / REPORT_it.md, then rebuild REPORT.pdf and REPORT_it.pdf.
+# Reproduce every result, figure and table of report/REPORT.md / report/REPORT_it.md, then rebuild REPORT.pdf and REPORT_it.pdf.
 #
 #   bash run_all.sh                 # everything (~27 h on 16 CPU threads; Syn2Pre's O(N^2) reference runs dominate)
 #   bash run_all.sh quick           # skip the slow Exp. 3 and 4 (~7 h); their existing results are reused
 #   PY=/path/to/python bash run_all.sh
 #
 # Stages run in the order the report depends on them. Each stage logs to experiments/logs/<stage>.log.
-# Results go to experiments/results/, figures to figures/, tables to results_tables.md.
+# Results go to experiments/results/, figures to report/figures/, tables to report/tables/.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PY:-../machine_learning/bin/python}"
@@ -54,7 +54,7 @@ run exp11c          exp11c_detail.py all  # Exp. 11: one detail of the original 
 # 2. figures, tables, audit, PDF
 run diagram         diagram.py
 run plots           plots.py
-(cd experiments && FIG_LANG=it "$PY" -W ignore plots.py > logs/plots_it.log 2>&1 && FIG_LANG=it "$PY" -W ignore diagram.py >> logs/plots_it.log 2>&1) && echo "Italian figures: figures/*_it.png"
+(cd experiments && FIG_LANG=it "$PY" -W ignore plots.py > logs/plots_it.log 2>&1 && FIG_LANG=it "$PY" -W ignore diagram.py >> logs/plots_it.log 2>&1) && echo "Italian figures: report/figures/*_it.png"
 (cd experiments && FIG_DIR=../presentations/figures FIG_SCALE=0.68 "$PY" -W ignore plots.py > logs/plots_slides.log 2>&1 && FIG_LANG=it FIG_DIR=../presentations/figures FIG_SCALE=0.68 "$PY" -W ignore plots.py >> logs/plots_slides.log 2>&1) && echo "slide figures: presentations/figures/"
 (cd experiments && for L in en it; do LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py > logs/analysis_attn_$L.log 2>&1;
   FIG_DIR=../presentations/figures FIG_SCALE=0.68 LANG_REPORT=$L EXTRA=1 "$PY" -W ignore analysis_attn.py >> logs/analysis_attn_$L.log 2>&1; done) && echo "attention figures and results_attention[_it].md"
@@ -65,6 +65,6 @@ run audit           audit_report.py
 (cd experiments && for L in en it; do LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py > logs/analysis_exp11b_$L.log 2>&1;
   FIG_DIR=../presentations/figures FIG_SCALE=0.68 LANG_REPORT=$L "$PY" -W ignore analysis_exp11b.py >> logs/analysis_exp11b_$L.log 2>&1; done) && echo "Exp. 11 amendment: figure and results_exp11b[_it].md"
 run audit_attention audit_attention.py   # Parts 4-5 and Exp. 11 tables and claims, and the Italian report against the English one
-bash report_build/build.sh
-bash report_build/build.sh it
-echo "done: REPORT.pdf, REPORT_it.pdf"
+bash report/build/build.sh
+bash report/build/build.sh it
+echo "done: report/REPORT.pdf, report/REPORT_it.pdf"

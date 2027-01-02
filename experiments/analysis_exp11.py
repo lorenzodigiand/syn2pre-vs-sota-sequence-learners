@@ -285,5 +285,5 @@ if __name__ == '__main__':
                                 '## Parte 1: verifica controllata (bit ripetuti; accuratezza sul primo bit di ogni coppia)'), s1,
                         T('## Part 2: hourly household electricity demand', '## Parte 2: domanda elettrica oraria di un’abitazione'), s2,
                         T('## A query where LF3 and 1-NN disagree (N = 1000, mask B)', '## Un’interrogazione in cui LF3 e 1-NN non sono d’accordo (N = 1000, maschera B)'), ex])
-        open(os.path.join(HERE, '..', f'results_exp11{"_it" if IT else ""}.md'), 'w').write(md + '\n')
+        open(os.path.join(HERE, '..', 'report', 'tables', f'results_exp11{"_it" if IT else ""}.md'), 'w').write(md + '\n')
         print(md)

@@ -85,5 +85,5 @@ if __name__ == '__main__':
     t9 = exp9()
     if t9: parts.append(f'### {T("Exp. 9 — neural text baselines without the wall-clock cap (8 threads, early stopping)", "Esp. 9 — baseline neurali sul testo senza limite di tempo (8 thread, arresto anticipato)")}\n\n' + t9)
     md = f'# {T("Extra experiments 9 and 10", "Esperimenti aggiuntivi 9 e 10")}\n\n' + '\n'.join(parts)
-    open(os.path.join(HERE, '..', 'results_extra_it.md' if IT else 'results_extra.md'), 'w', encoding='utf-8').write(md)
+    open(os.path.join(HERE, '..', 'report', 'tables', 'results_extra_it.md' if IT else 'results_extra.md'), 'w', encoding='utf-8').write(md)
     print(md)

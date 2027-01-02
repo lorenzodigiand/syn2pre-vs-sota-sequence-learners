@@ -1,4 +1,4 @@
-"""Experiment 11 - what does the second side add?  (pre-registered in EXP11_PLAN.md)
+"""Experiment 11 - what does the second side add?  (planned before the runs; report, section 3.11)
 
 One 7-position window, offsets -4..+2 around the target t (index 4). Three masks on the SAME target:
   A forecast        visible -4,-3,-2,-1   (indices 0,1,2,3)
